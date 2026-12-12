@@ -1,0 +1,20 @@
+{
+    "description": "Matches genres/simulators/example-config.luau (zones and upgrades). Numbers are illustrative.",
+    "base_reward": 1,
+    "base_actions_per_sec": 1.5,
+    "rebirth_multiplier_per_rebirth": 0.5,
+    "zones": [
+        {"id": "meadow", "unlock_cost": 0, "multiplier": 1},
+        {"id": "thunder_coast", "unlock_cost": 2500, "multiplier": 4},
+        {"id": "twister_plains", "unlock_cost": 60000, "multiplier": 15}
+    ],
+    "upgrades": [
+        {"id": "net_strength", "effect": "power", "base_cost": 25, "growth": 1.15, "max_level": 200, "per_level": 1},
+        {"id": "swing_speed", "effect": "speed", "base_cost": 100, "growth": 1.22, "max_level": 50, "per_level": 0.02}
+    ],
+    "wall_targets": [
+        {"until_seconds": 600, "max_gap_seconds": 120},
+        {"until_seconds": 3600, "max_gap_seconds": 600},
+        {"until_seconds": 999999, "max_gap_seconds": 1200}
+    ]
+}
