@@ -1,0 +1,19 @@
+# Template for a new entry in research/sources.toml. Copy, fill in, then run:
+#   python3 scripts/build_sources.py && python3 scripts/check.py
+
+[[source]]
+id = "kebab-case-id"
+title = "Exact title"
+url = "https://..."
+author = "Person or organization"
+type = "article"            # official-docs | official-data | official-news | repo | video | talk | article | data-report | press | standard | license-page
+published = "unknown"       # YYYY-MM-DD, YYYY-MM, YYYY or "unknown"
+accessed = "2026-12-13"
+access = "read"             # read | partial | metadata-only | inaccessible
+license = "..."
+status = "RESEARCHED"       # DOCUMENTED | RESEARCHED | EXPERIMENTAL | OUTDATED
+sections = []
+timestamps = []             # only timestamps you saw in a transcript or chapter list
+knowledge = """
+Actionable knowledge, in your own words.
+"""
