@@ -1,0 +1,80 @@
+---
+title: Reusable Luau module library
+status: EXPERIMENTAL
+updated: 2026-12-13
+sources: [rbx-creator-docs, rbx-docs-security, gdc-2016-eiserloh-cameras, gh-profilestore]
+---
+
+# Module library
+
+Standalone, typed (`--!strict`) Luau ModuleScripts. **Each module is one file with no dependencies on the
+others**, so you can copy only what you need. The documentation (API, configuration, usage, behavior, errors,
+limitations, genres and verification status) is the header comment at the top of each file.
+
+## Verification status: read this first
+
+| Check | Status |
+|---|---|
+| Engine API names used by the Roblox-facing modules | Checked against the engine reference in Roblox/creator-docs (commit `f1ece7c`) [S:rbx-creator-docs] |
+| Static review | Done by the author |
+| Algorithm cross-check | Python ports of Spring, WeightedRandom selection, NumberFormat.abbreviate and ProgressionCurves.maxAffordable were run on 2026-12-13 and matched every spec expectation ([tests/algorithm_ports.py](../tests/algorithm_ports.py)). This checks the maths, not the Luau code |
+| Formatting (StyLua), lint (Selene), type check (luau-lsp with Roblox definitions) | **Not run.** The authoring environment could not run the Luau toolchain |
+| Unit tests (`tests/*.spec.luau`, 13 specs) | **Written, not yet executed** |
+| Roblox Studio tests | **None.** Nothing here is `TESTED` |
+
+All modules are `EXPERIMENTAL` until `./scripts/check-luau.sh` passes and a Studio test is recorded. First
+task for the next session with a Luau toolchain: run the checks and fix what they find.
+
+## Index
+
+| Module | Side | Purpose | Unit spec | Genres |
+|---|---|---|---|---|
+| [Signal](Signal/Signal.luau) | both | Lightweight events for module APIs | yes | all |
+| [Cleanup](Cleanup/Cleanup.luau) | both | Release connections, instances, threads and callbacks per lifetime | yes (non-Roblox types) | all |
+| [StateMachine](StateMachine/StateMachine.luau) | both | Rounds, NPC brains, boss phases, UI flows | yes | party, horror, tower defense, fighting |
+| [ObjectPool](ObjectPool/ObjectPool.luau) | both | Reuse debris, pickups, labels; hard caps | yes | destruction, simulators, shooters |
+| [Cooldowns](Cooldowns/Cooldowns.luau) | server (mirror on client) | Per-key ability and tool cooldowns | yes | fighting, RPG, shooters |
+| [RateLimiter](RateLimiter/RateLimiter.luau) | server | Token-bucket limits per player | yes | all networked |
+| [WeightedRandom](WeightedRandom/WeightedRandom.luau) | server | Drop tables, displayable odds, capped luck, pity | yes | RNG, simulators, procedural generation |
+| [NumberFormat](NumberFormat/NumberFormat.luau) | both | 1.23M, 1,234,567, 1h 02m | yes | simulators, incremental |
+| [ProgressionCurves](ProgressionCurves/ProgressionCurves.luau) | both | Cost curves, bulk buy, prestige, time to afford | yes | simulators, tycoons, incremental |
+| [Spring](Spring/Spring.luau) | client | Damped spring for bounce and smooth follow | yes | all UI and juice |
+| [DataSchema](DataSchema/DataSchema.luau) | server | Versioned saves: defaults, migrations, reconcile | yes | all with saves |
+| [CurrencyLedger](CurrencyLedger/CurrencyLedger.luau) | server | Single writer of balances, atomic spends, idempotent transactions | yes | all with currency |
+| [RemoteGuard](RemoteGuard/RemoteGuard.luau) | server | Declarative remote validation (NaN-safe) and rate limiting | validators only | all networked |
+| [CameraShake](CameraShake/CameraShake.luau) | client | Trauma-based screen shake with reduced-motion support [S:gdc-2016-eiserloh-cameras] | no (Roblox APIs) | destruction, fighting, shooters |
+| [FloatingNumbers](FloatingNumbers/FloatingNumbers.luau) | client | Pooled, merging world-space number popups | no (Roblox APIs) | simulators, RPG, destruction |
+| [AnimatedCounter](AnimatedCounter/AnimatedCounter.luau) | client | Rolling, popping currency labels | no (Roblox APIs) | simulators, tycoons |
+| [ButtonFeedback](ButtonFeedback/ButtonFeedback.luau) | client | Hover, press, release and click sound for buttons | no (Roblox APIs) | all UI |
+
+Not provided on purpose: **session-locked saving**. Use ProfileStore (Apache-2.0) [S:gh-profilestore] with
+DataSchema for migrations ([data-persistence](../engineering/data-persistence.md)).
+
+## Install
+
+Copy the `.luau` file into your game:
+
+- **Rojo:** put it in `src/shared/Vendor/` (or `src/server/Vendor/` for server-only modules). The file name
+  becomes the ModuleScript name.
+- **Script Sync:** put it in a synced `ReplicatedStorage` folder on disk.
+- **Studio only:** create a ModuleScript with the same name and paste the contents.
+
+Then `require` it: `local CurrencyLedger = require(ReplicatedStorage.Shared.Vendor.CurrencyLedger)`.
+Keep the header comment. It is the documentation and records the verification status.
+
+## Conventions
+
+- Constructors are `Module.new(config)`. Methods use PascalCase (`ledger:Spend`). Pure helper modules use
+  lowercase functions (`NumberFormat.abbreviate`).
+- **Programmer errors raise** (bad configuration). **Player-caused problems return `(false, reason)`** and
+  never throw. Hostile input must not be able to crash a server thread [S:rbx-docs-security].
+- Clocks and random generators are injectable, so logic is testable outside Roblox.
+- Roblox-only globals (`task`, `warn`, `Random`) are guarded in modules that also run under the luau CLI or Lune.
+
+## Adding a module
+
+1. Write the header from [templates/module-readme.md](../templates/module-readme.md).
+2. Keep it standalone. If it needs another module's feature, accept a function in its config instead.
+3. Add a spec in `tests/` for every pure function, including NaN, infinity and boundary cases.
+4. Run `./scripts/check-luau.sh`. Record the results in the module header and in this table.
+5. Update [AGENTS.md](../AGENTS.md#route-by-genre) if it serves a genre.

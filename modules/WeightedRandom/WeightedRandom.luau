@@ -1,0 +1,178 @@
+--!strict
+--[[
+	WeightedRandom: weighted drop tables with displayable odds, capped luck and pity.
+
+	PURPOSE    Rolls for eggs, crates, catches, loot and room picks, with the odds the player sees always
+	           computed from the same data the server rolls with.
+	API
+		WeightedRandom.new(entries: { Entry }, options: Options?): WeightedTable
+		tbl:Odds(luck: Luck?): { Odd }       -- every entry with probability in [0, 1]; the sum is 1
+		tbl:Roll(luck: Luck?): Entry
+		tbl:RollWithPity(state: PityState, rule: PityRule, luck: Luck?): (Entry, boolean)
+		                                     -- the boolean is true when pity forced the result
+		WeightedRandom.formatPercent(probability: number, decimals: number?): string  -- "12.5%"
+	TYPES
+		Entry    = { id: string, weight: number, tier: number? }   -- tier: 1 = common ... higher = rarer
+		Luck     = { multiplier: number, minTier: number }         -- multiplies weights of tier >= minTier
+		PityRule = { threshold: number, minTier: number }          -- guarantee tier >= minTier on the
+		                                                           -- threshold-th roll without one
+		PityState= { counter: number }                             -- store per player per table, persist it
+		Options  = { rng: (() -> number)?, maxLuckMultiplier: number? }
+		           rng returns a number in [0, 1); default uses Roblox Random, else math.random
+	USAGE (server)
+		local eggs = WeightedRandom.new(Config.EggTables.basic)
+		local state = profile.Data.pity.basic      -- { counter = 0 }
+		local entry, forced = eggs:RollWithPity(state, { threshold = 50, minTier = 4 })
+		-- show odds before any purchase: eggs:Odds(currentLuck)
+	BEHAVIOR   Odds and rolls use identical effective weights, so displayed odds match real odds.
+	           Luck multipliers are clamped to maxLuckMultiplier (default 10).
+	ERRORS     Invalid entries (empty list, duplicate ids, non-positive or non-finite weights) raise at
+	           construction. A pity rule with no eligible entries raises (configuration error).
+	LIMITS     Roll on the server. Paid random items additionally need PolicyService checks
+	           (see monetization/README.md).
+	GENRES     RNG and collection, simulators, tower defense units, loot in RPGs, procedural generation
+	VERIFIED   EXPERIMENTAL: static review only; tests/WeightedRandom.spec.luau (including a seeded
+	           frequency check) written, not yet executed.
+]]
+
+local WeightedRandom = {}
+WeightedRandom.__index = WeightedRandom
+
+export type Entry = { id: string, weight: number, tier: number? }
+export type Luck = { multiplier: number, minTier: number }
+export type PityRule = { threshold: number, minTier: number }
+export type PityState = { counter: number }
+export type Options = { rng: (() -> number)?, maxLuckMultiplier: number? }
+export type Odd = { id: string, tier: number, probability: number }
+
+type Fields = {
+	_entries: { Entry },
+	_rng: () -> number,
+	_maxLuck: number,
+}
+export type WeightedTable = typeof(setmetatable({} :: Fields, WeightedRandom))
+
+local function defaultRng(): () -> number
+	local RandomClass: any = Random -- Roblox global; nil outside Roblox
+	if RandomClass ~= nil then
+		local generator = RandomClass.new()
+		return function()
+			return generator:NextNumber()
+		end
+	end
+	return function()
+		return math.random()
+	end
+end
+
+local function isFinitePositive(value: any): boolean
+	return type(value) == "number" and value == value and value > 0 and value ~= math.huge
+end
+
+function WeightedRandom.new(entries: { Entry }, options: Options?): WeightedTable
+	assert(type(entries) == "table" and #entries > 0, "WeightedRandom.new needs at least one entry")
+	local seen: { [string]: boolean } = {}
+	for index, entry in entries do
+		assert(type(entry.id) == "string", "entry " .. index .. " needs a string id")
+		assert(not seen[entry.id], "duplicate entry id: " .. entry.id)
+		seen[entry.id] = true
+		assert(isFinitePositive(entry.weight), "entry " .. entry.id .. " needs a finite positive weight")
+	end
+	local opts: Options = options or {}
+	local fields: Fields = {
+		_entries = table.clone(entries),
+		_rng = opts.rng or defaultRng(),
+		_maxLuck = opts.maxLuckMultiplier or 10,
+	}
+	return setmetatable(fields, WeightedRandom)
+end
+
+local function effectiveWeight(self: WeightedTable, entry: Entry, luck: Luck?): number
+	if luck == nil then
+		return entry.weight
+	end
+	local tier = entry.tier or 1
+	if tier >= luck.minTier then
+		local multiplier = math.clamp(luck.multiplier, 0, self._maxLuck)
+		return entry.weight * multiplier
+	end
+	return entry.weight
+end
+
+local function pick(self: WeightedTable, candidates: { Entry }, luck: Luck?): Entry
+	local total = 0
+	for _, entry in candidates do
+		total += effectiveWeight(self, entry, luck)
+	end
+	assert(total > 0, "no positive weight to roll")
+	local target = self._rng() * total
+	local cumulative = 0
+	local lastPositive: Entry? = nil
+	for _, entry in candidates do
+		local weight = effectiveWeight(self, entry, luck)
+		if weight > 0 then
+			lastPositive = entry
+			cumulative += weight
+			if target < cumulative then
+				return entry
+			end
+		end
+	end
+	-- Only reachable when rng() returned 1 or float rounding left target at the total.
+	return lastPositive :: Entry
+end
+
+function WeightedRandom.Odds(self: WeightedTable, luck: Luck?): { Odd }
+	local total = 0
+	for _, entry in self._entries do
+		total += effectiveWeight(self, entry, luck)
+	end
+	local result: { Odd } = {}
+	for _, entry in self._entries do
+		table.insert(result, {
+			id = entry.id,
+			tier = entry.tier or 1,
+			probability = if total > 0 then effectiveWeight(self, entry, luck) / total else 0,
+		})
+	end
+	return result
+end
+
+function WeightedRandom.Roll(self: WeightedTable, luck: Luck?): Entry
+	return pick(self, self._entries, luck)
+end
+
+function WeightedRandom.RollWithPity(self: WeightedTable, state: PityState, rule: PityRule, luck: Luck?): (Entry, boolean)
+	assert(rule.threshold >= 1, "pity threshold must be >= 1")
+	if state.counter >= rule.threshold - 1 then
+		local eligible: { Entry } = {}
+		for _, entry in self._entries do
+			if (entry.tier or 1) >= rule.minTier then
+				table.insert(eligible, entry)
+			end
+		end
+		assert(#eligible > 0, "pity rule has no eligible entries at minTier " .. rule.minTier)
+		state.counter = 0
+		return pick(self, eligible, luck), true
+	end
+	local entry = pick(self, self._entries, luck)
+	if (entry.tier or 1) >= rule.minTier then
+		state.counter = 0
+	else
+		state.counter += 1
+	end
+	return entry, false
+end
+
+function WeightedRandom.formatPercent(probability: number, decimals: number?): string
+	local places = decimals or 2
+	local text = string.format("%." .. places .. "f", probability * 100)
+	-- Trim trailing zeros but keep at least one digit: 12.50 -> 12.5, 10.00 -> 10
+	if string.find(text, "%.") then
+		text = string.gsub(text, "0+$", "")
+		text = string.gsub(text, "%.$", "")
+	end
+	return text .. "%"
+end
+
+return WeightedRandom
