@@ -1,0 +1,36 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Documentation, links, citations and source registry
+        run: python3 scripts/check.py
+      - name: Economy simulator smoke run
+        run: python3 economy/simulate_progression.py economy/sim-config.example.json --hours 2
+      - name: Algorithm cross-checks
+        run: python3 tests/algorithm_ports.py
+
+  luau:
+    runs-on: ubuntu-latest
+    # Not yet verified: the Luau toolchain has never run against this repository.
+    # Remove continue-on-error after the first green run.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rokit
+        run: |
+          curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+          echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+      - name: Install tools
+        run: rokit install --no-trust-check
+      - name: Luau checks
+        run: ./scripts/check-luau.sh

@@ -1,0 +1,5 @@
+std = "roblox"
+
+[rules]
+# Modules are standalone and use explicit type casts; keep the default rule set otherwise.
+shadowing = "warn"
