@@ -1,0 +1,1209 @@
+# Source registry for roblox-slop-handbook.
+#
+# One [[source]] table per source. SOURCES.md is generated from this file:
+#   python3 scripts/build_sources.py
+# Field rules (enforced by scripts/check.py):
+#   id          unique, lowercase, [a-z0-9-]
+#   type        official-docs | official-data | official-news | repo | video | talk | article
+#               | data-report | press | standard | license-page
+#   published   YYYY-MM-DD, YYYY-MM, YYYY or "unknown"
+#   accessed    YYYY-MM-DD
+#   access      read | partial | metadata-only | inaccessible
+#               (what we actually read: "partial" = excerpts, search snippets or part of a page)
+#   status      TESTED | DOCUMENTED | RESEARCHED | EXPERIMENTAL | OUTDATED
+#               (how far the knowledge we extracted can be trusted)
+#   timestamps  only timestamps we saw in a transcript or chapter list
+# "Cited in" lists in SOURCES.md are computed from [S:id] citations in the docs.
+
+# --------------------------------------------------------------------------
+# Initial sources provided by the project owner
+# --------------------------------------------------------------------------
+
+[[source]]
+id = "gh-syphodev-roblox-ai-skills"
+title = "Roblox AI Skills (18 Claude Code skills and 7 agents)"
+url = "https://github.com/SyphoDev-yt/roblox-ai-skills"
+author = "SyphoDev"
+type = "repo"
+published = "2026-10-07"
+accessed = "2026-12-13"
+access = "read"
+license = "Custom free license: use and modify freely, no resale, link back when sharing. Some files adapt MIT and Apache-2.0 material (see THIRD_PARTY_NOTICES.txt)."
+status = "RESEARCHED"
+sections = ["README.md", "skills/*/SKILL.md (descriptions)", "skills/roblox-code/references/traps.md", "skills/roblox-code/references/roblox-official-skills.md", "skills/roblox-market-research/scripts (endpoints only, not executed)", "THIRD_PARTY_NOTICES.txt"]
+timestamps = []
+knowledge = """
+Inspected at commit cf6891a (2026-12-10), 7 commits since 2026-10-07. Skills cover idea, feasibility, market
+research, code (Rojo + Knit scaffold with no-Studio gates: build, tests, types, lint), UI from JSON specs,
+headless Blender models and animation, VFX via a browser simulator, SFX from the Creator Store, liveops and
+game health. Notable transferable knowledge: (1) the Studio MCP serves Roblox-authored rbx-* skills
+(15 listed on 2026-12-02), such as rbx-docs-search, rbx-perf-profiling, rbx-process-receipt-misuse and
+rbx-device-simulator-lua; (2) a "traps" list of silent multiplayer bugs: a remote payload has three ends
+(sender, relay, receiver), remotes must be created eagerly at server start, a RemoteEvent fired before any
+listener queues for the first listener only, join paths need a guard set before the first yield, and weak
+tables keyed by Instances drop live entries; (3) market scans use public endpoints
+(games.roblox.com/v1/games, apis.roblox.com/explore-api/v1/get-sorts, apis.roblox.com/search-api/omni-search).
+Note: Knit is archived upstream (see gh-ishsharm0-roblox-gamesmith). Scripts were read, not executed.
+"""
+
+[[source]]
+id = "gh-jestermaxdelta-roblox-building-skill"
+title = "Roblox Game Design Skill (plugin 'roblox-dev', 14 sub-skills)"
+url = "https://github.com/jestermaxdelta/roblox-building-skill"
+author = "jestermaxdelta (Delta)"
+type = "repo"
+published = "2026-11-08"
+accessed = "2026-12-13"
+access = "read"
+license = "No license file: all rights reserved. Cited only; nothing copied. (Its CREDITS.md lists CC BY 4.0 and MIT inputs.)"
+status = "RESEARCHED"
+sections = ["README.md", "CREDITS.md", "references/INDEX.md (file list)", "references/market-scan-2026-11.md (leads only)", "references/knowledge-base.md (source list only)"]
+timestamps = []
+knowledge = """
+Inspected at commit a5f58ef (2026-11-27), 96 commits from 2026-11-08. The README installs it from
+jestermaxdelta/roblox-game-dev-claude-skill, a different repository name from the URL we were given. It
+splits one large skill into 14 small skills so the agent loads only the guide it needs, which is the same
+token-saving idea as our AGENTS.md routing. References cover genres (16 playbooks), UI recipes,
+VFX timing charts, Blender craft, monetization and policy, and a dated November 2026 market scan. Facts are
+tagged by provenance ([official], [community], [lihfolk], [jocoding]). We used its market scan only as
+leads and checked the numbers against independent trackers (rolearn-market-2026-11,
+bloxodes-report-2026-11). It points to further sources: LihFolk Vault V2 (CC BY 4.0),
+JoCoding-Inc/roblox-skills (MIT), and a knowledge base compiled from 31 open-source repositories.
+"""
+
+[[source]]
+id = "gh-blissdirective-roblox-game-design"
+title = "Roblox-Game-Design (Outpost-7 project repository)"
+url = "https://github.com/BlissDirective/Roblox-Game-Design"
+author = "BlissDirective"
+type = "repo"
+published = "2026-05-03"
+accessed = "2026-12-13"
+access = "read"
+license = "MIT"
+status = "EXPERIMENTAL"
+sections = ["README.md", "CLAUDE.md", "docs/03_GAME_GENRES.md", "file tree"]
+timestamps = []
+knowledge = """
+Inspected at commit d1b82b7 (2026-09-11), 42 commits from 2026-05-03. Despite the name, this is a specific game
+project (a sci-fi tycoon x wave defense x PvP raid game) with general docs attached. Useful patterns:
+an always-loaded CLAUDE.md with a short read order and "hardcoded, don't ask" rules (server authority,
+pcall + UpdateAsync + retry + save on PlayerRemoving and BindToClose, versioned save schema, task library);
+Rojo + Wally + Selene + StyLua toolchain; CI that builds with Rojo and publishes through the Open Cloud
+place-publishing API. Cautions: its genre guide gives revenue ceilings and difficulty scores without
+sources (treat as opinion), it uses Aftman (superseded by Rokit) and TestEZ (superseded by jest-roblox).
+"""
+
+[[source]]
+id = "gh-ishsharm0-roblox-gamesmith"
+title = "Roblox Gamesmith (agent skill for whole games)"
+url = "https://github.com/ishsharm0/roblox-gamesmith"
+author = "Ishaan Sharma (ishsharm0)"
+type = "repo"
+published = "2026-11-04"
+accessed = "2026-12-13"
+access = "read"
+license = "MIT (NOTICE lists CC-BY-4.0 and MIT inputs)"
+status = "RESEARCHED"
+sections = ["README.md", "SKILL.md", "NOTICE", "references/open-modules.md", "tools/ (names only)"]
+timestamps = []
+knowledge = """
+Inspected at commit 8a1412a (2026-11-17), 44 commits from 2026-11-04. macOS-only tooling that drives Studio
+through the built-in MCP server, keeps the world in .rbxm files built by Rojo, and caches the official docs
+offline. Notable practices: bots that play like a precise player and like an error-prone player find
+difficulty walls and luck-based hazards before humans do; UI tours capture every screen on desktop and a
+simulated phone; every handoff lists what was not tested; a concept gate rejects unoriginal ideas before
+any files exist. Its open-modules review (checked 2026-11-14) says: adopt Trove (MIT), ProfileStore
+(Apache-2.0) and TopbarPlus (MPL-2.0 plus credit); Knit is archived; Roblox/studio-rust-mcp-server is
+archived and superseded by the built-in Studio MCP; many unlicensed "Roblox MCP server" repositories with
+SEO titles are a bait pattern and must not be run.
+"""
+
+[[source]]
+id = "yt-fdz8gx4agzc"
+title = "YouTube video fDZ8GX4aGzc (title not retrieved)"
+url = "https://www.youtube.com/watch?v=fDZ8GX4aGzc"
+author = "unknown"
+type = "video"
+published = "unknown"
+accessed = "2026-12-13"
+access = "inaccessible"
+license = "YouTube standard license (assumed)"
+status = "EXPERIMENTAL"
+sections = []
+timestamps = []
+knowledge = """
+Not accessible. The fetch service was redirected to YouTube's bot-protection page, the desktop browser was
+offline, and a search for the video id returned nothing. Nothing from this video is used in the handbook.
+Retry from a signed-in browser and fill in this entry.
+"""
+
+[[source]]
+id = "yt-ofobwnrucry"
+title = "Building a Viral Roblox Game with AI [FULL PROCESS]"
+url = "https://www.youtube.com/watch?v=OfObWnrucRY"
+author = "tef"
+type = "video"
+published = "2026-10-22"
+accessed = "2026-12-13"
+access = "metadata-only"
+license = "YouTube standard license (assumed)"
+status = "EXPERIMENTAL"
+sections = ["title", "description", "chapter list (14 chapters, 0:00 to 14:27)"]
+timestamps = ["0:00 (first chapter)", "14:27 (last chapter)"]
+knowledge = """
+Only the page metadata was read (a stored copy from 2026-10-23); the video and transcript were not. The chapter
+titles describe a research, first prompt, repeated playtest and cleanup loop, then art, bug fixing,
+promotion and results. The description links ForgeGUI (an AI UI, icon and thumbnail generator) and the
+resulting Roblox game. No claims from this video are used beyond the existence of that workflow.
+Next step: get the transcript and record verified timestamps.
+"""
+
+[[source]]
+id = "yt-kogt6lokhbe"
+title = "YouTube video KoGT6LokHBE (title not retrieved)"
+url = "https://www.youtube.com/watch?v=KoGT6LokHBE"
+author = "unknown"
+type = "video"
+published = "unknown"
+accessed = "2026-12-13"
+access = "inaccessible"
+license = "YouTube standard license (assumed)"
+status = "EXPERIMENTAL"
+sections = []
+timestamps = []
+knowledge = """
+Not accessible. The fetch service's rate limit for youtube.com was hit twice, the desktop browser was
+offline, and a search for the video id returned nothing. Nothing from this video is used in the handbook.
+"""
+
+# --------------------------------------------------------------------------
+# Official Roblox documentation (Roblox/creator-docs, CC BY 4.0 prose)
+# --------------------------------------------------------------------------
+
+[[source]]
+id = "rbx-creator-docs"
+title = "Roblox Creator Documentation source repository"
+url = "https://github.com/Roblox/creator-docs"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "2026-12-12"
+accessed = "2026-12-13"
+access = "read"
+license = "CC BY 4.0 (prose); images not covered"
+status = "DOCUMENTED"
+sections = ["content/en-us (text only, sparse checkout at commit f1ece7c)"]
+timestamps = []
+knowledge = """
+Text of create.roblox.com/docs at commit f1ece7c (2026-12-12): 1,041 Markdown guides and 1,230 engine
+reference YAML files. Used to check platform facts locally with grep. Agents can do the same, or fetch any
+docs page with ".md" appended, or read create.roblox.com/docs/reference/engine/llms.txt (tip seen in
+gh-syphodev-roblox-ai-skills; the URL pattern is not itself in the docs we read).
+"""
+
+[[source]]
+id = "rbx-docs-feature-guidance"
+title = "Roblox best-practices feature list for AI agents (best-practices.json, retired.json)"
+url = "https://github.com/Roblox/creator-docs/blob/main/content/en-us/best-practices/best-practices.json"
+author = "Roblox Corporation"
+type = "official-data"
+published = "2026-12-10"
+accessed = "2026-12-13"
+access = "read"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["16 feature entries (id, status, summary, replaces, guidance)", "retired.json"]
+timestamps = []
+knowledge = """
+A machine-readable list of recent platform features with what each replaces and how agents should use it
+(updated 2026-12-10). Entries: Avatar Joint Upgrade (R15 joints become AnimationConstraints for all
+games from 2027-02-18; code that edits Motor6D C0/C1 breaks), non-chat text filtering (signs and pet
+names filtered with TextService, one submission per player per minute), orthographic camera (Studio beta,
+not in published games), custom terrain materials, platform leaderboards from a registered
+OrderedDataStore, Animation Graphs, Server Authority (stable 2026-07-09), Input Action System (stable
+2026-06-11; ContextActionService being sunset), paid random items (PolicyService check and percent
+odds before purchase), Procedural Models, SLIM distant LODs (beta), data store keys with user IDs for
+automated right-to-be-forgotten deletion (beta), Character Controller Library (recommended for new games),
+UserInputService.PreferredInput, Party API, and the Audio API (AudioPlayer, AudioEmitter, Wire).
+retired.json: the UI Styling entry was removed on 2026-12-09 because, in Roblox's evaluation, agents
+given it built less creative UI than agents without it.
+"""
+
+[[source]]
+id = "rbx-docs-studio-mcp"
+title = "Connect to the Roblox Studio MCP server"
+url = "https://create.roblox.com/docs/studio/mcp"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "read"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["How the Studio MCP server works", "tool table"]
+timestamps = []
+knowledge = """
+The Studio MCP server is built into Studio and talks to clients over stdio. Tools: script_read, multi_edit,
+script_search, script_grep; generate_animation, generate_mesh, generate_material,
+generate_procedural_model, wait_job_finished, generate_avatar, search_asset, insert_asset, upload_image,
+store_image; subagent (explore and playtest types), search_game_tree, inspect_instance; execute_luau
+(Edit, Client or Server data model); get_studio_state, start_stop_play, get_console_output,
+screen_capture, character_navigation, user_keyboard_input, user_mouse_input, http_get, skill,
+list_place, open_place, save_place, close_place, list_roblox_studios, submit_feedback.
+"""
+
+[[source]]
+id = "rbx-docs-coding-harness"
+title = "Build with a coding harness (Script Sync and MCP)"
+url = "https://create.roblox.com/docs/ai/coding-harness"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "read"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Steps 1-11"]
+timestamps = []
+knowledge = """
+Official setup for agents: Script Sync (a Studio beta) links ServerScriptService, ReplicatedStorage and
+StarterPlayerScripts to folders on disk so .luau files appear as scripts; the built-in MCP server is
+enabled from the Assistant window (the "..." menu, then Manage MCP Servers) with quick connect for Cursor
+and VS Code; InstanceFileSyncService:GetStatus(instance) reports sync status; MCP covers what Script Sync
+cannot reach, such as StarterGui. A starter repository (WaveSurvival) is provided.
+"""
+
+[[source]]
+id = "rbx-docs-assistant-skills"
+title = "Assistant skills"
+url = "https://create.roblox.com/docs/assistant/skills"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "read"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["How skills work"]
+timestamps = []
+knowledge = """
+Roblox Assistant skills are single Markdown files with front matter (name, description, enabled). The rbx-
+prefix is reserved for Roblox-authored skills. Assistant loads a skill automatically when a request matches
+its description, or manually from the composer. Skills belong to the Roblox account and apply in every
+place opened in Studio.
+"""
+
+[[source]]
+id = "rbx-docs-discovery"
+title = "Discovery (Recommended for You and key signals)"
+url = "https://create.roblox.com/docs/discovery"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "read"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Key signals", "Home Recommendations dashboard", "FAQ"]
+timestamps = []
+knowledge = """
+Recommended for You ranks games with signals measured on users who arrived organically from that sort.
+Most important: play-through rate, first-play bounce rate (negative), play days per user (D1, D2-7,
+D8-28) and playtime per user (capped at 60 minutes per user per game per day). Important: intentional
+co-play days, qualified play sessions, spend days and Robux spent per user. Signals are per-user averages, so small games are not disadvantaged. The
+system explores and then expands. Benchmarks on the dashboard do not affect ranking.
+"""
+
+[[source]]
+id = "rbx-docs-datastore-limits"
+title = "Data stores: error codes and limits"
+url = "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "read"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Size limits", "Metadata limits", "Throughput limits", "Storage limits", "Access limits"]
+timestamps = []
+knowledge = """
+Names, keys and scopes are at most 50 characters each. A value is at most 4,194,304 characters. Per-key throughput:
+reads 25 MB per minute, writes 4 MB per minute. Storage: 500 MB plus 1 MB per lifetime user, measured on
+the compressed latest version (do not pre-compress). Standard data store request limits per minute
+(shared by game servers and Open Cloud): read 300 + CCU x 40, write 300 + CCU x 20, list 300 + CCU x 2,
+remove 300 + CCU x 40. UpdateAsync consumes both read and write budgets.
+"""
+
+[[source]]
+id = "rbx-docs-policyservice"
+title = "PolicyService engine reference"
+url = "https://create.roblox.com/docs/reference/engine/classes/PolicyService"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["GetPolicyInfoForPlayerAsync return fields"]
+timestamps = []
+knowledge = """
+GetPolicyInfoForPlayerAsync returns per-player policy fields including ArePaidRandomItemsRestricted and
+IsPaidItemTradingAllowed. Use these instead of hard-coded country lists.
+"""
+
+[[source]]
+id = "rbx-docs-managed-pricing"
+title = "Managed pricing (regional pricing and price optimization)"
+url = "https://create.roblox.com/docs/production/monetization/managed-pricing"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Overview", "Price optimization"]
+timestamps = []
+knowledge = """
+Managed pricing combines regional pricing and price optimization. Subscriptions, private servers and
+developer servers are regionalized automatically, and subscriptions are excluded from price optimization
+tests. With price optimization, show pass prices from a client script so players see personalized prices.
+Regional pricing does not change the revenue-share percentage.
+"""
+
+[[source]]
+id = "rbx-docs-subscriptions"
+title = "Subscriptions"
+url = "https://create.roblox.com/docs/production/monetization/subscriptions"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Introduction"]
+timestamps = []
+knowledge = """
+Subscriptions give recurring benefits for a monthly fee. A pass grants its benefit permanently, while a
+subscription's benefit lasts only while the user keeps paying.
+"""
+
+[[source]]
+id = "rbx-docs-rewarded-ads"
+title = "AdReward datatype and rewarded video ads"
+url = "https://create.roblox.com/docs/reference/engine/datatypes/AdReward"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["AdReward summary"]
+timestamps = []
+knowledge = """
+Rewarded video ads grant a reward (AdReward) to users who watch an ad, triggered through AdService on the
+client. A written guide exists at production/promotion/rewarded-video-ads. Read that guide for eligibility
+before designing around ads.
+"""
+
+[[source]]
+id = "rbx-docs-configs"
+title = "Experience configs and experiments (ConfigService)"
+url = "https://create.roblox.com/docs/production/configs"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Experience configs", "Experiments overview"]
+timestamps = []
+knowledge = """
+ConfigService:GetConfigAsync() returns a snapshot whose GetValue(key) reads live values (string, number,
+boolean, JSON) that can change without a republish; up to 1,000 active configs; values can target player
+segments. Experiments run in-game A/B tests on config values, plus one matchmaking experiment at a time.
+"""
+
+[[source]]
+id = "rbx-docs-analytics-events"
+title = "Analytics: custom, economy and funnel events"
+url = "https://create.roblox.com/docs/production/analytics/custom-events"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["custom-events.md", "economy-events.md", "funnel-events.md"]
+timestamps = []
+knowledge = """
+AnalyticsService:LogCustomEvent (batch values to stay under rate limits; event names have a much tighter
+cardinality limit than custom fields, so put variants in fields), LogEconomyEvent for sources and sinks,
+and LogFunnelStepEvent / LogOnboardingFunnelStepEvent, called consistently, usually after a step completes.
+"""
+
+[[source]]
+id = "rbx-docs-unreliable-remote"
+title = "UnreliableRemoteEvent engine reference"
+url = "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Description", "Throttling"]
+timestamps = []
+knowledge = """
+UnreliableRemoteEvent payloads larger than 1,000 bytes are dropped (Studio logs how far over). Remote events
+sent from client to server are rate limited.
+"""
+
+[[source]]
+id = "rbx-docs-highlight"
+title = "Highlight engine reference"
+url = "https://create.roblox.com/docs/reference/engine/classes/Highlight"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Limitations"]
+timestamps = []
+knowledge = """
+Only 255 Highlight instances display at once on a client. Extra ones are silently ignored.
+"""
+
+[[source]]
+id = "rbx-docs-guiservice"
+title = "GuiService engine reference (accessibility properties)"
+url = "https://create.roblox.com/docs/reference/engine/classes/GuiService"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["ReducedMotionEnabled", "PreferredTextSize"]
+timestamps = []
+knowledge = """
+GuiService.ReducedMotionEnabled is true when the player asked for reduced motion. GuiService.PreferredTextSize
+reports the player's preferred text size. UI styling exposes the same states as built-in style queries
+(for example @ReducedMotionEnabledTrue).
+"""
+
+[[source]]
+id = "rbx-docs-screengui"
+title = "ScreenGui engine reference (safe areas)"
+url = "https://create.roblox.com/docs/reference/engine/classes/ScreenGui"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["ScreenInsets", "ClipToDeviceSafeArea"]
+timestamps = []
+knowledge = """
+ScreenGui.ScreenInsets chooses which device insets the UI respects (Enum.ScreenInsets). ClipToDeviceSafeArea
+clips UI to the device safe area and defaults to true.
+"""
+
+[[source]]
+id = "rbx-docs-mesh-specs"
+title = "Mesh specifications"
+url = "https://create.roblox.com/docs/art/modeling/specifications"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Budgets", "Textures"]
+timestamps = []
+knowledge = """
+An individual mesh cannot exceed 20,000 triangles (avatar items have their own budgets). Roblox supports
+basic color textures and PBR textures through SurfaceAppearance. Marketplace validation caps some texture
+fields at 1024x1024 (for example Decal.ColorMap).
+"""
+
+[[source]]
+id = "rbx-docs-particle-emitters"
+title = "Particle emitters"
+url = "https://create.roblox.com/docs/effects/particle-emitters"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Flipbooks"]
+timestamps = []
+knowledge = """
+ParticleEmitter.FlipbookLayout and FlipbookMode animate a particle texture over its lifetime (for example
+Grid8x8 for 64 frames, OneShot to play once). ParticleEmitter2D brings particles to UI.
+"""
+
+[[source]]
+id = "rbx-docs-require"
+title = "require() and require-by-string semantics (LuaGlobals)"
+url = "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["require"]
+timestamps = []
+knowledge = """
+Roblox supports require-by-string with Unix-like semantics: "./" resolves from script.Parent and "../"
+goes one level higher. Instance-based require(script.Parent.X) remains valid.
+"""
+
+[[source]]
+id = "rbx-docs-luau-intro"
+title = "Learn Luau: the type checker and the New Type Solver"
+url = "https://create.roblox.com/docs/learn/more/luau"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["The New Type Solver"]
+timestamps = []
+knowledge = """
+Roblox rebuilt the Luau type solver (the New Type Solver) so that inference follows how scripts narrow
+types, which reduces the casts and annotations the old solver required.
+"""
+
+[[source]]
+id = "rbx-docs-ai-build"
+title = "Create games with Build (Roblox AI game builder)"
+url = "https://create.roblox.com/docs/en-us/ai/build"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Publishing (search excerpt only)"]
+timestamps = []
+knowledge = """
+Build is Roblox's prompt-to-game tool with one-tap publishing after a safety check. Build games default to
+ages 16 and over. Younger audiences need the Roblox Select review. Only a search excerpt was read.
+"""
+
+# --------------------------------------------------------------------------
+# Roblox company data and press coverage
+# --------------------------------------------------------------------------
+
+[[source]]
+id = "news-securitiesio-roblox-q3-2026"
+title = "Roblox Q3 revenue rises 16% as bookings fall 12% to $1.7 billion"
+url = "https://www.securities.io/roblox-q3-revenue-rises-16-as-bookings-fall-12-to-1-7-billion/"
+author = "Securities.io"
+type = "press"
+published = "2026-10-29"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted article; facts only"
+status = "RESEARCHED"
+sections = ["search excerpt"]
+timestamps = []
+knowledge = """
+Secondary coverage of Roblox's Q3 2026 shareholder letter (2026-10-29). Revenue $1,572M (+16% YoY), bookings
+$1,697M (-12% YoY, above guidance, +50% on a two-year basis), average monthly unique payers 30M (-16%),
+bookings per payer +5%, bookings per hour +4% globally.
+"""
+
+[[source]]
+id = "news-mediapost-roblox-q3-2026"
+title = "Q3: Roblox boosts revenue, bets on AI game creation"
+url = "https://www.mediapost.com/publications/article/419134/"
+author = "MediaPost"
+type = "press"
+published = "2026-10-29"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted article; facts only"
+status = "RESEARCHED"
+sections = ["search excerpt"]
+timestamps = []
+knowledge = """
+DAU 138M in Q3 2026: +12% on Q2 2026, -9% YoY. Hours 34B, -15% YoY. The shareholder letter attributes the YoY
+declines partly to extraordinary 2025 growth, and says AI-enabled creation is producing an explosion of content and
+compressing idea-to-playable time.
+"""
+
+[[source]]
+id = "news-quartr-roblox-q3-2026"
+title = "Roblox (RBLX) Q3 2026 earnings summary"
+url = "https://quartr.com/events/roblox-corporation-rblx-q3-2026_ozGBemPh"
+author = "Quartr"
+type = "press"
+published = "2026-10-29"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted summary; facts only"
+status = "RESEARCHED"
+sections = ["search excerpt"]
+timestamps = []
+knowledge = """
+Q4 2026 guidance: revenue $1.47B-$1.58B, bookings $1.89B-$2.00B (-10% to -15% YoY), assuming seasonal DAU
+declines and no repeat of recent hit-game or Halloween strength. Seasonally adjusted retention was
+reported as the highest since 2021.
+"""
+
+[[source]]
+id = "rbx-newsroom-impact-2026"
+title = "The Global Impact of Creation on Roblox (2026 economic impact reports)"
+url = "https://about.roblox.com/newsroom/2026/09/global-impact-of-creation-on-roblox"
+author = "Roblox Corporation"
+type = "official-news"
+published = "2026-09"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted; facts only"
+status = "DOCUMENTED"
+sections = ["search excerpt"]
+timestamps = []
+knowledge = """
+Roblox creators earned over $1.5 billion in 2025, against $923 million in 2024.
+"""
+
+[[source]]
+id = "rbx-newsroom-global-economy-2025"
+title = "How Roblox Impacts the Global Economy"
+url = "https://about.roblox.com/newsroom/2025/12/how-roblox-impacts-the-global-economy"
+author = "Roblox Corporation"
+type = "official-news"
+published = "2025-12"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted; facts only"
+status = "DOCUMENTED"
+sections = ["search excerpts (en-nz edition)"]
+timestamps = []
+knowledge = """
+Over 29,000 creators were in the DevEx program, and the median participant received $1,440 USD in the 12 months
+ended 2025-06-30. This median is the reality check behind headline creator earnings.
+"""
+
+[[source]]
+id = "rbx-newsroom-impact-2025"
+title = "Annual Roblox Economic Impact Report (2025)"
+url = "https://about.roblox.com/newsroom/2025/09/roblox-annual-economic-impact-report"
+author = "Roblox Corporation"
+type = "official-news"
+published = "2025-09"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted; facts only"
+status = "DOCUMENTED"
+sections = ["search excerpts"]
+timestamps = []
+knowledge = """
+In 2024 the top 1,000 developers earned an average of $820,000, the top 100 an average of $6M and the top 10 an
+average of $33.9M. Roblox launched Price Optimization, Rewarded Video and Regional Pricing.
+"""
+
+# --------------------------------------------------------------------------
+# Market data reports
+# --------------------------------------------------------------------------
+
+[[source]]
+id = "rolearn-market-2026-11"
+title = "Roblox market report, November 2026"
+url = "https://rolearn.dev/trend-reports/roblox-market-report-2026-11/"
+author = "ROLearn"
+type = "data-report"
+published = "2026-12-04"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted report; facts only"
+status = "RESEARCHED"
+sections = ["methodology", "top games", "genre shares", "thresholds", "concentration", "breakout radar"]
+timestamps = []
+knowledge = """
+Snapshot 2026-12-04 07:40 UTC; 196,760 experiences tracked; top 300 sampled about every 5 minutes; monthly
+average = mean of daily means of CCU. November 2026 averages: Steal An Egg 791,406 (October 1,334,643),
+Brookhaven RP 355,697, Blox Fruits 275,839, Adopt Me! 229,983, Throw Food For Animals 220,869 (October
+52,782), Murder Mystery 2 202,416, 99 Nights in the Forest 161,318, RIVALS 145,829. Genre share of
+players, November: simulation 41.7%, survival 13.5%, roleplay 9.2%, action 7.9%, RPG 4.5%, obby 4.4%,
+shooter 3.8%, sports and racing 3.4%, party 3.3%, strategy 3.1%. Games averaging 100+ CCU: 6,707;
+1,000+: 1,895; 10,000+: 241; 100,000+: 9. 40 of the November top 100 were created in October or November 2026.
+Top-10 share of players fell from 27.3% (September) to 17.4% (November). Breakout radar: the median
+flagged game kept 26% of its flag-day players after 30 days; 21% kept at least 80%.
+"""
+
+[[source]]
+id = "bloxodes-report-2026-11"
+title = "Roblox in November 2026: Top 100 Games, Genres and Player Trends"
+url = "https://bloxodes.com/stats/reports/roblox-november-2026"
+author = "Bloxodes"
+type = "data-report"
+published = "2026-12-07"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted report; facts only"
+status = "RESEARCHED"
+sections = ["top 15", "gainers and losers", "new games"]
+timestamps = []
+knowledge = """
+Methodology not stated in the part read. November 2026 average players: Steal an Egg 792K, Brookhaven 351K, Blox
+Fruits 305K, Adopt Me 229K, Throw Food For Animals 219K (new, released 2026-09-18), Murder Mystery 2 204K,
+99 Nights in the Forest 160K, RIVALS 145K. Losers: Steal an Egg -486K, Murder Mystery 2 -219K, Steal a
+Brainrot -92K. 28 new games in the top 100. Climb For Animals Eggs (released 2026-09-06) fell 62 places
+and lost 56.9% of its players. Its numbers broadly agree with rolearn-market-2026-11.
+"""
+
+[[source]]
+id = "pocketgamer-sab-25m"
+title = "Roblox's Steal a Brainrot becomes first game to surpass 25m concurrent players"
+url = "https://www.pocketgamer.biz/robloxs-steal-a-brainrot-becomes-first-game-to-surpass-25m-concurrent-players"
+author = "PocketGamer.biz"
+type = "press"
+published = "2025-10-07"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted article; facts only"
+status = "RESEARCHED"
+sections = ["search excerpt"]
+timestamps = []
+knowledge = """
+Steal a Brainrot reached a record 25.4M concurrent users (October 2025), about six weeks after it became the second
+Roblox game to pass 20M. Fortnite's earlier single-game record was 15.3M.
+"""
+
+[[source]]
+id = "pocketgamer-roblox-47m"
+title = "Roblox's peak concurrent user count hits record 47.4m as Steal a Brainrot and Grow a Garden compete"
+url = "https://www.pocketgamer.biz/robloxs-peak-concurrent-user-count-hits-record-474m-as-steal-a-brainrot-and-grow-a-garden-compete"
+author = "PocketGamer.biz"
+type = "press"
+published = "2025-08-27"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted article; facts only"
+status = "RESEARCHED"
+sections = ["search excerpt"]
+timestamps = []
+knowledge = """
+Roblox reached 47.4M concurrent users in August 2025, 45% above July's 32.7M, during an "admin war" event between
+Grow a Garden (21.3M peak in June 2025) and Steal a Brainrot (passed 20M on 2025-08-23). Scheduled live
+admin events drove the spikes.
+"""
+
+# --------------------------------------------------------------------------
+# Craft: game feel, idle math, accessibility, assets, libraries
+# --------------------------------------------------------------------------
+
+[[source]]
+id = "gdc-2016-eiserloh-cameras"
+title = "Math for Game Programmers: Juicing Your Cameras With Math (GDC 2016)"
+url = "https://www.youtube.com/watch?v=tu-Qe66AvtY"
+author = "Squirrel Eiserloh (SMU Guildhall)"
+type = "talk"
+published = "2016"
+accessed = "2026-12-13"
+access = "metadata-only"
+license = "GDC talk recording (standard YouTube license)"
+status = "RESEARCHED"
+sections = ["screen shake section, as described by implementations that cite it"]
+timestamps = []
+knowledge = """
+Not watched. The trauma model is known from several implementations that cite the talk (the Bevy engine's
+2D screen shake example, Godot and Unity ports): a trauma value in [0, 1] that events add to and time
+decays; shake amount = trauma squared (or cubed); offsets and rotation from smooth noise rather than
+uniform random numbers. GDC Vault session 1023146.
+"""
+
+[[source]]
+id = "bevy-screen-shake-example"
+title = "Bevy example: 2D screen shake"
+url = "https://bevy.org/examples/camera/2d-screen-shake/"
+author = "Bevy contributors"
+type = "repo"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "MIT OR Apache-2.0"
+status = "RESEARCHED"
+sections = ["example source excerpt"]
+timestamps = []
+knowledge = """
+Reference implementation of the Eiserloh trauma model: trauma increases per event, is clamped to [0, 1] and decays
+linearly per second; the camera returns to its unshaken transform before each new offset is applied.
+"""
+
+[[source]]
+id = "gdc-2012-juice-it-or-lose-it"
+title = "Juice It or Lose It (GDC Europe 2012)"
+url = "https://www.youtube.com/watch?v=Fy0aCDmgnxg"
+author = "Martin Jonasson and Petri Purho"
+type = "talk"
+published = "2012"
+accessed = "2026-12-13"
+access = "metadata-only"
+license = "Talk recording (standard YouTube license); demo source at github.com/grapefrukt/juicy-breakout"
+status = "RESEARCHED"
+sections = ["talk description and secondary summaries"]
+timestamps = []
+knowledge = """
+Not watched. Secondary summaries agree on the method: take a plain block-breaker and layer tweening and easing,
+color, squash and stretch, particles, screen shake and sound, one at a time, and the feel changes with no
+change to the mechanics. GDC Vault session 1016789.
+"""
+
+[[source]]
+id = "indigo-2013-art-of-screenshake"
+title = "The Art of Screenshake (INDIGO Classes 2013)"
+url = "https://www.youtube.com/watch?v=AJdEqssNZ-U"
+author = "Jan Willem Nijman (Vlambeer)"
+type = "talk"
+published = "2013"
+accessed = "2026-12-13"
+access = "metadata-only"
+license = "Talk recording (standard YouTube license)"
+status = "RESEARCHED"
+sections = ["talk description and Game Developer coverage"]
+timestamps = []
+knowledge = """
+Not watched. Per coverage, Nijman takes a dull side-scrolling shooter and applies about 30 small changes
+(animation, sound, lower enemy HP, bigger bullets, impact pauses, camera kick, permanence of debris, slow
+motion), showing that feel comes from many small details.
+"""
+
+[[source]]
+id = "pecorella-math-of-idle-games"
+title = "The Math of Idle Games, Parts I-III"
+url = "https://www.gamedeveloper.com/design/the-math-of-idle-games-part-i"
+author = "Anthony Pecorella (Kongregate)"
+type = "article"
+published = "2016"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted article; formulas are facts"
+status = "RESEARCHED"
+sections = ["Part I (growth, cost, prestige)", "Part II (derivative growth)", "Part III (prestige formulas)"]
+timestamps = []
+knowledge = """
+Standard idle model: generator cost grows exponentially per unit bought while production grows linearly (or
+polynomially), which creates natural walls; multipliers at ownership milestones break the walls; derivative
+generators (generators that produce generators) give polynomial growth of order n; prestige currency is
+usually a root or log of lifetime or max earnings (Realm Grinder example: p = (sqrt(1 + 8*cM/1e12) - 1)/2).
+Companion talk: "Quest for Progress", GDC Europe 2016; spreadsheets at kon.gg/idle-math-spreadsheets.
+"""
+
+[[source]]
+id = "w3c-wcag22-flashes"
+title = "Understanding SC 2.3.1: Three Flashes or Below Threshold (WCAG 2.2)"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+author = "W3C WAI"
+type = "standard"
+published = "unknown"
+accessed = "2026-12-13"
+access = "read"
+license = "W3C document license"
+status = "DOCUMENTED"
+sections = ["Success criterion", "general flash and red flash definitions"]
+timestamps = []
+knowledge = """
+Content should not flash more than three times in any one second unless the flashes are below the general and red flash
+thresholds. A general flash is a pair of opposing luminance changes of at least 10% where the darker state is below
+0.80. A red flash is any opposing transition involving saturated red. Small areas can pass (0.006 steradians of a
+10-degree visual field).
+"""
+
+[[source]]
+id = "kenney-license"
+title = "Kenney support: license of game assets"
+url = "https://kenney.nl/support"
+author = "Kenney"
+type = "license-page"
+published = "unknown"
+accessed = "2026-12-13"
+access = "read"
+license = "n/a"
+status = "DOCUMENTED"
+sections = ["license"]
+timestamps = []
+knowledge = """
+Kenney game assets are CC0 (public domain). They can be used commercially, attribution is optional.
+"""
+
+[[source]]
+id = "gh-profilestore"
+title = "ProfileStore"
+url = "https://github.com/MadStudioRoblox/ProfileStore"
+author = "loleris (MadStudioRoblox)"
+type = "repo"
+published = "unknown"
+accessed = "2026-12-13"
+access = "read"
+license = "Apache-2.0"
+status = "RESEARCHED"
+sections = ["LICENSE", "docs/tutorial (basic usage)", "docs/devproducts (receipt handling)"]
+timestamps = []
+knowledge = """
+Session-locked player data. API used in our docs: ProfileStore.New(name, template),
+store:StartSessionAsync(key, {Cancel = fn}), profile:AddUserId, profile:Reconcile, profile.OnSessionEnd,
+profile:EndSession, profile.Data and profile.LastSavedData. The developer-product guide caches PurchaseIds in
+profile data and returns PurchaseGranted only after the purchase id appears in saved data; otherwise it
+returns NotProcessedYet so Roblox retries.
+"""
+
+[[source]]
+id = "news-gamingnet-roblox-q3-2026"
+title = "Roblox Q3 revenue rises 16% as bookings fall 12% to $1.7 billion (gaming.net)"
+url = "https://gaming.net/roblox-q3-revenue-rises-16-as-bookings-fall-12-to-1-7-billion"
+author = "Gaming.net"
+type = "press"
+published = "2026-10-29"
+accessed = "2026-12-13"
+access = "partial"
+license = "Copyrighted article; facts only"
+status = "RESEARCHED"
+sections = ["search excerpt: engagement, cohorts, regions, Roblox Plus"]
+timestamps = []
+knowledge = """
+Per the coverage of the Q3 2026 letter: an older cohort was the fastest-growing, and its U.S. users monetize
+50% or more above under-18 users. YoY DAU growth was 12% in France, 13% in Germany, 33% in Japan, 37% in India
+and 30% in Saudi Arabia. Users who chatted or used voice grew 24% QoQ, with 1.6B in-game chat messages per
+day. Roblox Plus (a subscription launched in April 2026) has millions of subscribers, who play twice as long
+and spend seven times the Robux of non-subscribers. This is excerpt-level access. Read the letter itself
+before relying on cohort details.
+"""
+
+[[source]]
+id = "rbx-docs-thumbnails"
+title = "Thumbnails and detail-page media"
+url = "https://create.roblox.com/docs/production/publishing/thumbnails"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Quality and aspect ratio", "Video accuracy", "Text, claims and advertisements", "best practices"]
+timestamps = []
+knowledge = """
+Up to 10 images or videos per game detail page. Images should be 16:9, ideally 1920x1080, under 3 MB (displayed
+thumbnails are stretched to 16:9). Keep essential text and elements away from the bottom edge, where metadata
+such as the player count can cover them. Video thumbnails must accurately portray in-game content. Overlay
+text should be sparing and describe gameplay. Advertising claims are not allowed. Alt text can be added for accessibility.
+"""
+
+[[source]]
+id = "w3c-wcag22-contrast"
+title = "Understanding SC 1.4.3: Contrast (Minimum) (WCAG 2.2)"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+author = "W3C WAI"
+type = "standard"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "W3C document license"
+status = "DOCUMENTED"
+sections = ["Success criterion"]
+timestamps = []
+knowledge = """
+Normal text needs a contrast ratio of at least 4.5:1, and large text at least 3:1. Large text is 18 pt or larger,
+or 14 pt bold or larger (about 24 px and 18.5 px).
+"""
+
+[[source]]
+id = "rbx-docs-monetization-2026"
+title = "Monetization docs: developer products, Roblox Plus, Shop, U.S. 18+ DevEx rate, Creator Rewards, paid access, ads, commerce"
+url = "https://create.roblox.com/docs/production/monetization"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["developer-products.md (ProcessReceipt sample)", "roblox-plus.md", "shop.md", "18-plus-devex-rate.md", "engagement-based-payouts.md", "creator-rewards.md", "paid-access-robux.md", "immersive-ads.md", "commerce-products.md"]
+timestamps = []
+knowledge = """
+ProcessReceipt returns PurchaseGranted only after the grant succeeds, and NotProcessedYet otherwise, so Roblox
+retries when the user next joins. Engagement-based payouts were deprecated on 2025-07-24 and replaced by Creator
+Rewards (Robux for driving daily engagement and audience expansion). Roblox Plus subscribers get 10% off eligible
+purchases (20% from the third month, covered by Roblox), free paid private servers (creators still
+compensated) and free Robux transfers. Shop is a personalized storefront for passes and eligible developer
+products, ranked by Roblox. The U.S. 18+ DevEx rate is 0.0054 for certain earned Robux from age-verified U.S. adults
+in eligible games (criteria emphasize character articulation and creative direction). Other channels: paid access
+in Robux (not on Xbox), immersive ads (billboard video and image ads), and commerce products (real-world goods via Shopify).
+"""
+
+[[source]]
+id = "rbx-docs-assistant-guide"
+title = "Roblox Assistant guide (generation commands) and Roblox Cube"
+url = "https://create.roblox.com/docs/assistant/guide"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Materials", "Meshes", "Procedural models", "Segmentation", "get-started/tools.md (Roblox Cube)"]
+timestamps = []
+knowledge = """
+/generate_mesh takes a text prompt or an image (not both). A selected Part acts as a bounding box. An optional maximum
+triangle count defaults to 10,000. /generate_procedural_model creates resizable ProceduralModels, limited to 50 per
+rolling 24 hours. Segmentation splits a generated asset into up to 8 named parts, with 4 preview images before the
+final model. A lightweight Material Generator styles existing parts. Roblox Cube (announced March 2025) is
+Roblox's generative 3D system, also usable in-game for player-generated content.
+"""
+
+[[source]]
+id = "rbx-docs-blender-export"
+title = "Blender setup, FBX export requirements, Roblox Blender plugin, texture specifications"
+url = "https://create.roblox.com/docs/art/modeling/export-requirements"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["art/blender.md (units, axes)", "export-requirements.md (Blender FBX)", "roblox-blender-plugin.md", "texture-specifications.md", "gltf-export.md"]
+timestamps = []
+knowledge = """
+Blender setup: Unit System None, rotation in degrees; Blender is Z-up while Studio is Y-up, so set axes on import and export.
+FBX export from Blender: Path Mode Copy with Embed Textures, Apply Scalings set to FBX Unit Scale, Add Leaf Bones off,
+and Bake Animation off unless exporting keyframes. The Studio importer accepts .fbx, .gltf and .obj. The official
+Roblox Blender plugin is an open-source add-on built on Open Cloud that transfers assets from Blender to Studio.
+Textures up to 4096x4096 are supported and stream in lower quality first. Suggested texel guide: 256 px for 5x5-stud
+objects, 512 for 10x10, 1024 for 20x20. Default materials show 1024x1024 on an 8x8-stud face. glTF export from
+Studio is a beta.
+"""
+
+[[source]]
+id = "rbx-docs-security"
+title = "Scripting security guides (client-server boundary, access control, device trust, third-party vulnerabilities, server-side detection)"
+url = "https://create.roblox.com/docs/scripting/security/client-server-boundary"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["client-server-boundary.md (validation, NaN, rate limiting, token bucket)", "access-control.md (replication, decompilation)", "device-trust.md", "third-party-vulnerabilities.md (sandboxing)", "server-side-detection.md", "security-tactics.md"]
+timestamps = []
+knowledge = """
+Validate every remote: context and permission, type and structure, and value. NaN passes typeof(x) == "number" but
+fails every comparison, so range checks alone do not stop it. Rate-limit with a token bucket. Secure client-triggered
+instances (ProximityPrompt, ClickDetector) on the server. Everything replicated to clients, including client
+scripts, can be read by exploiters. The Device Trust API (IntegrityService, Enum.PlayerDeviceTrustLevel: Pending,
+Unknown, None, Standard, Full) lets games route or restrict players by device trust. Unknown does not mean untrusted.
+Third-party models can be sandboxed: set Workspace.SandboxedInstance to Experimental, set the model's Sandboxed to true,
+and grant only needed Capabilities. Be wary of Network, DataStore, AssetRequire, CapabilityControl and LoadString.
+Roblox plans automatic sandboxing for Creator Store assets. Server-side detection favors heuristics and honeypots
+over instant bans.
+"""
+
+[[source]]
+id = "rbx-docs-messaging-service"
+title = "MessagingService engine reference (limits)"
+url = "https://create.roblox.com/docs/reference/engine/classes/MessagingService"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Limits table"]
+timestamps = []
+knowledge = """
+Message size 1 kB. Messages sent per game server: 600 + 240 x players per minute. Received per topic: 40 + 80 x
+servers per minute. Received for the entire game: 400 + 200 x servers per minute. Subscriptions per game server:
+20 + 8 x players. Subscribe requests: 240 per minute per server.
+"""
+
+[[source]]
+id = "rbx-docs-luau-runtime"
+title = "Luau runtime docs: native code generation, ephemeral APIs, transparent batching"
+url = "https://create.roblox.com/docs/luau/native-code-gen"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["native-code-gen.md", "scripting/ephemeral-apis.md", "scripting/transparent-batching.md"]
+timestamps = []
+knowledge = """
+--!native at the top of a script (or @native on a function) enables native code generation where profitable.
+It is supported only for server scripts and for client scripts on Android. Ephemeral APIs are engine methods for
+plugins, the command bar, Assistant and MCP-connected AI tools. They can change without notice, are not in the
+engine reference (find them with ReflectionService), and scripts in experiences cannot call them. Some HTTP-backed
+APIs batch concurrent calls automatically (transparent batching), so start independent calls concurrently.
+"""
+
+[[source]]
+id = "rbx-docs-performance"
+title = "Performance optimization: improve, test on hardware, streaming"
+url = "https://create.roblox.com/docs/performance-optimization/improve"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["improve.md (memory, rendering, draw calls, instancing)", "test-on-hardware.md", "workspace/streaming/index.md"]
+timestamps = []
+knowledge = """
+Draw calls have significant overhead. Render Stats (Shift+F2) shows them. The engine instances identical meshes
+(same MeshContent, with identical SurfaceAppearance or TextureContent, or the same material) into one draw call.
+Importing a whole scene at once often breaks instancing, so import individual assets and duplicate them.
+Decals, textures and particles batch poorly. ParticleEmitter property changes can hurt performance badly.
+Memory leaks: Player objects and characters are not destroyed automatically when users leave, so connections to them
+leak unless disconnected; tables tracking users must be cleaned. A growing InstanceCount suggests leaks. The device
+emulator checks layout and controls but is not accurate for memory or frame rate, so test on real hardware.
+StreamingEnabled is on by default for new places and cannot be set from scripts. Models default to Nonatomic
+streaming.
+"""
+
+[[source]]
+id = "rbx-docs-engine-llms-txt"
+title = "Roblox Engine API Reference index (llms.txt)"
+url = "https://create.roblox.com/docs/reference/engine/llms.txt"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "2026-11-24"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["header", "structure"]
+timestamps = []
+knowledge = """
+A machine-readable index of the engine API reference (header: "Last updated: 2026-11-24"). Sections list classes,
+datatypes and enums with one-line descriptions and links to individual .md reference pages. A table near the top maps
+deprecated APIs to their modern replacements. Read via a stored copy from 2026-11-28.
+"""
