@@ -1,0 +1,26 @@
+# Roblox place files and build output
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+build/
+sourcemap.json
+
+# Tooling
+.rokit/
+Packages/
+ServerPackages/
+DevPackages/
+node_modules/
+__pycache__/
+*.pyc
+
+# Local agent and editor state
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets
+.env
+*.key
