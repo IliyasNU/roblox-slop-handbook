@@ -50,5 +50,44 @@ return function(t: any)
 				pool:Release({})
 			end).toThrow()
 		end)
+		t.it("rejects non-finite bounds, refuses post-Destroy calls, and isolates destroy errors", function()
+			t.expect(function()
+				ObjectPool.new({
+					create = function()
+						return {}
+					end,
+					max = math.huge,
+				})
+			end).toThrow()
+			local destroyed = 0
+			local id = 0
+			local pool = ObjectPool.new({
+				create = function()
+					id += 1
+					return { id = id }
+				end,
+				destroy = function(obj)
+					destroyed += 1
+					if obj.id == 1 then
+						error("destroy failure")
+					end
+				end,
+			})
+			t.expect(function()
+				pool:Prewarm(math.huge)
+			end).toThrow()
+			t.expect(function()
+				pool:Prewarm(-1)
+			end).toThrow()
+			pool:Prewarm(3)
+			pool:Destroy()
+			pool:Destroy() -- idempotent
+			t.expect(destroyed).toBe(3)
+			t.expect(pool:CountFree()).toBe(0)
+			t.expect(pool:CountInUse()).toBe(0)
+			t.expect(function()
+				pool:Acquire()
+			end).toThrow()
+		end)
 	end)
 end

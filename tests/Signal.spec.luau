@@ -42,15 +42,37 @@ return function(t: any)
 			signal:Fire()
 			t.expect(late).toBe(0)
 		end)
-		t.it("DisconnectAll removes everything", function()
+		t.it("DisconnectAll removes everything and marks all connections disconnected", function()
 			local signal = Signal.new()
 			local count = 0
-			signal:Connect(function()
+			local c1 = signal:Connect(function()
+				count += 1
+			end)
+			local c2 = signal:Connect(function()
 				count += 1
 			end)
 			signal:DisconnectAll()
-			signal:Fire()
+			t.expect(c1.Connected).toBe(false)
+			t.expect(c2.Connected).toBe(false)
+			signal:Fire() -- zero-listener fast path
 			t.expect(count).toBe(0)
+		end)
+		t.it("handles single-listener Once and connect-during-Fire cleanly", function()
+			local signal = Signal.new()
+			local calls = 0
+			local secondCalls = 0
+			signal:Once(function()
+				calls += 1
+				signal:Connect(function()
+					secondCalls += 1
+				end)
+			end)
+			signal:Fire()
+			t.expect(calls).toBe(1)
+			t.expect(secondCalls).toBe(0)
+			signal:Fire()
+			t.expect(calls).toBe(1)
+			t.expect(secondCalls).toBe(1)
 		end)
 	end)
 end

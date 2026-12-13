@@ -9,7 +9,7 @@ local function setup(options: any?)
 		table.insert(changes, { currency, balance, delta, reason })
 	end
 	local ledger = CurrencyLedger.new(config)
-	local wallet = { balances = { Coins = 100 } }
+	local wallet: CurrencyLedger.Wallet = { balances = { Coins = 100 } }
 	ledger:Attach(1, wallet)
 	return ledger, wallet, changes
 end
@@ -21,7 +21,8 @@ return function(t: any)
 			t.expect(wallet.balances.Gems).toBe(0)
 			t.expect((ledger:Credit(1, "Coins", 50, "quest"))).toBe(true)
 			t.expect(ledger:Balance(1, "Coins")).toBe(150)
-			t.expect(changes[1]).toEqual({ "Coins", 150, 50, "quest" })
+			local expectedChange: { any } = { "Coins", 150, 50, "quest" }
+			t.expect(changes[1]).toEqual(expectedChange)
 		end)
 		t.it("refuses invalid amounts and unknown currencies without changing anything", function()
 			local ledger = setup()

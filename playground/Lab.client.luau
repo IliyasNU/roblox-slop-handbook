@@ -1,7 +1,9 @@
 -- Local visual regression fixture. The scene, camera and HUD belong to this place only.
 local run = game:GetService("RunService")
 assert(game.PlaceId == 0 and run:IsStudio() and workspace:WaitForChild("HandbookAuditOnly"), "Lab only")
-local player = game.Players.LocalPlayer
+local Players = game:GetService("Players")
+local GuiService = game:GetService("GuiService")
+local player = Players.LocalPlayer
 local storage = game:GetService("ReplicatedStorage")
 local remote = storage:WaitForChild("Harvest")
 local m = storage.Modules
@@ -33,14 +35,14 @@ end
 local vec = Vector3.new
 local cf = CFrame.new
 local rng = Random.new(17)
-block(vec(120, 80, 1), cf(0, 3, -18), rgb(35, 27, 87))
+block(vec(120, 80, 1), cf(0, 3, -18), rgb(35, 27, 87), false)
 for _ = 1, 115 do
 	local w = rng:NextNumber(0.035, 0.14)
 	block(vec(w, w, w), cf(rng:NextNumber(-27, 27), rng:NextNumber(-12, 18), -15), rgb(173, 200, 255), true)
 end
 for i = -15, 15 do
 	local h = rng:NextNumber(3, 12)
-	block(vec(2, h, 3), cf(i * 2, -6, -10) * CFrame.Angles(0, 0.5, 0), rgb(58, 48, 118))
+	block(vec(2, h, 3), cf(i * 2, -6, -10) * CFrame.Angles(0, 0.5, 0), rgb(58, 48, 118), false)
 end
 for i = 0, 2 do
 	local d = 8 - i * 0.65
@@ -75,7 +77,7 @@ local pool = life:Add(require(m.ObjectPool.ObjectPool).new({
 pool:Prewarm(8)
 local force = false
 local function reduced()
-	return force or game.GuiService.ReducedMotionEnabled
+	return force or GuiService.ReducedMotionEnabled
 end
 local shake = life:Add(require(m.CameraShake.CameraShake).new({
 	reducedMotion = reduced,
@@ -134,13 +136,15 @@ local total = badge("Total", "", 0.12, 0.58, 48, navy, gold, false)
 local collect = badge("Collect", "COLLECT", 0.74, 0.6, 54, mint, navy, true)
 local motion = badge("Motion", "", 0.91, 0.55, 44, rgb(233, 224, 255), navy, true)
 local function layout()
+	-- Keep interactive buttons clear of Roblox's standard touch thumbstick (bottom-left) and jump (bottom-right) zones.
+	-- Note: Audit.server.luau disables CharacterAutoLoads, so those touch overlays do not render in this fixture.
 	local wide = hud.AbsoluteSize.Y < 450 and hud.AbsoluteSize.X > hud.AbsoluteSize.Y * 1.42
 	if wide then
-		total.Position = UDim2.fromScale(0.5, 0.11)
-		collect.Position = UDim2.fromScale(0.8, 0.76)
-		collect.Size = UDim2.new(0.31, 0, 0, 54)
-		motion.Position = UDim2.fromScale(0.2, 0.76)
-		motion.Size = UDim2.new(0.29, 0, 0, 44)
+		total.Position = UDim2.fromScale(0.5, 0.14)
+		collect.Position = UDim2.fromScale(0.5, 0.80)
+		collect.Size = UDim2.new(0.28, 0, 0, 50)
+		motion.Position = UDim2.fromScale(0.84, 0.14)
+		motion.Size = UDim2.new(0.24, 0, 0, 44)
 	else
 		total.Position = UDim2.fromScale(0.5, 0.12)
 		collect.Position = UDim2.fromScale(0.5, 0.74)
@@ -165,7 +169,7 @@ life:Connect(motion.Activated, function()
 	force = not force
 	redraw()
 end)
-life:Connect(game.GuiService:GetPropertyChangedSignal("ReducedMotionEnabled"), redraw)
+life:Connect(GuiService:GetPropertyChangedSignal("ReducedMotionEnabled"), redraw)
 life:Connect(collect.Activated, function()
 	remote:FireServer("collect")
 end)
@@ -224,6 +228,7 @@ scale.Scale = 0.75
 scale.Parent = fixture
 local detach = require(m.ButtonFeedback.ButtonFeedback).attach(fixture)
 detach()
+detach() -- idempotent
 assert(scale.Scale == 0.75, "button reset")
 fixture:Destroy()
 local label = Instance.new("TextLabel")
@@ -235,24 +240,32 @@ local c = require(m.AnimatedCounter.AnimatedCounter).new(label, {
 c:Set(45)
 assert(c:GetDisplayed() == 45, "instant total")
 c:Destroy()
+c:Set(99)
+assert(c:GetDisplayed() == 45, "counter set after destroy ignored")
 assert(not label:FindFirstChildOfClass("UIScale"), "owned scale survived")
 label:Destroy()
 local f = require(m.FloatingNumbers.FloatingNumbers).new({ maxActive = 2 })
 for i = 1, 12 do
 	f:Spawn(vec(0, 0, -200), i)
 end
-assert(#f._active == 2, "popup cap")
+assert(f:GetActiveCount() == 2, "popup cap")
 f:Destroy()
-assert(f._folder.Parent == nil, "popup cleanup")
+assert(f:GetActiveCount() == 0, "popup cleanup")
+f:Spawn(vec(0, 0, -200), 99)
+assert(f:GetActiveCount() == 0, "popup spawn after destroy ignored")
 local probe = require(m.CameraShake.CameraShake).new({
 	reducedMotion = function()
 		return true
 	end,
 	reducedMotionScale = 0,
 })
+probe:Start()
+probe:Start() -- idempotent
+probe:Stop()
 probe:AddTrauma(1)
 assert(probe:Update(0.01) == CFrame.identity, "motion override")
 probe:Destroy()
+assert(probe:Update(0.01) == CFrame.identity, "shake after destroy")
 hud:SetAttribute("ChecksPassed", true)
 life:Connect(script.Destroying, function()
 	life:Destroy()

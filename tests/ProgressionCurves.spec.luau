@@ -48,13 +48,13 @@ return function(t: any)
 			local segments = {
 				{
 					fromLevel = 0,
-					curve = function(x)
+					curve = function(x: number)
 						return x
 					end,
 				},
 				{
 					fromLevel = 10,
-					curve = function(x)
+					curve = function(x: number)
 						return 100 + x * 10
 					end,
 				},

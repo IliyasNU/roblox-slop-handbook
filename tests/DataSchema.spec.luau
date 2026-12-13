@@ -6,12 +6,12 @@ local function makeSchema()
 		version = 3,
 		defaults = { coins = 0, upgrades = {}, settings = { music = 0.8, sfx = 1 }, tags = { "new" } },
 		migrations = {
-			[2] = function(data)
+			[2] = function(data: { [string]: any }): { [string]: any }
 				data.coins = data.gold or 0
 				data.gold = nil
 				return data
 			end,
-			[3] = function(data)
+			[3] = function(data: { [string]: any }): { [string]: any }
 				data.settings = data.settings or {}
 				data.settings.music = data.settings.musicVolume or data.settings.music
 				data.settings.musicVolume = nil
@@ -50,6 +50,27 @@ return function(t: any)
 			t.expect(data.tags).toEqual({ "vip", "beta" })
 			t.expect(data.settings.music).toBe(0.8)
 		end)
+		t.it("returns a deep copy on same-version Migrate and reconciles sparse integer maps", function()
+			local schema = makeSchema()
+			local current: { [string]: any } = { version = 3, coins = 10, settings = { music = 0.5 } }
+			local migrated, info = schema:Migrate(current)
+			t.expect(info.migrated).toBe(false)
+			t.expect(migrated.settings.sfx).toBe(1)
+			-- Original input must not be mutated even when from == target.
+			t.expect(current.settings.sfx).toBe(nil)
+			migrated.settings.music = 0
+			t.expect(current.settings.music).toBe(0.5)
+
+			local sparseSchema = DataSchema.new({
+				version = 1,
+				defaults = { slots = { [1] = "empty", [3] = "locked" } },
+			})
+			local sparse: { [string]: any } = { slots = { [1] = "sword", [4] = "shield" } }
+			sparseSchema:Reconcile(sparse)
+			t.expect(sparse.slots[1]).toBe("sword")
+			t.expect(sparse.slots[3]).toBe("locked")
+			t.expect(sparse.slots[4]).toBe("shield")
+		end)
 		t.it("returns newer saves untouched", function()
 			local schema = makeSchema()
 			local future = { version = 9, coins = 1 }
@@ -64,7 +85,7 @@ return function(t: any)
 					version = 3,
 					defaults = {},
 					migrations = {
-						[3] = function(d)
+						[3] = function(d: { [string]: any }): { [string]: any }
 							return d
 						end,
 					},

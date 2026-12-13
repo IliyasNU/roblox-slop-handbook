@@ -192,17 +192,31 @@ def check_routes_and_specs() -> None:
     if imports != specs:
         error("tests/run.luau", "register each spec exactly once using a relative require")
     routes = (ROOT / "AGENTS.md").read_text(encoding="utf-8").partition("## Fast routes")[2].split("\n## ", 1)[0]
-    rows = [line for line in routes.splitlines() if "agent-skills/" in line]
-    for task, dependency in {
-        "Weather collection": "genres/simulators/",
-        "Cooperative horror": "genres/README.md#horror",
-        "Procedural destruction sandbox": "genres/destruction/",
-        "Multiplayer arena": "genres/README.md#shooters",
-        "Factory tycoon": "genres/tycoons/",
-        "Existing simulator HUD and VFX": "playground/README.md",
-    }.items():
-        if not any(line.startswith("| " + task + " |") and dependency in line for line in rows):
-            error("AGENTS.md", f"missing route for {task} to {dependency}")
+    rows = [
+        line for line in routes.splitlines()
+        if line.startswith("|") and not line.startswith("|---") and not line.startswith("| Task |")
+    ]
+    if not rows:
+        error("AGENTS.md", "Fast routes table has no task rows")
+    for row in rows:
+        cols = [col.strip() for col in row.strip().strip("|").split("|")]
+        if len(cols) != 3 or not cols[0] or not cols[2]:
+            error("AGENTS.md", f"malformed Fast routes row: {row}")
+            continue
+        links = [match.group(2) for match in LINK_RE.finditer(cols[1])]
+        skill_links = [target for target in links if target.startswith("agent-skills/") and target.endswith("/SKILL.md")]
+        doc_links = [target for target in links if not target.startswith("agent-skills/")]
+        if not skill_links:
+            error("AGENTS.md", f"Fast routes row '{cols[0]}' must link a skill in agent-skills/*/SKILL.md")
+        if not doc_links:
+            error("AGENTS.md", f"Fast routes row '{cols[0]}' must link at least one handbook guide or sample")
+        for target in links:
+            path_part, _, anchor = target.partition("#")
+            resolved = (ROOT / path_part).resolve()
+            if not resolved.is_relative_to(ROOT) or not resolved.is_file():
+                error("AGENTS.md", f"Fast routes row '{cols[0]}' has missing file '{target}'")
+            elif anchor and resolved.suffix == ".md" and anchor not in heading_anchors(resolved.read_text(encoding="utf-8")):
+                error("AGENTS.md", f"Fast routes row '{cols[0]}' has missing anchor '{target}'")
     print(f"Checked {len(rows)} routes, {len(skills)} skills, {references} skill paths and {len(specs)} spec registrations.")
 
 
