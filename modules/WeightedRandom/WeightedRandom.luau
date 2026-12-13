@@ -7,6 +7,7 @@
 	API
 		WeightedRandom.new(entries: { Entry }, options: Options?): WeightedTable
 		tbl:Odds(luck: Luck?): { Odd }       -- every entry with probability in [0, 1]; the sum is 1
+		tbl:OddsWithPity(state: PityState, rule: PityRule, luck: Luck?): { Odd }
 		tbl:Roll(luck: Luck?): Entry
 		tbl:RollWithPity(state: PityState, rule: PityRule, luck: Luck?): (Entry, boolean)
 		                                     -- the boolean is true when pity forced the result
@@ -23,8 +24,8 @@
 		local eggs = WeightedRandom.new(Config.EggTables.basic)
 		local state = profile.Data.pity.basic      -- { counter = 0 }
 		local entry, forced = eggs:RollWithPity(state, { threshold = 50, minTier = 4 })
-		-- show odds before any purchase: eggs:Odds(currentLuck)
-	BEHAVIOR   Odds and rolls use identical effective weights, so displayed odds match real odds.
+		-- show odds before any purchase: eggs:OddsWithPity(state, rule, currentLuck)
+	BEHAVIOR   Odds covers ordinary rolls. OddsWithPity returns eligible rows for the next roll.
 	           Luck multipliers are clamped to maxLuckMultiplier (default 10).
 	ERRORS     Invalid entries (empty list, duplicate ids, non-positive or non-finite weights) raise at
 	           construction. A pity rule with no eligible entries raises (configuration error).
@@ -125,21 +126,46 @@ local function pick(self: WeightedTable, candidates: { Entry }, luck: Luck?): En
 	return table.clone(lastPositive :: Entry)
 end
 
-function WeightedRandom.Odds(self: WeightedTable, luck: Luck?): { Odd }
+local function distribution(self: WeightedTable, candidates: { Entry }, luck: Luck?): { Odd }
 	local total = 0
-	for _, entry in self._entries do
+	for _, entry in candidates do
 		total += effectiveWeight(self, entry, luck)
 	end
 	assert(total > 0 and total < math.huge, "invalid total weight")
 	local result: { Odd } = {}
-	for _, entry in self._entries do
+	for _, entry in candidates do
 		table.insert(result, {
 			id = entry.id,
 			tier = entry.tier or 1,
-			probability = if total > 0 then effectiveWeight(self, entry, luck) / total else 0,
+			probability = effectiveWeight(self, entry, luck) / total,
 		})
 	end
 	return result
+end
+
+function WeightedRandom.Odds(self: WeightedTable, luck: Luck?): { Odd }
+	return distribution(self, self._entries, luck)
+end
+
+local function candidatesFor(self: WeightedTable, state: PityState, rule: PityRule): ({ Entry }, boolean)
+	assert(state.counter >= 0 and state.counter % 1 == 0, "invalid pity counter")
+	assert(rule.threshold >= 1 and rule.threshold % 1 == 0, "invalid pity threshold")
+	if state.counter >= rule.threshold - 1 then
+		local eligible: { Entry } = {}
+		for _, entry in self._entries do
+			if (entry.tier or 1) >= rule.minTier then
+				table.insert(eligible, entry)
+			end
+		end
+		assert(#eligible > 0, "pity rule has no eligible entries at minTier " .. rule.minTier)
+		return eligible, true
+	end
+	return self._entries, false
+end
+
+function WeightedRandom.OddsWithPity(self: WeightedTable, state: PityState, rule: PityRule, luck: Luck?): { Odd }
+	local candidates = candidatesFor(self, state, rule)
+	return distribution(self, candidates, luck)
 end
 
 function WeightedRandom.Roll(self: WeightedTable, luck: Luck?): Entry
@@ -152,26 +178,14 @@ function WeightedRandom.RollWithPity(
 	rule: PityRule,
 	luck: Luck?
 ): (Entry, boolean)
-	assert(rule.threshold >= 1, "pity threshold must be >= 1")
-	if state.counter >= rule.threshold - 1 then
-		local eligible: { Entry } = {}
-		for _, entry in self._entries do
-			if (entry.tier or 1) >= rule.minTier then
-				table.insert(eligible, entry)
-			end
-		end
-		assert(#eligible > 0, "pity rule has no eligible entries at minTier " .. rule.minTier)
-		local guaranteed = pick(self, eligible, luck)
-		state.counter = 0
-		return guaranteed, true
-	end
-	local entry = pick(self, self._entries, luck)
+	local candidates, forced = candidatesFor(self, state, rule)
+	local entry = pick(self, candidates, luck)
 	if (entry.tier or 1) >= rule.minTier then
 		state.counter = 0
 	else
 		state.counter += 1
 	end
-	return entry, false
+	return entry, forced
 end
 
 function WeightedRandom.formatPercent(probability: number, decimals: number?): string

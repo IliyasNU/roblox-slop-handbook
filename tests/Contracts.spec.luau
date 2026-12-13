@@ -98,12 +98,16 @@ return function(t: any)
 		t.it("a failed enter drops its queued work and releases busy state", function()
 			local m = FSM.new({
 				initial = "A",
-				states = { A = {}, B = {
-					enter = function(machine)
-						machine:Transition("A")
-						error("enter")
-					end,
-				}, C = {} },
+				states = {
+					A = {},
+					B = {
+						enter = function(machine)
+							machine:Transition("A")
+							error("enter")
+						end,
+					},
+					C = {},
+				},
 			})
 			t.expect(function()
 				m:Transition("B")
@@ -186,6 +190,28 @@ return function(t: any)
 			t.expect(function()
 				pool:Odds(luck)
 			end).toThrow()
+		end)
+		t.it("preview reflects eligibility and luck without consuming the guarantee", function()
+			local pool = Rolls.new(
+				{ { id = "a", weight = 8 }, { id = "b", weight = 1, tier = 2 }, { id = "c", weight = 1, tier = 3 } },
+				{
+					rng = function()
+						return 0
+					end,
+				}
+			)
+			local state = { counter = 2 }
+			local rule = { threshold = 3, minTier = 2 }
+			local luck = { minTier = 3, multiplier = 3 }
+			local preview = pool:OddsWithPity(state, rule, luck)
+			t.expect(#preview).toBe(2)
+			t.expect(preview[1].probability).toBe(0.25)
+			t.expect(preview[2].probability).toBe(0.75)
+			t.expect(state.counter).toBe(2)
+			local selected, forced = pool:RollWithPity(state, rule, luck)
+			t.expect(forced).toBe(true)
+			t.expect(selected.id).toBe(preview[1].id)
+			t.expect(#pool:OddsWithPity(state, rule, luck)).toBe(3)
 		end)
 		t.it("a backwards clock cannot mint extra tokens", function()
 			local time = 10
