@@ -40,8 +40,19 @@ export type Config = {
 	reducedMotion: (() -> boolean)?,
 }
 
+local function isFinite(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
 function ButtonFeedback.attach(button: GuiButton, config: Config?): () -> ()
 	local cfg: Config = config or {}
+	local hoverScale = if cfg.hoverScale == nil then 1.06 else cfg.hoverScale
+	local pressScale = if cfg.pressScale == nil then 0.92 else cfg.pressScale
+	local pitchJitter = if cfg.pitchJitter == nil then 0.06 else cfg.pitchJitter
+	assert(isFinite(hoverScale) and hoverScale > 0, "hoverScale must be finite and > 0")
+	assert(isFinite(pressScale) and pressScale > 0, "pressScale must be finite and > 0")
+	assert(isFinite(pitchJitter) and pitchJitter >= 0, "pitchJitter must be finite and >= 0")
+
 	local uiScale = button:FindFirstChildOfClass("UIScale")
 	local owned = uiScale == nil
 	if uiScale == nil then
@@ -52,6 +63,8 @@ function ButtonFeedback.attach(button: GuiButton, config: Config?): () -> ()
 	local scaleObject = uiScale :: UIScale
 	local base = scaleObject.Scale
 	local hovered = false
+	local pressed = false
+	local detached = false
 	local current: Tween? = nil
 	local connections: { RBXScriptConnection } = {}
 
@@ -65,6 +78,7 @@ function ButtonFeedback.attach(button: GuiButton, config: Config?): () -> ()
 	local function tweenTo(scale: number, duration: number, style: Enum.EasingStyle)
 		if current then
 			current:Cancel()
+			current = nil
 		end
 		if reduced() then
 			scaleObject.Scale = base
@@ -80,34 +94,61 @@ function ButtonFeedback.attach(button: GuiButton, config: Config?): () -> ()
 	end
 
 	local function resting(): number
-		return if hovered then (cfg.hoverScale or 1.06) else 1
+		return if hovered then hoverScale else 1
 	end
 
 	local function onEnter()
 		hovered = true
-		tweenTo(resting(), 0.12, Enum.EasingStyle.Quad)
+		if not pressed then
+			tweenTo(resting(), 0.12, Enum.EasingStyle.Quad)
+		end
 	end
 
 	local function onLeave()
 		hovered = false
+		pressed = false
 		tweenTo(1, 0.12, Enum.EasingStyle.Quad)
 	end
 
 	local function onDown()
-		tweenTo(cfg.pressScale or 0.92, 0.06, Enum.EasingStyle.Quad)
+		pressed = true
+		tweenTo(pressScale, 0.06, Enum.EasingStyle.Quad)
 	end
 
 	local function onUp()
+		if not pressed then
+			return
+		end
+		pressed = false
 		tweenTo(resting(), 0.28, Enum.EasingStyle.Back)
+	end
+
+	local function onInputBegan(input: InputObject)
+		if input.KeyCode == Enum.KeyCode.ButtonA then
+			onDown()
+		end
+	end
+
+	local function onInputEnded(input: InputObject)
+		if
+			input.UserInputType == Enum.UserInputType.Touch
+			or input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.KeyCode == Enum.KeyCode.ButtonA
+		then
+			onUp()
+		end
 	end
 
 	local function onActivated()
 		local sound = cfg.sound
-		if sound then
-			local jitter = cfg.pitchJitter or 0.06
+		if sound and sound.SoundId ~= "" then
 			local speed = sound.PlaybackSpeed
-			sound.PlaybackSpeed = speed * (1 + (math.random() * 2 - 1) * jitter)
-			SoundService:PlayLocalSound(sound)
+			local nextSpeed = math.max(0.05, speed * (1 + (math.random() * 2 - 1) * pitchJitter))
+			sound.PlaybackSpeed = nextSpeed
+			pcall(function()
+				SoundService:PlayLocalSound(sound)
+				return true
+			end)
 			sound.PlaybackSpeed = speed
 		end
 	end
@@ -118,15 +159,22 @@ function ButtonFeedback.attach(button: GuiButton, config: Config?): () -> ()
 	table.insert(connections, button.SelectionLost:Connect(onLeave))
 	table.insert(connections, button.MouseButton1Down:Connect(onDown))
 	table.insert(connections, button.MouseButton1Up:Connect(onUp))
+	table.insert(connections, button.InputBegan:Connect(onInputBegan))
+	table.insert(connections, button.InputEnded:Connect(onInputEnded))
 	table.insert(connections, button.Activated:Connect(onActivated))
 
 	return function()
+		if detached then
+			return
+		end
+		detached = true
 		for _, connection in connections do
 			connection:Disconnect()
 		end
 		table.clear(connections)
 		if current then
 			current:Cancel()
+			current = nil
 		end
 		if owned then
 			scaleObject:Destroy()

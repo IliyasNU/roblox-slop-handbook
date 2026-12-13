@@ -51,6 +51,9 @@ script.Destroying:Connect(function()
 	connection:Disconnect()
 end)
 remote.Parent = storage
+local vecCheck = Guard.t.vector3({ maxMagnitude = 100 })
+assert((vecCheck(Vector3.new(3, 4, 0))), "valid vector rejected")
+assert(not (vecCheck(Vector3.new(3e38, 3e38, 3e38))), "infinite magnitude vector accepted")
 local ok, result = pcall(require, script.Parent.Specs.run)
 workspace:SetAttribute("SpecsPassed", ok and result == true)
 if not ok then

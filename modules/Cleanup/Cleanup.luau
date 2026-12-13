@@ -33,6 +33,10 @@ type Fields = {
 }
 export type Cleanup = typeof(setmetatable({} :: Fields, Cleanup))
 
+local function isCleanableTable(item: any): boolean
+	return type(item.Destroy) == "function" or type(item.destroy) == "function" or type(item.Disconnect) == "function"
+end
+
 local function release(item: any)
 	local kind = typeof(item)
 	if kind == "function" then
@@ -42,6 +46,10 @@ local function release(item: any)
 	elseif kind == "Instance" then
 		item:Destroy()
 	elseif kind == "thread" then
+		if item == coroutine.running() then
+			-- Skipping self-cancellation ensures the remaining items in this scope still get released.
+			return
+		end
 		-- `task` is a Roblox global; outside Roblox (unit tests) fall back to coroutine.close.
 		local taskLib: any = task
 		if taskLib ~= nil and taskLib.cancel ~= nil then
@@ -75,7 +83,11 @@ end
 
 function Cleanup.Add(self: Cleanup, item: any): any
 	assert(not self._destroyed, "Cleanup:Add called after Destroy")
-	assert(SUPPORTED[typeof(item)], "Cleanup:Add does not support type " .. typeof(item))
+	local kind = typeof(item)
+	assert(SUPPORTED[kind], "Cleanup:Add does not support type " .. kind)
+	if kind == "table" then
+		assert(isCleanableTable(item), "Cleanup:Add table item needs Destroy, destroy or Disconnect")
+	end
 	table.insert(self._items, item)
 	return item
 end

@@ -65,6 +65,12 @@ under the same conditions. The preview lists eligible rows only. Invalidate an o
 the counter or the table changes. Ordinary `Odds(luck)` ignores guarantees. Never round a possible
 outcome down to a visible 0%. Verify policy eligibility separately.
 
+Pass the full preview to `WeightedRandom.formatOdds(preview)` once per offer change.
+It returns labels in input order, balancing the last displayed digits to total 100%.
+Show a rounding notice [S:rbx-effective-odds]. Validate the catalog first. A missing distribution
+or a positive probability below 1e-8 exceeds this formatter's supported contract and raises an error.
+Withhold the offer until its odds can be represented. Reserve `formatPercent` for individual compact labels.
+
 ### Duplicates
 
 Convert duplicates into something useful: shards toward a guaranteed pick, an upgrade of the owned copy

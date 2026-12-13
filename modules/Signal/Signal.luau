@@ -83,7 +83,21 @@ function Signal.Once(self: Signal, handler: (...any) -> ()): Connection
 end
 
 function Signal.Fire(self: Signal, ...: any)
-	-- Snapshot so connects and disconnects during Fire behave predictably.
+	local count = #self._handlers
+	if count == 0 then
+		return
+	end
+	if count == 1 then
+		local connection = self._handlers[1]
+		if connection.Connected then
+			if connection._once then
+				connection:Disconnect()
+			end
+			connection._handler(...)
+		end
+		return
+	end
+	-- Snapshot when multiple listeners exist so connects and disconnects during Fire behave predictably.
 	local snapshot = table.clone(self._handlers)
 	for _, connection in snapshot do
 		if connection.Connected then
@@ -96,8 +110,13 @@ function Signal.Fire(self: Signal, ...: any)
 end
 
 function Signal.DisconnectAll(self: Signal)
-	for _, connection in table.clone(self._handlers) do
-		connection:Disconnect()
+	local handlers = self._handlers
+	if #handlers == 0 then
+		return
+	end
+	self._handlers = {}
+	for _, connection in handlers do
+		connection.Connected = false
 	end
 end
 

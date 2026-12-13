@@ -357,6 +357,30 @@ A 10 would require broad production evidence. Each row uses the same criterion b
 4. Profile a low-end phone with a moving avatar, translated strings and audio. Measure missed taps, frame percentiles, instance recovery and cue timing. Include a human comfort pass.
 5. Keep a single source registry and link to module evidence instead of repeating status prose. Replace unmeasured earnings and day estimates with dated case studies as evidence becomes available.
 
-**Verified** — local commands, scoped review, server specs, client probes and rendered examples above.
-**Unverified** — hosted CI, multi-user behavior, physical devices, gamepad, audio, live purchases, player testing, sales and productivity.
+**Verified (at `ec801b1`)** — local commands, scoped review, server specs, client probes and rendered examples above.
+**Unverified** — multi-user behavior, physical devices, gamepad, audio, live purchases, player testing, sales and productivity.
 **Assumption** — a solo developer benefits most from reusable, bounded modules and a reproducible local feedback loop. Existing games were outside scope.
+
+## Post-audit peer-review hardening (2026-12-13)
+
+Following an independent read-only peer review of commit `ec801b1`, a follow-up engineering hardening pass resolved additional defects while keeping the historical `ec801b1` audit record above intact:
+
+- **Security and bucket lifecycle (`RemoteGuard`)**: replaced weak-keyed `Player` tables (which can GC while a player stays connected if no strong Luau reference exists) with `player.UserId`-keyed buckets cleared on `Players.PlayerRemoving` and `:Disconnect()`; added `spec.rate` and validator option validation, backwards-clock clamping, and finite `Vector3.Magnitude` checks.
+- **RNG validation at `e4e469e` (`WeightedRandom`)**: made pity eligibility checks eager on roll 1, rejected non-positive/non-finite luck multipliers and invalid `maxLuckMultiplier`, and ensured `formatPercent` never rounds positive probabilities down to `"0%"` (now `"<0.01%"`, etc.).
+- **Client feedback and performance (`FloatingNumbers`, `Spring`, `ButtonFeedback`, `AnimatedCounter`, `CameraShake`)**: removed per-hit `TweenService:Create` allocations in `FloatingNumbers` (single idle-disconnecting `RenderStepped` loop, `Terrain` `Attachment` anchors, stud-scaled billboards, `_destroyed` guard, public `GetActiveCount()`); replaced `Spring`'s adaptive Euler substepping loop with O(1) closed-form analytical integration + `Step(NaN)` guard; added `InputEnded` touch drag-off and gamepad `ButtonA` handling in `ButtonFeedback`; clamped `dt` against lag spikes and added `_destroyed` guards in `AnimatedCounter` and `CameraShake`.
+- **Core primitives (`StateMachine`, `DataSchema`, `NumberFormat`, `Cleanup`, `ObjectPool`, `Signal`)**: queued transitions during `initial.enter`, preserved `OnChanged` notification on `enter` errors, added `onRefused` for refused queued transitions, fixed duplicate listener unsubscribe identity, made `DataSchema:Migrate` copy consistently and `isArray` inspect keys explicitly, eliminated `"-0"` and invalid `decimals`/`duration` edge cases in `NumberFormat`, rejected plain tables and self-canceling running threads in `Cleanup`, added finite bounds and isolated `Destroy` in `ObjectPool`, and added 0/1-listener fast paths + O(N) `DisconnectAll` in `Signal`.
+- **Tooling and docs**: expanded `luau-lsp analyze` in `scripts/check-luau.sh` to cover `tests/` and `genres/`, added assertions to `tests/algorithm_ports.py`, expanded the Lune unit suite to 84 passing cases, replaced hardcoded route checks in `scripts/check.py` with structural validation, documented `RaycastParams.ExcludeInstances`/`IncludeInstances` [S:rbx-docs-raycast-params] and `Highlight.Enabled = false` slot consumption [S:rbx-docs-highlight], fixed `genres/incremental/README.md`, and corrected metadata in `research/sources.toml`.
+
+The initial Linux run at `e4e469e` covered 84 cases in Lune. The subsequent Windows review
+reproduced a negative pool count, false certainty in rounded labels and an 8.6 pixel overlap at peak pulse.
+
+## PR 1 follow-up verification
+
+**`TESTED` — Test: 2026-12-13, local Star Lab, one client and server.** The rebuilt Studio server,
+Luau CLI and Lune each passed 89 cases. Tests now cover pool teardown inside callbacks, late returns,
+exclusive percentage endpoints and balanced odds. The client passed its startup probes.
+On the iPhone 17 Pro emulator, the first reward updated Stars from 0 to 25 with a minimum observed
+gap of 66.4 pixels between Total and Motion. Low motion and Collect updated the balance to 50.
+Portrait controls had a 73.4 pixel gap. Landscape spacing returned to 85 pixels at rest after rotation.
+See [the revised capture](playground/README.md#captured-evidence). No physical phone, purchases
+or multiplayer sessions were used in this check.

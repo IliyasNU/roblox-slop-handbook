@@ -72,13 +72,20 @@ function NumberFormat.abbreviate(value: number, decimals: number?, trimZeros: bo
 	elseif value == -math.huge then
 		return "-inf"
 	end
-	local places = decimals or 2
+	local places = if decimals == nil then 2 else decimals
+	assert(
+		type(places) == "number" and places == places and places >= 0 and places <= 10 and places % 1 == 0,
+		"decimals must be an integer in [0, 10]"
+	)
 	local trim = if trimZeros == nil then true else trimZeros
 	local sign = if value < 0 then "-" else ""
 	local magnitude = math.abs(value)
 
 	if magnitude < 1000 then
 		local rounded = roundTo(magnitude, places)
+		if rounded == 0 then
+			return fixed(0, places, trim)
+		end
 		if rounded < 1000 then
 			return sign .. fixed(rounded, places, trim)
 		end
@@ -109,8 +116,12 @@ function NumberFormat.commas(value: number): string
 	if value ~= value or value == math.huge or value == -math.huge then
 		return tostring(value)
 	end
+	local truncated = math.floor(math.abs(value))
+	if truncated == 0 then
+		return "0"
+	end
 	local sign = if value < 0 then "-" else ""
-	local digits = string.format("%.0f", math.floor(math.abs(value)))
+	local digits = string.format("%.0f", truncated)
 	local groups = {}
 	local first = #digits % 3
 	if first > 0 then
@@ -124,7 +135,14 @@ end
 
 function NumberFormat.duration(seconds: number): string
 	assert(type(seconds) == "number", "duration expects a number")
-	local total = math.max(0, math.floor(seconds))
+	if seconds ~= seconds then
+		return "NaN"
+	elseif seconds == math.huge then
+		return "inf"
+	elseif seconds <= 0 then
+		return "0s"
+	end
+	local total = math.floor(seconds)
 	local hours = total // 3600
 	local minutes = (total % 3600) // 60
 	local secs = total % 60

@@ -6,6 +6,74 @@ updated: 2026-12-13
 
 # Changelog
 
+## PR 1 follow-up (2026-12-13)
+
+- Added adaptive single percentages and balanced full-table labels in WeightedRandom.
+- Kept pool counters at zero during callback teardown and ignored late releases.
+- Reserved room for the animated total on wide phones and added a Studio layout probe.
+- Verified 89 cases in Luau CLI, Lune and Studio. See [the follow-up](AUDIT.md#pr-1-follow-up-verification).
+
+## 0.3.0: 2026-12-13 (iteration 3, peer-review engineering hardening)
+
+### Fixed
+
+- **RemoteGuard**: replaced weak-keyed `Player` buckets (vulnerable to GC reset while a player remains connected)
+  with strong `player.UserId` buckets cleared on `Players.PlayerRemoving` and on `:Disconnect()`, added rate/validator
+  config validation, backwards-clock clamping, and finite `Vector3.Magnitude` enforcement.
+- **WeightedRandom**: checked pity rule eligibility eagerly on roll 1, validated `maxLuckMultiplier` and `luck.multiplier`,
+  and prevented `formatPercent` from rounding positive probabilities down to `"0%"` (now `"<0.01%"`, etc.).
+- **FloatingNumbers**: eliminated per-hit `TweenService:Create` Instance allocations by driving pop/rise/fade on one
+  idle-disconnecting `RenderStepped` loop, switched anchors to `Attachment` under `workspace.Terrain`, switched default
+  sizing to world-space studs (`UDim2.fromScale`), fixed `999999 -> "1000K"` / `"-0"` formatting, added `_destroyed`
+  guard and public `GetActiveCount()`.
+- **StateMachine**: ran `initial.enter` with `_busy = true` so initial transitions queue as documented, notified
+  `OnChanged` observers (with `pcall` isolation) even when `enter` throws, added optional `onRefused` callback for
+  refused queued transitions, and fixed duplicate listener unsubscribe identity.
+- **Spring**: replaced adaptive Euler sub-stepping loop (up to ~6,334 steps/frame at extreme stiffness) with O(1)
+  closed-form analytical damped harmonic oscillator integration across underdamped, critically damped, and overdamped
+  regimes, plus `Step(NaN)` and finite-input guards.
+- **Remaining modules**: hardened `DataSchema` (consistent deep copy on `Migrate`, exact key check in `isArray`),
+  `NumberFormat` (no `"-0"`, `decimals` bounds, non-finite `duration`), `ButtonFeedback` (`InputEnded` touch drag-off
+  release, gamepad `ButtonA` squash, safe sound speed restore, idempotent detach), `AnimatedCounter` (no `"-0"`,
+  skip no-op `RenderStepped`, `_destroyed` guard, `dt` clamp), `CameraShake` (`dt` clamp so hitches do not erase
+  trauma, `_destroyed` guard, config validation), `Cleanup` (reject plain tables without cleanup methods, skip
+  self-canceling running thread), `ObjectPool` (reject non-finite `max`/`Prewarm`, `_destroyed` guard, isolated
+  `Destroy` callbacks), and `Signal` (0/1-listener `Fire` fast paths and O(N) `DisconnectAll`).
+- **Tests, playground and CI**: added 13 regression tests (84 total in Lune, including `RemoteGuard.connect` end-to-end
+  coverage), synced `tests/algorithm_ports.py` with real assertions, expanded `luau-lsp analyze` in
+  `scripts/check-luau.sh` to cover `tests/` and `genres/`, replaced hardcoded route names in `scripts/check.py` with
+  structural table validation, and updated `playground/Lab.client.luau` + `Audit.server.luau` to use public APIs,
+  exercise `CameraShake:Start()/Stop()` and `Vector3` overflow checks, and avoid mobile touch-control zones.
+- **Documentation and sources**: fixed broken `ledger:credit` call in [genres/incremental/README.md](genres/incremental/README.md),
+  added `RaycastParams.ExcludeInstances`/`IncludeInstances` to [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md),
+  documented `Highlight.Enabled = false` slot consumption, updated `luau-analyze` to `luau-lsp analyze` in
+  [CONTRIBUTING.md](CONTRIBUTING.md), and corrected license/type metadata in [research/sources.toml](research/sources.toml).
+
+### Verification performed
+
+- `stylua --check`, `selene` (0 errors, 0 warnings), `luau-lsp analyze` across `modules/`, `tests/`, and `genres/`.
+- `lune run tests/run.luau`: 84 passed, 0 failed.
+- `python3 tests/algorithm_ports.py`: all assertions passed.
+- `python3 scripts/check.py`: 0 errors, 0 warnings.
+- `python3 scripts/build_playground.py`: built `build/HandbookLab.rbxlx`.
+- `python3 economy/simulate_progression.py economy/sim-config.example.json --hours 2`: passed.
+
+### Not verified
+
+- Studio verification was pending at `e4e469e` and completed in the follow-up above.
+- Multi-client tests, physical mobile hardware profiling, gamepad hardware, and audio playback remain unverified.
+
+## 0.2.0: 2026-12-13 (iteration 2, audit, Studio lab and CI gating)
+
+### Added and fixed
+
+- Published [AUDIT.md](AUDIT.md) and built [Star Lab](playground/README.md) (`scripts/build_playground.py`,
+  `playground/Audit.server.luau`, `playground/Lab.client.luau`, and Studio captures under `playground/screens/`).
+- Fixed strict Luau diagnostics, added `tests/Contracts.spec.luau` (expanding unit tests from 54 to 71),
+  added `WeightedRandom:OddsWithPity`, and gated CI Luau checks with pinned Rokit tools and Roblox definitions.
+- Expanded `scripts/check.py` to check skill `Load` paths and spec registrations; expanded `research/sources.toml`
+  from 58 to 70 entries.
+
 ## 0.1.0: 2026-12-13 (iteration 1, foundation)
 
 ### Added

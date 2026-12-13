@@ -70,16 +70,17 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 | [rbx-docs-luau-runtime](#rbx-docs-luau-runtime) | Luau runtime docs: native code generation, ephemeral APIs, transparent batching | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
 | [rbx-docs-performance](#rbx-docs-performance) | Performance optimization: improve, test on hardware, streaming | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
 | [rbx-docs-engine-llms-txt](#rbx-docs-engine-llms-txt) | Roblox Engine API Reference index (llms.txt) | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
-| [rbx-receipts](#rbx-receipts) | MarketplaceService | official-docs | partial | `RESEARCHED` | 2026-12-13 |
-| [rbx-effective-odds](#rbx-effective-odds) | Paid random items | official-docs | partial | `RESEARCHED` | 2026-12-13 |
-| [rbx-prediction](#rbx-prediction) | Server authority | official-docs | partial | `RESEARCHED` | 2026-12-13 |
-| [rbx-comfort](#rbx-comfort) | Accessibility | official-docs | partial | `RESEARCHED` | 2026-12-13 |
-| [profile-api](#profile-api) | ProfileStore API | official-docs | partial | `RESEARCHED` | 2026-12-13 |
-| [aju-rollout](#aju-rollout) | Avatar Joint Upgrade on February 18 | official-news | partial | `RESEARCHED` | 2026-12-13 |
+| [rbx-receipts](#rbx-receipts) | MarketplaceService | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
+| [rbx-effective-odds](#rbx-effective-odds) | Paid random items | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
+| [rbx-prediction](#rbx-prediction) | Server authority | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
+| [rbx-comfort](#rbx-comfort) | Accessibility | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
+| [rbx-docs-raycast-params](#rbx-docs-raycast-params) | RaycastParams engine reference (ExcludeInstances and IncludeInstances) | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
+| [profile-api](#profile-api) | ProfileStore API | repo | partial | `RESEARCHED` | 2026-12-13 |
+| [aju-rollout](#aju-rollout) | Avatar Joint Upgrade on February 18 | official-news | partial | `DOCUMENTED` | 2026-12-13 |
 | [garden-ui](#garden-ui) | Grow a Garden beginner guide | article | partial | `RESEARCHED` | 2026-12-13 |
 | [egg-ui](#egg-ui) | Steal an Egg hidden secrets | article | partial | `RESEARCHED` | 2026-12-13 |
 | [cube-up](#cube-up) | Cube Up postmortem | article | partial | `RESEARCHED` | 2026-12-13 |
-| [blender-uv](#blender-uv) | UV Operators | official-docs | partial | `RESEARCHED` | 2026-12-13 |
+| [blender-uv](#blender-uv) | UV Operators | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
 | [android-pacing](#android-pacing) | Frame Pacing library | official-docs | partial | `RESEARCHED` | 2026-12-13 |
 | [feedback-thread](#feedback-thread) | Do you collect feedback ingame? | article | partial | `RESEARCHED` | 2026-12-13 |
 
@@ -365,9 +366,9 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `DOCUMENTED`
 - **License:** CC BY 4.0
 - **Relevant sections:** Limitations
-- **Cited in:** [engineering/performance-mobile.md](engineering/performance-mobile.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md), [game-juice/README.md](game-juice/README.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [engineering/performance-mobile.md](engineering/performance-mobile.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md), [game-juice/README.md](game-juice/README.md)
 
-**Extracted knowledge.** Only 255 Highlight instances display at once on a client. Extra ones are silently ignored.
+**Extracted knowledge.** Only 255 Highlight instances can be active per client. Extra ones are silently ignored. A Highlight with Enabled = false does not display, but still occupies one of the 255 available slots; destroy permanently disabled Highlight instances instead of leaving them disabled.
 
 ## rbx-docs-guiservice
 
@@ -841,10 +842,10 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 
 - **Title:** MarketplaceService
 - **URL:** <https://create.roblox.com/docs/reference/engine/classes/MarketplaceService>
-- **Author:** Roblox
+- **Author:** Roblox Corporation
 - **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
-- **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Access:** partial | **Status:** `DOCUMENTED`
+- **License:** CC BY 4.0
 - **Relevant sections:** ProcessReceipt
 - **Cited in:** [AUDIT.md](AUDIT.md), [engineering/data-persistence.md](engineering/data-persistence.md)
 
@@ -854,23 +855,23 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 
 - **Title:** Paid random items
 - **URL:** <https://create.roblox.com/docs/production/monetization/paid-random-items>
-- **Author:** Roblox
+- **Author:** Roblox Corporation
 - **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
-- **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Access:** partial | **Status:** `DOCUMENTED`
+- **License:** CC BY 4.0
 - **Relevant sections:** Item odds disclosures
 - **Cited in:** [AUDIT.md](AUDIT.md), [genres/rng-collection/README.md](genres/rng-collection/README.md)
 
-**Extracted knowledge.** Review the currently attainable outcomes and actual odds before a paid roll, including modifiers.
+**Extracted knowledge.** Review the currently attainable outcomes and actual odds before a paid roll, including modifiers. Positive probabilities must not be rounded down to 0%.
 
 ## rbx-prediction
 
 - **Title:** Server authority
 - **URL:** <https://create.roblox.com/docs/projects/server-authority>
-- **Author:** Roblox
-- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
-- **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Author:** Roblox Corporation
+- **Type:** official-docs | **Published:** 2026-07-09 | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `DOCUMENTED`
+- **License:** CC BY 4.0
 - **Relevant sections:** Workspace prerequisites
 - **Cited in:** [AUDIT.md](AUDIT.md), [engineering/networking-security.md](engineering/networking-security.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md)
 
@@ -880,23 +881,36 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 
 - **Title:** Accessibility
 - **URL:** <https://create.roblox.com/docs/production/publishing/accessibility>
-- **Author:** Roblox
+- **Author:** Roblox Corporation
 - **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
-- **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Access:** partial | **Status:** `DOCUMENTED`
+- **License:** CC BY 4.0
 - **Relevant sections:** Reduced motion
 - **Cited in:** [game-juice/README.md](game-juice/README.md), [playground/README.md](playground/README.md)
 
 **Extracted knowledge.** Respect the platform preference when selecting animation behavior.
 
+## rbx-docs-raycast-params
+
+- **Title:** RaycastParams engine reference (ExcludeInstances and IncludeInstances)
+- **URL:** <https://create.roblox.com/docs/reference/engine/datatypes/RaycastParams>
+- **Author:** Roblox Corporation
+- **Type:** official-docs | **Published:** 2026-04-07 | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `DOCUMENTED`
+- **License:** CC BY 4.0
+- **Relevant sections:** ExcludeInstances; IncludeInstances; FilterDescendantsInstances
+- **Cited in:** [AUDIT.md](AUDIT.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md)
+
+**Extracted knowledge.** ExcludeInstances and IncludeInstances supersede FilterDescendantsInstances and AddToFilter for new raycast code. They can be combined for mixed filtering, with exclusions taking priority over inclusions. IncludeInstances = nil includes everything (most permissive), whereas IncludeInstances = {} includes nothing (most restrictive).
+
 ## profile-api
 
 - **Title:** ProfileStore API
 - **URL:** <https://madstudioroblox.github.io/ProfileStore/api/>
-- **Author:** MadStudioRoblox
-- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
+- **Author:** loleris (MadStudioRoblox)
+- **Type:** repo | **Published:** unknown | **Accessed:** 2026-12-13
 - **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **License:** Apache-2.0
 - **Relevant sections:** Profile.LastSavedData
 - **Cited in:** [AUDIT.md](AUDIT.md), [engineering/data-persistence.md](engineering/data-persistence.md)
 
@@ -906,10 +920,10 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 
 - **Title:** Avatar Joint Upgrade on February 18
 - **URL:** <https://devforum.roblox.com/t/action-required-avatar-joint-upgrade-on-february-18/5011479>
-- **Author:** Roblox
+- **Author:** Roblox Corporation
 - **Type:** official-news | **Published:** unknown | **Accessed:** 2026-12-13
-- **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Access:** partial | **Status:** `DOCUMENTED`
+- **License:** Copyrighted forum post; facts only
 - **Relevant sections:** Rollout date
 - **Cited in:** [AUDIT.md](AUDIT.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md)
 
@@ -922,11 +936,11 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Author:** All Things How
 - **Type:** article | **Published:** unknown | **Accessed:** 2026-12-13
 - **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **License:** Copyrighted article; facts only
 - **Relevant sections:** Starting HUD
 - **Cited in:** [AUDIT.md](AUDIT.md), [ui-ux/README.md](ui-ux/README.md)
 
-**Extracted knowledge.** The guide identifies three destination shortcuts and a lower-left balance. No retention evidence.
+**Extracted knowledge.** Secondary walkthrough article identifying three destination shortcuts and a lower-left balance. Low authority; no retention evidence.
 
 ## egg-ui
 
@@ -935,11 +949,11 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Author:** All Things How
 - **Type:** article | **Published:** unknown | **Accessed:** 2026-12-13
 - **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **License:** Copyrighted article; facts only
 - **Relevant sections:** HUD image caption
 - **Cited in:** [AUDIT.md](AUDIT.md), [ui-ux/README.md](ui-ux/README.md)
 
-**Extracted knowledge.** The guide identifies separate Shop and Index controls. Secondary observation only.
+**Extracted knowledge.** Secondary walkthrough article identifying separate Shop and Index controls. Low authority; secondary observation only.
 
 ## cube-up
 
@@ -948,7 +962,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Author:** Cube Up team via Game Developer
 - **Type:** article | **Published:** unknown | **Accessed:** 2026-12-13
 - **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **License:** Copyrighted article; facts only
 - **Relevant sections:** What went wrong / Design
 - **Cited in:** [AUDIT.md](AUDIT.md), [ui-ux/README.md](ui-ux/README.md)
 
@@ -960,8 +974,8 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **URL:** <https://docs.blender.org/manual/en/5.0/modeling/meshes/editing/uv.html>
 - **Author:** Blender Foundation
 - **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
-- **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Access:** partial | **Status:** `DOCUMENTED`
+- **License:** CC BY-SA 4.0
 - **Relevant sections:** Unwrap
 - **Cited in:** [AUDIT.md](AUDIT.md), [blender/README.md](blender/README.md)
 
@@ -974,11 +988,11 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Author:** Google
 - **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
 - **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **License:** Rights retained by source; facts only
 - **Relevant sections:** Overview
 - **Cited in:** [AUDIT.md](AUDIT.md), [engineering/performance-mobile.md](engineering/performance-mobile.md)
 
-**Extracted knowledge.** Frame presentation consistency matters. This native Android library is outside the Luau runtime.
+**Extracted knowledge.** Frame presentation consistency matters. General mobile principle only; this native Android library is outside the Luau runtime.
 
 ## feedback-thread
 
@@ -987,7 +1001,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Author:** r/robloxgamedev participants
 - **Type:** article | **Published:** unknown | **Accessed:** 2026-12-13
 - **Access:** partial | **Status:** `RESEARCHED`
-- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **License:** User-generated forum post; facts only
 - **Relevant sections:** Discussion excerpts
 - **Cited in:** [AUDIT.md](AUDIT.md), [ui-ux/README.md](ui-ux/README.md)
 

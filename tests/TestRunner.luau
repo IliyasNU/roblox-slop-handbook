@@ -44,7 +44,10 @@ function Runner.describe(name: string, body: () -> ())
 end
 
 function Runner.it(name: string, body: () -> ())
-	local ok, err = pcall(body)
+	local ok, err = pcall(function()
+		body()
+		return true
+	end)
 	if ok then
 		passed += 1
 	else

@@ -45,9 +45,9 @@ if need luau-lsp; then
             valid "$tmp" && mv "$tmp" "$DEFS"
     fi
     if valid "$DEFS"; then
-        MODULE_FILES=(modules/*/*.luau)
+        ANALYZE_FILES=(modules/*/*.luau tests/*.luau genres/*/*.luau)
 		run "luau-lsp analyze (strict, Roblox definitions)" \
-			luau-lsp analyze --platform roblox --definitions "@roblox=$DEFS" "${MODULE_FILES[@]}"
+			luau-lsp analyze --platform roblox --definitions "@roblox=$DEFS" "${ANALYZE_FILES[@]}"
 	else
 		echo "    could not get Roblox definitions; skipping type check"
 		failed=1

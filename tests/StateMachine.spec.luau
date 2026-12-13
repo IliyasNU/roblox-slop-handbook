@@ -83,5 +83,89 @@ return function(t: any)
 				StateMachine.new({ initial = "A", states = { A = {} }, transitions = { A = { "Missing" } } })
 			end).toThrow()
 		end)
+		t.it("queues transitions requested inside initial.enter until initial.enter returns", function()
+			local log: { string } = {}
+			local machine = StateMachine.new({
+				initial = "Boot",
+				states = {
+					Boot = {
+						enter = function(m)
+							table.insert(log, "boot:start")
+							local ok, note = m:Transition("Ready")
+							t.expect(ok).toBe(true)
+							t.expect(note).toBe("queued")
+							t.expect(m:GetState()).toBe("Boot")
+							table.insert(log, "boot:end")
+						end,
+						exit = function()
+							table.insert(log, "boot:exit")
+						end,
+					},
+					Ready = {
+						enter = function()
+							table.insert(log, "ready:enter")
+						end,
+					},
+				},
+			})
+			t.expect(machine:GetState()).toBe("Ready")
+			t.expect(log).toEqual({ "boot:start", "boot:end", "boot:exit", "ready:enter" })
+		end)
+		t.it("notifies OnChanged even when enter throws and reports refused queued transitions", function()
+			local observed: { string } = {}
+			local refused: { string } = {}
+			local machine = StateMachine.new({
+				initial = "A",
+				states = {
+					A = {},
+					B = {
+						enter = function()
+							error("enter boom")
+						end,
+					},
+					C = {
+						enter = function(m)
+							m:Transition("B")
+						end,
+					},
+				},
+				transitions = { A = { "B", "C" }, B = { "C" }, C = { "A" } },
+				onRefused = function(from, to, reason)
+					table.insert(refused, from .. "->" .. to .. ":" .. reason)
+				end,
+			})
+			machine:OnChanged(function(to, from)
+				table.insert(observed, from .. "->" .. to)
+			end)
+			t.expect(function()
+				machine:Transition("B")
+			end).toThrow()
+			t.expect(machine:GetState()).toBe("B")
+			t.expect(observed).toEqual({ "A->B" })
+
+			-- C.enter queues B which is not allowed from C; onRefused receives it.
+			t.expect((machine:Transition("C"))).toBe(true)
+			t.expect(machine:GetState()).toBe("C")
+			t.expect(refused).toEqual({ "C->B:not allowed" })
+		end)
+		t.it("unsubscribes duplicate listener handles independently and idempotently", function()
+			local machine = StateMachine.new({
+				initial = "A",
+				states = { A = {}, B = {} },
+			})
+			local calls = 0
+			local function handler()
+				calls += 1
+			end
+			local unsub1 = machine:OnChanged(handler)
+			local unsub2 = machine:OnChanged(handler)
+			unsub1()
+			unsub1() -- idempotent: must not remove unsub2
+			machine:Transition("B")
+			t.expect(calls).toBe(1)
+			unsub2()
+			machine:Transition("A")
+			t.expect(calls).toBe(1)
+		end)
 	end)
 end

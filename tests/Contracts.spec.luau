@@ -75,7 +75,7 @@ return function(t: any)
 				version = 2,
 				defaults = {},
 				migrations = {
-					[2] = function(d)
+					[2] = function(d: { [string]: any }): { [string]: any }
 						d.stats.coins = 0
 						error("bad record")
 					end,
@@ -89,7 +89,8 @@ return function(t: any)
 		end)
 		t.it("rejects invalid version tags before reconciling", function()
 			local schema = Schema.new({ version = 1, defaults = {} })
-			for _, v in { "2", 1.5, 0 / 0, math.huge } do
+			local invalidVersions: { any } = { "2", 1.5, 0 / 0, math.huge }
+			for _, v in invalidVersions do
 				t.expect(function()
 					schema:Migrate({ version = v })
 				end).toThrow()
