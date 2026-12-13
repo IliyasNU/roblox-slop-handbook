@@ -7,8 +7,7 @@ sources: [rbx-docs-monetization-2026, rbx-docs-feature-guidance, rbx-docs-policy
 
 # Monetization, analytics and experiments
 
-The owner's stated preference is **light, non-aggressive monetization**. This page separates what the
-platform offers (`DOCUMENTED`), what the industry commonly does (observed), and what we recommend.
+This handbook favors **light, fair monetization** that players feel good about rather than pushy paywalls. Below, platform features and mandatory rules reflect official Roblox documentation, separated clearly from our design recommendations.
 
 ## What Roblox offers (December 2026)
 
@@ -23,7 +22,7 @@ platform offers (`DOCUMENTED`), what the industry commonly does (observed), and 
 | Rewarded video ads | Players opt in to watch an ad for a reward (`AdReward`) | Check eligibility in the official guide [S:rbx-docs-rewarded-ads] |
 | Immersive ads | Billboard video and image ad units in the world | [S:rbx-docs-monetization-2026] |
 | Creator Rewards | Robux for driving daily engagement and audience expansion. Replaced engagement-based payouts on 2025-07-24 | [S:rbx-docs-monetization-2026] |
-| U.S. 18+ DevEx rate | A higher rate (0.0054) for certain Robux from age-verified U.S. adults in eligible games | Eligibility emphasizes character articulation and creative direction [S:rbx-docs-monetization-2026] |
+| U.S. 18+ DevEx rate | A higher Robux-to-USD cashout rate (`$0.0054` per Robux vs. the standard rate) for qualifying Robux from age-verified U.S. adult players in eligible games | Eligibility emphasizes expressive character articulation and creative direction [S:rbx-docs-monetization-2026] |
 | Paid access, commerce products | Robux entry fee; real-world goods via Shopify | Niche for our games [S:rbx-docs-monetization-2026] |
 
 ## Rules that are not optional
@@ -32,7 +31,7 @@ platform offers (`DOCUMENTED`), what the industry commonly does (observed), and 
 |---|---|---|
 | Paid random items | Eggs, crates, spins and luck boosts bought with Robux (or with currency bought with Robux) need a `PolicyService` check (`ArePaidRandomItemsRestricted`), an alternative for restricted players enforced on the server, and percentage odds shown before purchase | [S:rbx-docs-feature-guidance] [S:rbx-docs-policyservice] |
 | Trading paid items | Only where `IsPaidItemTradingAllowed` is true | [S:rbx-docs-policyservice] |
-| Receipts | Idempotent grants: record the `PurchaseId` in saved data, return `PurchaseGranted` only once it is saved | [S:rbx-docs-monetization-2026] [S:gh-profilestore] |
+| Receipts | **Idempotent** grants (safe if delivered more than once): record `PurchaseId` inside saved data and return `PurchaseGranted` only after the save succeeds | [S:rbx-docs-monetization-2026] [S:gh-profilestore] |
 | Maturity questionnaire | Declare monetization features (including paid random items) and content honestly | [S:rbx-docs-feature-guidance] |
 
 Receipt handling code: [engineering/data-persistence.md](../engineering/data-persistence.md#purchases-and-receipts).
@@ -80,7 +79,7 @@ These are common in the industry. We do not recommend them.
 | Onboarding | `LogOnboardingFunnelStepEvent` | One step per first-session milestone: spawned, first action, first upgrade, first zone |
 | Progression | `LogFunnelStepEvent` | Zones, rebirths, index milestones |
 | Economy | `LogEconomyEvent` | Every source and sink, with the item or reason as a field |
-| Custom | `LogCustomEvent` | Put variants in **custom fields**, not in event names (event names have a much tighter cardinality limit). Batch values ("10 kills", not ten events) |
+| Custom | `LogCustomEvent` | Put variants in **custom fields**, not inside event names (Roblox caps how many distinct event names you can create—known as a **cardinality limit**). Batch high-frequency counts (`"10 kills"`, not ten separate events) |
 
 Source: [S:rbx-docs-analytics-events]. Wrap these calls in a small module so names stay consistent.
 
@@ -98,9 +97,7 @@ Source: [S:rbx-docs-analytics-events]. Wrap these calls in a small module so nam
 
 ### Experiments
 
-Use ConfigService values for anything you might tune, and Experiments for A/B tests on them
-[S:rbx-docs-configs]. Write each experiment down first with the [experiment template](../contributing/templates/experiment.md):
-hypothesis, change, success metric, **guardrail metrics** (retention, bounce, complaints), sample size and duration.
+Use `ConfigService` values for numbers you might tune after launch, and Roblox Experiments for A/B tests [S:rbx-docs-configs]. Write each experiment down first using the [experiment template](../contributing/templates/experiment.md): hypothesis, change, target metric, **guardrail metrics** (safety checks like retention, bounce rate, and error spikes that must not degrade while chasing another goal), sample size, and duration.
 
 - Correlation is not causation. Only a randomized experiment shows that a change *caused* a metric to move.
 - Test changes that improve the player's experience (a clearer onboarding, a better reward). Do not test how

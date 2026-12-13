@@ -7,10 +7,17 @@ sources: [rbx-docs-studio-mcp, rbx-docs-coding-harness, rbx-docs-assistant-skill
 
 # AI-assisted development workflows
 
-This page is for agents (Claude Code, Codex, Gemini CLI, Cursor and other MCP clients) building games with
-this handbook, and for the people supervising them.
+If you use a coding agent (Claude Code, Codex, Gemini CLI, Cursor, or another MCP client) to help build a Roblox game, this guide shows how to connect it safely to Studio and keep generated code honest. **Beginners learning Studio for the first time can skip this page** and start with [Getting started](../getting-started/README.md).
 
-## Studio connection
+## Your first Studio + AI session (3 steps)
+
+**MCP** (Model Context Protocol) lets an AI coding tool talk directly to your open Roblox Studio window—reading your Explorer tree, running Play, and capturing screenshots instead of guessing blindly.
+
+1. In Roblox Studio, open **Assistant → `...` → Manage MCP Servers** and enable the built-in Studio MCP server [S:rbx-docs-coding-harness].
+2. Connect your coding client (Studio offers one-click setup for Cursor/VS Code, or JSON config for Claude Code/Codex).
+3. Run one tiny verification: ask the agent to inspect your `Workspace` tree, make a one-line print edit, press Play via MCP, and show you the real Output log.
+
+## Studio connection options
 
 | Piece | What it gives the agent | Setup |
 |---|---|---|
@@ -33,17 +40,11 @@ and check the output during a playtest. `InstanceFileSyncService:GetStatus(insta
 | See the result | `screen_capture` |
 | Places | `list_place`, `open_place`, `save_place`, `close_place`, `list_roblox_studios` |
 
-Ephemeral APIs (engine methods for plugins and MCP tools) can change in any release and are not in the engine
-reference. Never depend on them in game code [S:rbx-docs-luau-runtime].
+**Ephemeral APIs** are internal engine methods meant only for Studio plugins and MCP tools—they can change in any update and do not work inside published game scripts. Never call them from game code [S:rbx-docs-luau-runtime].
 
 ## Roblox-authored skills
 
-The Studio MCP's `skill` tool serves Roblox-written `rbx-*` skills, current guides that Roblox updates. One
-audited skill set listed 15 on 2026-12-02, including `rbx-docs-search`, `rbx-debug`, `rbx-unit-test`,
-`rbx-perf-profiling`, `rbx-scene-analysis`, `rbx-convert-to-streaming`, `rbx-device-simulator-lua`,
-`rbx-network-simulator`, `rbx-process-receipt-misuse`, `rbx-instrument-analytics`,
-`rbx-configs-experimentation`, `rbx-open-cloud-usage`, `rbx-permissions`, `rbx-import-asset` and
-`rbx-create-skill` [S:gh-syphodev-roblox-ai-skills]. Always list them live, because the set changes.
+The Studio MCP's `skill` tool serves Roblox-written `rbx-*` skills—official, live-updated guides for engine tasks. As of December 2026, Studio listed 15 of them (including `rbx-docs-search`, `rbx-debug`, `rbx-unit-test`, `rbx-perf-profiling`, `rbx-scene-analysis`, `rbx-convert-to-streaming`, `rbx-device-simulator-lua`, `rbx-network-simulator`, `rbx-process-receipt-misuse`, `rbx-instrument-analytics`, `rbx-configs-experimentation`, `rbx-open-cloud-usage`, `rbx-permissions`, `rbx-import-asset`, and `rbx-create-skill` [S:gh-syphodev-roblox-ai-skills]). Always list them live because Roblox adds and updates them regularly.
 
 **Division of labor:** Roblox's skills own engine facts and in-Studio measurement. This handbook's
 [skills](../../agent-skills/README.md) own workflow, design and verification standards. Do not copy or edit Roblox's
@@ -92,11 +93,9 @@ Generated code is not finished work until steps 7 to 10 have run, or the report 
 - **Roles:** a designer agent writes the concept and acceptance criteria, a builder agent implements, a reviewer
   agent checks against this handbook's checklists without seeing the builder's reasoning. Review by a separate agent
   catches more than self-review.
-- **One Studio owner at a time.** Two agents editing one place through MCP will collide. Others work on files in
-  their own git branches or worktrees and merge through review.
-- **Shared memory:** decisions go into the game repository (a `DECISIONS.md` and the case study), not only into chat history.
-- **The owner's pipeline:** this handbook (research) → coding agents building games through the Studio MCP →
-  playtests and analytics → [case studies](../case-studies/README.md) → back into the handbook.
+- **One Studio owner at a time.** Two agents editing one place through MCP will collide. Keep extra agents working on separate git branches or **worktrees** (independent working folders checked out from the same git repository) and merge through review.
+- **Shared memory:** record key architectural decisions inside the game repository (`DECISIONS.md` and [case studies](../case-studies/README.md)), not only inside chat history.
+- **Feedback loop:** use the handbook as reference → build and test through Studio MCP → measure real playtests and analytics → feed lessons back into case studies and guides.
 
 ## Git workflow
 
@@ -117,9 +116,7 @@ Generated code is not finished work until steps 7 to 10 have run, or the report 
 
 ## Related ecosystem
 
-- **Roblox Build** is Roblox's prompt-to-game tool with one-tap publishing. Build games default to ages 16+ unless
-  they pass the Roblox Select review [S:rbx-docs-ai-build]. It is a competitor for simple concepts, which raises the bar
-  for what hand-directed AI development must deliver.
+- **Roblox Build** is Roblox's prompt-to-game tool with one-tap publishing. Build games default to ages 16+ unless they pass Roblox's **Roblox Select** quality review [S:rbx-docs-ai-build]. Because anyone can generate a basic prototype quickly, real polish, clarity, and mobile feel matter more than ever.
 - Audited community skill sets take different approaches: many small skills loaded on demand
   [S:gh-jestermaxdelta-roblox-building-skill], an idea-to-launch pipeline with parallel asset agents
   [S:gh-syphodev-roblox-ai-skills], and a whole-game skill with bot playtesting [S:gh-ishsharm0-roblox-gamesmith].

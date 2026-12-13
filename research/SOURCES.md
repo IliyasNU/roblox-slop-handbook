@@ -275,7 +275,7 @@ extracted knowledge can be trusted ([standards](../docs/reference/standards.md))
 - **Access:** partial | **Status:** `DOCUMENTED`
 - **License:** CC BY 4.0
 - **Relevant sections:** GetPolicyInfoForPlayerAsync return fields
-- **Cited in:** [docs/engineering/networking-security.md](../docs/engineering/networking-security.md), [docs/genres/rng-collection/README.md](../docs/genres/rng-collection/README.md), [docs/publishing/monetization.md](../docs/publishing/monetization.md)
+- **Cited in:** [docs/engineering/data-persistence.md](../docs/engineering/data-persistence.md), [docs/engineering/networking-security.md](../docs/engineering/networking-security.md), [docs/genres/rng-collection/README.md](../docs/genres/rng-collection/README.md), [docs/publishing/monetization.md](../docs/publishing/monetization.md)
 
 **Extracted knowledge.** GetPolicyInfoForPlayerAsync returns per-player policy fields including ArePaidRandomItemsRestricted and IsPaidItemTradingAllowed. Use these instead of hard-coded country lists.
 

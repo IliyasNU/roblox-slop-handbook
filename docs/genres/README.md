@@ -35,37 +35,36 @@ theme is the weakest (see [brainrot](brainrot/README.md)).
 
 ## Index
 
-Status: **H** = detailed handbook, **T** = taxonomy entry below. Phase follows [ROADMAP.md](../reference/roadmap.md).
-Market share is ROLearn's November 2026 bucket [S:rolearn-market-2026-11].
+Maturity labels describe documentation completeness (**Guide** = full handbook; **Outline** = taxonomy entry below; **Planned** = not yet written), not code verification. Market share is ROLearn's November 2026 bucket [S:rolearn-market-2026-11] (see the full breakdown in [Market snapshot](../publishing/market-snapshot.md)).
 
-| Genre | Status | Phase | Market share bucket | Core loop in one line |
-|---|---|---|---|---|
-| [Simulators](simulators/README.md) | H | 2 | simulation 41.7% | do an action, earn, upgrade, unlock the next zone |
-| [Tycoons](tycoons/README.md) | H | 2 | simulation | buy producers on your plot, earn passively, expand, rebirth |
-| [Incremental / idle](incremental/README.md) | H | 2 | simulation | numbers grow, buy generators, prestige for multipliers |
-| [RNG / collection](rng-collection/README.md) | H | 2 | simulation | roll or hatch, reveal rarity, complete the index |
-| [Brainrot / meme](brainrot/README.md) | H | 2 | theme across genres | a host loop wearing a viral theme |
-| [Destruction / physics](destruction/README.md) | H | 2 (pulled forward) | simulation / sandbox | break things, earn, upgrade the breaker |
-| [Survival and crafting](#survival-and-crafting) | T | 3 | survival 13.5% | gather, craft, defend, last another night |
-| [Horror](#horror) | T | 3 | survival / action | explore, hide, escape a threat |
-| [Social and roleplay](#social-and-roleplay) | T | 3 | roleplay 9.2% | build an identity, play pretend with others |
-| [Fighting and battlegrounds](#fighting-and-battlegrounds) | T | 3 | action 7.9% | abilities, combos, knockouts |
-| [RPG and action RPG](#rpg-and-action-rpg) | T | 3 | RPG 4.5% | quests, levels, loot, bosses |
-| [Obby and platformers](#obby-and-platformers) | T | 3 | obby 4.4% | traverse obstacles, reach checkpoints |
-| [Shooters](#shooters) | T | 3 | shooter 3.8% | aim, shoot, win rounds |
-| [Racing and vehicles](#racing-and-vehicles) | T | 3 | sports & racing 3.4% | drive, race, upgrade vehicles |
-| [Sports](#sports) | T | 3 | sports & racing | play a stylized sport |
-| [Party games and minigames](#party-games-and-minigames) | T | 3 | party 3.3% | short rounds, vote, play again |
-| [Tower defense and strategy](#tower-defense-and-strategy) | T | 3 | strategy 3.1% | place units, survive waves, upgrade |
-| [Adventure and exploration](#adventure-and-exploration) | T | 3 | n/a | explore, discover, follow quests |
-| [Sandbox and building](#sandbox-and-building) | T | 3 | n/a | build freely, share creations |
-| [Puzzle and escape](#puzzle-and-escape) | T | 3 | n/a | solve, escape, use hints |
-| [Fishing](#fishing) | T | discovered | simulation | cast, wait, reel, collect fish |
-| [Throw for distance](#throw-for-distance) | T | discovered | simulation | throw farther, distance sets rarity |
-| [Plus-one and evolution](#plus-one-and-evolution) | T | discovered | simulation | a stat goes up by 1 constantly, escape or grow |
-| [Social deduction](#social-deduction) | T | discovered | party | find the hidden role before it finds you |
-| [Cozy and job management](#cozy-and-job-management) | T | discovered | simulation | run a small business with a hands-on verb |
-| Rhythm, educational, narrative, extraction | not yet researched | 3+ | n/a | add when market evidence appears |
+| Genre | Maturity | Market share bucket | Core loop in one line |
+|---|---|---|---|
+| [Simulators](simulators/README.md) | Guide | Simulation 41.7% | Do an action, earn, upgrade, unlock the next zone |
+| [Tycoons](tycoons/README.md) | Guide | Simulation | Buy producers on your plot, earn passively, expand, rebirth |
+| [Incremental / idle](incremental/README.md) | Guide | Simulation | Numbers grow, buy generators, prestige for multipliers |
+| [RNG / collection](rng-collection/README.md) | Guide | Simulation | Roll or hatch, reveal rarity, complete the index |
+| [Brainrot / meme](brainrot/README.md) | Guide | Theme across genres | A host loop wearing a viral comedic theme |
+| [Destruction / physics](destruction/README.md) | Guide | Simulation / sandbox | Break things, earn, upgrade the breaker |
+| [Survival and crafting](#survival-and-crafting) | Outline | Survival 13.5% | Gather, craft, defend, last another night |
+| [Horror](#horror) | Outline | Survival / action | Explore, hide, escape a threat |
+| [Social and roleplay](#social-and-roleplay) | Outline | Roleplay 9.2% | Build an identity, play pretend with others |
+| [Fighting and battlegrounds](#fighting-and-battlegrounds) | Outline | Action 7.9% | Abilities, combos, knockouts |
+| [RPG and action RPG](#rpg-and-action-rpg) | Outline | RPG 4.5% | Quests, levels, loot, bosses |
+| [Obby and platformers](#obby-and-platformers) | Outline | Obby 4.4% | Traverse obstacles, reach checkpoints |
+| [Shooters](#shooters) | Outline | Shooter 3.8% | Aim, shoot, win rounds |
+| [Racing and vehicles](#racing-and-vehicles) | Outline | Sports & racing 3.4% | Drive, race, upgrade vehicles |
+| [Sports](#sports) | Outline | Sports & racing | Play a stylized sport |
+| [Party games and minigames](#party-games-and-minigames) | Outline | Party 3.3% | Short rounds, vote, play again |
+| [Tower defense and strategy](#tower-defense-and-strategy) | Outline | Strategy 3.1% | Place units, survive waves, upgrade |
+| [Adventure and exploration](#adventure-and-exploration) | Outline | n/a | Explore, discover, follow quests |
+| [Sandbox and building](#sandbox-and-building) | Outline | n/a | Build freely, share creations |
+| [Puzzle and escape](#puzzle-and-escape) | Outline | n/a | Solve, escape, use hints |
+| [Fishing](#fishing) | Outline | Simulation | Cast, wait, reel, collect fish |
+| [Throw for distance](#throw-for-distance) | Outline | Simulation | Throw farther, distance sets rarity |
+| [Plus-one and evolution](#plus-one-and-evolution) | Outline | Simulation | A stat rises constantly, escape or grow |
+| [Social deduction](#social-deduction) | Outline | Party | Find the hidden role before it finds you |
+| [Cozy and job management](#cozy-and-job-management) | Outline | Simulation | Run a small business with a hands-on verb |
+| Farming, creature collection, co-op, asymmetric, rhythm, narrative | Planned | n/a | Tracked in [the main genre catalogue](../../README.md#genre-catalogue) |
 
 ## Taxonomy entries
 
@@ -119,7 +118,7 @@ Each entry is a starting point, not a handbook. Status `EXPERIMENTAL` unless a c
 ### Obby and platformers
 
 - **Loop:** traverse obstacle stages, save at checkpoints, reach the end; tower variants add vertical timers.
-- **Key systems:** checkpoint persistence, stage data, kill bricks, moving platforms, skip-stage products.
+- **Key systems:** checkpoint persistence, stage data, hazard parts (**kill bricks** that reset the player to their last checkpoint on touch), moving platforms, skip-stage products.
 - **Risks:** low barrier means high saturation; precision jumps feel unfair on touch screens.
 - **Modules:** DataSchema (stage saves), Cleanup.
 
@@ -127,8 +126,7 @@ Each entry is a starting point, not a handbook. Status `EXPERIMENTAL` unless a c
 
 - **Loop:** spawn, aim, shoot, score, round ends, unlock cosmetics or loadouts.
 - **Evidence:** RIVALS averaged 145,829 CCU in November 2026 [S:rolearn-market-2026-11].
-- **Key systems:** camera and viewmodel, server-authoritative hit validation, lag compensation, spawn
-  logic, matchmaking, spectating. Consider Server Authority mode for movement anti-cheat [S:rbx-docs-feature-guidance].
+- **Key systems:** first-person camera and **viewmodel** (the local-only arms/tool model shown to the player), server-authoritative hit validation, **lag compensation** (accounting for player ping when checking whether a shot lined up), spawn logic, matchmaking, spectating. Consider Server Authority mode for movement anti-cheat [S:rbx-docs-feature-guidance].
 - **Scope:** fictional game mechanics only ([STANDARDS.md](../reference/standards.md#8-safety-scope)).
 
 ### Racing and vehicles
@@ -173,7 +171,7 @@ Each entry is a starting point, not a handbook. Status `EXPERIMENTAL` unless a c
 ### Puzzle and escape
 
 - **Loop:** observe, combine clues, solve, escape. Hints prevent hard stops.
-- **Key systems:** puzzle state per room, hint ladders, co-op synchronization.
+- **Key systems:** puzzle state per room, **hint ladders** (gentle nudges first, stronger clues only if the player stays stuck), co-op synchronization.
 
 ### Fishing
 

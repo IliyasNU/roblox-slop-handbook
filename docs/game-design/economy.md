@@ -7,12 +7,11 @@ sources: [pecorella-math-of-idle-games, rbx-docs-analytics-events, rbx-docs-conf
 
 # Economy and progression
 
-The goal is progression that feels good and gives players choices. A progression that is slowed on purpose
-to sell shortcuts fails the player and, through retention, the game ([monetization](../publishing/monetization.md#patterns-to-avoid)).
+Good game progression makes every few minutes of play feel rewarding and gives players meaningful choices about what to buy next. Slowing progression down artificially just to sell skips frustrates players and hurts long-term retention ([Monetization](../publishing/monetization.md#patterns-to-avoid)).
 
 ## Faucets and sinks
 
-Every currency needs both, written down before you build:
+Think of every in-game currency like water in a tub: **faucets** (sources) add currency into the game, and **sinks** permanently remove currency when players spend it. Write down both before you build:
 
 | Currency | Faucets (sources) | Sinks | Controls |
 |---|---|---|---|
@@ -44,7 +43,7 @@ Values for `base = 25` (computed):
 | Exponential (`growth^n`) | The default for generators and stat upgrades | Each level costs `growth` times the last: at 1.07 cost doubles every about 10.2 levels, at 1.15 every about 5 levels |
 | Polynomial (`n^k`) | Requirements that should grow steadily (XP per level) | Slower than exponential in the long run |
 | Logarithmic (`a × log(1 + n)`) | **Rewards** with diminishing returns (luck, crit chance) | Never use it for costs, because they become trivial |
-| Piecewise | Different phases: gentle early, steep mid, soft cap late | Discontinuities feel like walls. Blend at the joins |
+| Piecewise | Different phases: gentle early, steep mid, soft cap late | Sudden jumps at phase boundaries ("discontinuities") feel like unfair walls—blend smoothly at the joins |
 
 **Rule of thumb** [S:pecorella-math-of-idle-games]: exponential costs against linear or polynomial income
 produce walls on purpose. Milestone multipliers (×2 at 25, 50, 100 owned), new zones and prestige are the
@@ -53,9 +52,8 @@ tools that break each wall. If nothing breaks a wall, players leave.
 ## Multipliers
 
 - Add within a category, multiply across categories:
-  `total = (1 + Σ pet bonuses) × (1 + Σ rebirth bonuses) × zone × pass`.
-  Additive within categories keeps a single category from exploding. Multiplicative across categories keeps
-  each category meaningful.
+  `total = (1 + sum of pet bonuses) × (1 + sum of rebirth bonuses) × zone × pass`.
+  Adding inside one category stops a single stat from exploding; multiplying across categories keeps every progression system meaningful.
 - Show the multiplier breakdown in the UI. Players who understand where their power comes from make choices.
 
 ## Prestige and rebirth
@@ -71,19 +69,16 @@ of a triangular-number prestige curve [S:pecorella-math-of-idle-games].
 
 Design rules:
 
-- Show a live preview: "Rebirth now for +3 (×2.5 total)".
-- The first rebirth should be reachable in the first or second session.
-- What you keep defines the feel: keeping collectibles makes rebirth exciting, and losing everything makes it dreaded.
+- Show a live preview before players reset: `"Rebirth now for +3 (×2.5 total)"`.
+- Place the first rebirth after players have experienced 2–3 zones or meaningful upgrades—typically late in session 1 for fast incremental games, or session 2 for larger simulators.
+- What you keep defines the feel: keeping pets or collectibles makes rebirth exciting; wiping everything makes it feel punishing.
 
 ## Simulate before you ship
 
-[`simulate_progression.py`](../../examples/economy-simulator/simulate_progression.py) is a dependency-free simulator of a greedy player who
-always buys the best income gain per coin, and it flags "walls" where the wait between purchases exceeds
-the target for that phase of play. Configs are JSON ([example](../../examples/economy-simulator/sim-config.example.json), matching the
-[simulator example config](../genres/simulators/example-config.luau)).
+Before tuning dozens of upgrade prices by hand, test your economy with [`simulate_progression.py`](../../examples/economy-simulator/simulate_progression.py). It models a **greedy player** (an automated player that always buys whichever affordable upgrade gives the best income gain per coin) and flags "walls" where the wait between purchases exceeds your target pacing. Configs are plain JSON ([example](../../examples/economy-simulator/sim-config.example.json), matching the [simulator example config](../genres/simulators/example-config.luau)).
 
 ```bash
-python3 examples/economy-simulator/simulate_progression.py examples/economy-simulator/sim-config.example.json --hours 2 --csv economy/example-progression.csv
+python3 examples/economy-simulator/simulate_progression.py examples/economy-simulator/sim-config.example.json --hours 2 --csv examples/economy-simulator/example-progression.csv
 ```
 
 **Actual output on 2026-12-13** (tool run, not a game test):

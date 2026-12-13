@@ -1,15 +1,13 @@
 ---
-title: Platform changes agents must know (2025-2026)
+title: Roblox platform changes (2025-2026)
 status: DOCUMENTED
 updated: 2026-12-13
 sources: [rbx-prediction, aju-rollout, rbx-docs-feature-guidance, rbx-docs-raycast-params, rbx-docs-studio-mcp, rbx-docs-coding-harness, rbx-docs-require, rbx-docs-luau-intro, rbx-docs-configs, rbx-docs-monetization-2026, rbx-docs-highlight, rbx-docs-security, rbx-docs-luau-runtime, gh-ishsharm0-roblox-gamesmith, gh-blissdirective-roblox-game-design]
 ---
 
-# Platform changes agents must know (2025-2026)
+# Roblox platform changes (2025-2026)
 
-Model training data lags the platform. This page lists changes that make older advice wrong. It was checked
-against Roblox's own agent-oriented feature list (updated 2026-12-10) [S:rbx-docs-feature-guidance] and the
-engine reference on 2026-12-13. **Re-check monthly.**
+Roblox ships engine changes every month. Older YouTube tutorials, DevForum posts, and AI training data often recommend APIs that have since been replaced or scheduled for removal. Check this page before starting a new system—it was verified against Roblox's feature guidance (updated 2026-12-10) [S:rbx-docs-feature-guidance] and the engine reference on 2026-12-13. **Re-check monthly.**
 
 ## New or replaced engine features
 
@@ -64,11 +62,8 @@ All rows: [S:rbx-docs-feature-guidance] unless cited otherwise.
 | ContextActionService for new code | `OUTDATED` | Input Action System [S:rbx-docs-feature-guidance] |
 | Choosing UI by `TouchEnabled` | `OUTDATED` | `PreferredInput` [S:rbx-docs-feature-guidance] |
 
-## How agents should check facts
+## How to verify current engine APIs
 
-1. Look here first, then confirm in the engine reference: read the index at
-   `https://create.roblox.com/docs/reference/engine/llms.txt`, which links every class to its `.md` page and
-   maps deprecated APIs to replacements [S:rbx-docs-engine-llms-txt], or fetch any docs page with `.md` appended.
-2. When Studio is connected, the MCP `skill` tool serves Roblox-authored `rbx-*` skills, including a docs search
-   ([ai-workflows](ai-workflows.md#roblox-authored-skills)).
-3. If sources disagree, the official engine reference wins. Fix this page and log it in [CHANGELOG.md](../../CHANGELOG.md).
+1. Check this page first, then confirm against Roblox's official engine reference: browse `https://create.roblox.com/docs/reference/engine/llms.txt` (which indexes every class and maps deprecated APIs to replacements [S:rbx-docs-engine-llms-txt]) or append `.md` to any Creator Hub docs URL.
+2. When Studio's built-in MCP server is connected, its `skill` tool serves Roblox-authored `rbx-*` skills, including docs search ([AI workflows](ai-workflows.md#roblox-authored-skills)).
+3. When two sources disagree, the official engine reference wins. Update this page and log the change in [CHANGELOG.md](../../CHANGELOG.md).

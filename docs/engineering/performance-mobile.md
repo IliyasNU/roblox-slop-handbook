@@ -30,9 +30,7 @@ Measure on your own devices and replace these numbers. Record the measurements i
 
 ## Rendering
 
-- **Draw calls** dominate. The engine instances identical meshes (same `MeshContent`, with identical
-  `SurfaceAppearance` or texture, or the same material) into one draw call. Importing a whole scene as one file
-  often breaks this, so import single assets and duplicate them in Studio [S:rbx-docs-performance].
+- **Draw calls** (each separate batch of geometry the CPU asks the GPU to draw) are usually the first mobile bottleneck. Roblox automatically **instances** identical meshes (same `MeshContent`, plus the same `SurfaceAppearance`, texture, or material) into a single draw call. Importing an entire map as one giant file often breaks instancing—import individual props and duplicate them inside Studio instead [S:rbx-docs-performance].
 - Decals, textures and particles batch poorly. Changing `ParticleEmitter` properties at runtime can be very expensive
   [S:rbx-docs-performance]. Prefer `Emit` bursts on pre-configured emitters.
 - Keep meshes under 20,000 triangles each [S:rbx-docs-mesh-specs], and much lower for repeated props.
@@ -46,8 +44,7 @@ Measure on your own devices and replace these numbers. Record the measurements i
   Code must tolerate instances that are not loaded yet: use `WaitForChild` with timeouts, or event-driven loading.
 - `Model.ModelStreamingMode`: `Atomic` for models that must arrive whole, `Persistent` for always-needed
   landmarks. Models default to `Nonatomic` [S:rbx-docs-performance].
-- SLIM (beta) renders cheap stand-ins for distant static models and avatars, which avoids raising the streaming radius
-  [S:rbx-docs-feature-guidance].
+- **SLIM** (beta) generates lightweight cloud-built stand-ins (level-of-detail proxies) for streamed-out static models and avatars, keeping distant scenery visible without cranking up `StreamingTargetRadius` [S:rbx-docs-feature-guidance].
 
 ## Physics and debris
 
@@ -98,8 +95,11 @@ Measure on your own devices and replace these numbers. Record the measurements i
 
 ## Frame consistency trial
 
-Use [the lab](../../examples/star-lab/README.md) as a controlled input case. Reproduce the same sequence on the
-weakest supported device and separately in the busy game map. Warm up first. Log the device, graphics tier,
-duration, p50/p95/p99 frame intervals, longest stall, peak live objects and idle count after cleanup.
-Compare paired runs with effects on and off. Averages can hide uneven presentation [S:android-pacing].
-The Android reference explains the principle. Luau does not install the native pacing library.
+Average FPS hides stuttering: a phone averaging 45 FPS still feels choppy if every tenth frame stalls for 80 ms [S:android-pacing]. (The cited Android reference explains frame-pacing principles; Roblox does not expose Android's native pacing library to Luau.)
+
+To measure whether your effects hurt smoothness:
+
+1. Start with a controlled scene like [Star Lab](../../examples/star-lab/README.md), then repeat the same test inside your busiest real map on your weakest supported phone.
+2. Let the scene warm up for a few seconds before recording.
+3. Log the device model, graphics tier, test duration, typical and worst-case frame intervals (**p50** median, **p95**, **p99** worst 1% of frames, and longest single stall), peak live object count, and idle object count after cleanup.
+4. Run the same action sequence twice—with effects enabled and with effects disabled—and trim any visual layer that causes noticeable stalls.

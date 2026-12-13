@@ -7,22 +7,22 @@ sources: [rolearn-market-2026-11, bloxodes-report-2026-11, news-mediapost-roblox
 
 # Roblox market snapshot, December 2026
 
-**This page decays fast.** Every number carries its date and source. Evidence classes follow
-[STANDARDS.md](../reference/standards.md#4-evidence-classes-for-market-and-business-claims). Refresh it with the
-[market data procedure](../../research/README.md#market-data-refresh).
+**Market numbers decay quickly.** Every figure below carries its date and source, following the evidence classes in [Knowledge quality standards](../reference/standards.md#4-evidence-classes-for-market-and-business-claims). Refresh this snapshot using the [market data procedure](../../research/README.md#market-data-refresh) before making commercial decisions.
+
+Quick definitions used in the tables below: **DAU** = Daily Active Users, **CCU** = Concurrent Users playing at the same time, **YoY** = Year-over-Year change vs. the same period one year earlier, **Bookings** = total money spent by players on Robux/subscriptions, and **DevEx** = Roblox's Developer Exchange payout program.
 
 ## 1. The platform
 
-| Metric (Q3 2026, quarter ended 2026-09-30) | Value | Class |
+| Metric (Q3 2026, quarter ended 2026-09-30) | Value | Source |
 |---|---|---|
-| Average daily active users | 138M (+12% on Q2 2026, -9% year on year) | fact (reported) [S:news-mediapost-roblox-q3-2026] |
-| Hours engaged | 34B (-15% YoY) | fact (reported) [S:news-mediapost-roblox-q3-2026] |
-| Bookings | $1,697M (-12% YoY, +50% on a two-year basis) | fact (reported) [S:news-securitiesio-roblox-q3-2026] |
-| Monthly unique payers | about 30M (-16% YoY), bookings per payer +5% | fact (reported) [S:news-securitiesio-roblox-q3-2026] |
-| Q4 2026 bookings guidance | $1.89B to $2.00B (-10% to -15% YoY), assuming seasonal DAU decline | fact (reported) [S:news-quartr-roblox-q3-2026] |
-| Fastest-growing cohort | An older cohort. Its U.S. users monetize 50%+ above under-18 users | fact (reported, excerpt) [S:news-gamingnet-roblox-q3-2026] |
-| Fastest-growing regions (DAU, YoY) | India +37%, Japan +33%, Saudi Arabia +30%, Germany +13%, France +12% | fact (reported) [S:news-gamingnet-roblox-q3-2026] |
-| Creator earnings | over $1.5B in 2025 (2024: $923M) | fact (reported) [S:rbx-newsroom-impact-2026] |
+| Average daily active users (DAU) | 138M (+12% vs. Q2 2026, -9% YoY) | Reported [S:news-mediapost-roblox-q3-2026] |
+| Hours engaged | 34B (-15% YoY) | Reported [S:news-mediapost-roblox-q3-2026] |
+| Bookings | $1,697M (-12% YoY, +50% over two years) | Reported [S:news-securitiesio-roblox-q3-2026] |
+| Monthly unique payers | ~30M (-16% YoY), bookings per payer +5% | Reported [S:news-securitiesio-roblox-q3-2026] |
+| Q4 2026 bookings guidance | $1.89B to $2.00B (-10% to -15% YoY), assuming seasonal DAU decline | Reported [S:news-quartr-roblox-q3-2026] |
+| Fastest-growing age group | Older players; U.S. adults monetize 50%+ above under-18 users | Reported excerpt [S:news-gamingnet-roblox-q3-2026] |
+| Fastest-growing regions (DAU, YoY) | India +37%, Japan +33%, Saudi Arabia +30%, Germany +13%, France +12% | Reported [S:news-gamingnet-roblox-q3-2026] |
+| Creator earnings | Over $1.5B in 2025 (2024: $923M) | Reported [S:rbx-newsroom-impact-2026] |
 
 **Reading.** 2025 was an outlier year: the Grow a Garden and Steal a Brainrot peaks pushed the platform to
 47.4M concurrent users in August 2025 [S:pocketgamer-roblox-47m]. The year-on-year declines in 2026
@@ -38,9 +38,9 @@ discovery slots, which raises the value of quality and originality over speed al
 | The top 1,000 developers averaged $820,000 in 2024, the top 100 $6M, the top 10 $33.9M | [S:rbx-newsroom-impact-2025] |
 
 The average of the top 1,000 is roughly 570 times the DevEx median. Most published games never reach DevEx
-at all, so the true median game earns less than $1,440. Every success story in this handbook, including the
-ones below, comes from the right tail of the distribution. Plan for many small launches and expect most to fail.
-This matches the owner's plan to ship about five small games and then invest in the ones that perform.
+at all, so the true median game earns less than $1,440. Every hit listed below comes from the extreme top end
+of the distribution—expect most early launches to be learning experiences, and invest deeper into the games
+whose real player metrics hold up.
 
 ## 3. What is being played (November 2026)
 
@@ -75,9 +75,9 @@ Bloxodes' November report broadly agrees [S:bloxodes-report-2026-11].
 | Party and casual | 3.3% | 3.4% → 3.3% |
 | Strategy | 3.1% | 2.2% → 3.1% |
 
-Source: [S:rolearn-market-2026-11]. Simulation-style loops hold about two-fifths of all players. This is
-the evidence behind the handbook's Phase 2 priority on simulators, tycoons, incremental and collection games.
-Survival is the clear second.
+Source: [S:rolearn-market-2026-11]. Simulation-style loops hold about two-fifths of all players, which is why
+this handbook starts with full guides for simulators, tycoons, incremental, and collection games.
+Survival is the clear second-largest category.
 
 ### How many games have real audiences
 
@@ -92,16 +92,15 @@ ranks in roughly the top 1,900 experiences.
 | Top-100 games (Nov) created in Oct or Nov 2026 | 40 of 100 | fact (measured) [S:rolearn-market-2026-11] |
 | Share of Roblox's weekly Recommended-for-You top 100 created in the prior three months | about 40% | fact (reported, Q3 letter via ROLearn) [S:rolearn-market-2026-11] |
 | Share of players held by the top 10 games | 27.3% (Sep) → 17.4% (Nov) | fact (measured) [S:rolearn-market-2026-11] |
-| Breakout games after 30 days | median kept 26% of their flag-day players; 21% kept 80% or more | fact (measured) [S:rolearn-market-2026-11] |
+| Breakout games after 30 days | Median kept 26% of their initial breakout-day ("flag-day") players; 21% kept 80% or more | fact (measured) [S:rolearn-market-2026-11] |
 | Steal An Egg, Oct → Nov average | -543,237 CCU | fact (measured) [S:rolearn-market-2026-11] |
 | Climb For Animals Eggs (released 2026-09-06) | fell 62 places in November, lost 56.9% of players | fact (measured) [S:bloxodes-report-2026-11] |
 | Records | Grow a Garden 21.3M CCU (June 2025); Steal a Brainrot 25.4M (October 2025) | fact (reported) [S:pocketgamer-roblox-47m] [S:pocketgamer-sab-25m] |
 
-**Implications** (hypotheses unless marked):
+**Takeaways** (design hypotheses unless cited):
 
-1. New games really do break through. Discovery is not closed to newcomers. `RESEARCHED`
-2. Most breakouts fade within a month. Plan the second month (updates, events, a deeper loop)
-   before launch, not after the spike.
+1. New games genuinely break through—discovery is not locked to legacy studios (supported by the 40% new-game share above).
+2. Most breakouts fade within a month. Plan your second-month updates, events, and deeper loop *before* launch, not after the spike cools off.
 3. Live events move numbers more than anything else in the data. The 2025 records came from scheduled
    "admin" events [S:pocketgamer-roblox-47m]. A weekly event cadence is part of the design, not marketing garnish.
 4. A trend clone competes with its parent's head start. Clones that arrive late tend to fade. Add one

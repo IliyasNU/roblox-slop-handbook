@@ -12,8 +12,7 @@ How to get good-looking, legally usable, performant assets fast. Blender specifi
 
 ## Asset sources
 
-**Always check the license on the specific item.** Marketplaces mix licenses. Record each third-party asset in a
-per-game `ASSETS.md`: the source URL, license, author, date and any attribution text.
+**Always check the license on the specific file you download.** Marketplaces mix licenses—for example, **CC0** (public domain, free for commercial games with no credit required), **CC BY** (free to use, but you must credit the author), and **CC BY-NC** (non-commercial—do **not** use in a monetized game). Keep a simple `ASSETS.md` file in your game listing each third-party asset's URL, license, author, date, and required credit.
 
 | Source | Typical license | Commercial use | Notes |
 |---|---|---|---|
@@ -25,8 +24,7 @@ per-game `ASSETS.md`: the source URL, license, author, date and any attribution 
 | CGTrader | per listing (royalty-free license is common) | usually yes | Check redistribution and AI-training clauses |
 | Freesound and other audio libraries | per sound (CC0, CC BY, CC BY-NC) | not for NC | Avoid non-commercial sounds in monetized games |
 
-Repositories and skills we audited lean the same way: CC0 kits plus vetted Creator Store assets, with
-generated art only when asked [S:gh-ishsharm0-roblox-gamesmith].
+Experienced Roblox teams lean toward the same mix: CC0 low-poly kits plus vetted Creator Store assets, turning to generated 3D models only when needed [S:gh-ishsharm0-roblox-gamesmith].
 
 ### Security of third-party models
 
@@ -54,23 +52,20 @@ Free models can contain malicious scripts (backdoors). Before using any inserted
 Advantages: no license questions about third-party terms, direct insertion, budgets in Roblox units. Generated content
 is still subject to moderation and to your game's art direction.
 
-### Third-party tools (not verified in this iteration)
+### Third-party tools (evaluate terms before using)
 
-Image generators (concept art, icons, thumbnails, UI art), text-to-3D services, and sound or music generators
-change monthly in capability, price and terms. We did not verify any third-party tool's current terms in
-iteration 1. Evaluate each one with this checklist before use, and record the result in the source registry:
+Image generators, text-to-3D services, and audio generators change their pricing and commercial licenses frequently—this handbook does not vouch for any third-party generator's current terms. Before adopting one, run through this quick checklist:
 
 | Check | Question |
 |---|---|
 | License of outputs | Do you own outputs on your plan? Are free-tier outputs CC BY or restricted? |
 | Commercial use | Allowed on your plan? Any revenue caps? |
 | Training-data concerns | Does the vendor indemnify? Does output imitate living artists or known IP? |
-| Roblox compatibility | Exports FBX or glTF? Triangle counts within 20,000 per mesh [S:rbx-docs-mesh-specs]? Clean UVs and PBR maps? |
+| Roblox compatibility | Exports FBX or glTF? Triangle counts within 20,000 per mesh [S:rbx-docs-mesh-specs]? Clean **UV maps** (how 2D textures wrap onto 3D faces) and **PBR** (Physically Based Rendering) maps? |
 | Quality on your style | Generate 10 assets in your style bible. How many are usable without fixes? |
 | Speed and cost | Time per usable asset, including cleanup |
 
-Pipeline skills that automate generation exist; for example, one audited skill set builds models in
-headless Blender by default and treats generated meshes as optional [S:gh-syphodev-roblox-ai-skills].
+Some teams automate asset generation with headless Blender Python scripts and treat text-to-3D meshes as optional drafts [S:gh-syphodev-roblox-ai-skills].
 
 ## Budget pipelines
 
@@ -78,7 +73,7 @@ Prices change, so these are allocation strategies, not quotes.
 
 | Budget | Pipeline |
 |---|---|
-| $0 | Kenney CC0 kits + Roblox built-in generation + parts and terrain + Creator Store audio (scripts removed) + Blender for recolors and kit-bashing |
+| $0 | Kenney CC0 kits + Roblox built-in generation + Studio parts and terrain + Creator Store audio (scripts removed) + Blender for recolors and **kit-bashing** (combining existing pieces into new props) |
 | $25 | $0 pipeline + one themed asset pack that matches your style bible (props or UI icons) |
 | $50 | $25 pipeline + one month of an image generator for icons, thumbnails and UI art, after the license check above |
 | $100 | $50 pipeline + an audio pack (UI and impact sounds are worth paying for) or one commissioned icon from a human artist |
@@ -96,7 +91,7 @@ A style bible keeps human and AI output consistent. Write it before generating a
 | Three keywords | for example "chunky, stormy, cheerful" |
 | Palette | 5 to 7 colors plus one accent reserved for rewards and rarity |
 | Shape language | round and friendly, or sharp and dangerous, applied to props, UI and characters alike |
-| Scale | Character height reference (R15 is about 5 studs); doors, steps and pickups sized against it |
+| Scale | Character height reference (an R15 avatar is about 5 **studs** tall, Roblox's standard distance unit); size doors, steps, and pickups against it |
 | Materials | A short list (for example SmoothPlastic, Neon for rewards, one stylized wood) |
 | Silhouettes | Every gameplay-relevant object is recognizable in silhouette at 30 studs |
 | Lighting recipe | Technology, ambient, sun angle, atmosphere settings per zone |

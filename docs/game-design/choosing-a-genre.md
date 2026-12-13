@@ -7,11 +7,10 @@ sources: [rolearn-market-2026-11, bloxodes-report-2026-11, rbx-newsroom-global-e
 
 # Genre comparison and decision framework
 
-Two tables, kept apart on purpose:
+Choosing a realistic genre for your team size matters more than chasing whatever topped the charts last week. This page separates **market evidence** from **editorial judgment**:
 
-- **Table A** holds **evidence**: dated market measurements.
-- **Table B** holds **scores**: our 1 to 5 judgments for a solo or small AI-assisted team. They are opinions with stated
-  reasons, so expect to revise them as our own games produce data.
+- **Table A** summarizes dated player-share measurements (see the full breakdown in [Market snapshot](../publishing/market-snapshot.md)). **CCU** means concurrent users playing at the same time.
+- **Table B** scores practical difficulty from 1 (low/easy) to 5 (high/hard) for a solo developer or small team. Treat these scores as starting opinions to revise once you run your own playtests.
 
 ## Table A: market evidence (November 2026)
 
@@ -55,9 +54,7 @@ fast churn (simulation) means many slots open and close. A small share with a fe
 | Roleplay | 3 | 4 | 5 | 4 | 4 | 2 | 3 | 2 |
 | Racing | 4 | 4 | 4 | 3 | 3 | 2 | 3 | 4 |
 
-How we scored: "Tech" covers server authority and physics difficulty; "Content treadmill" is how much
-new content players expect per week; "AI fit" is how well current agents produce working,
-data-driven systems for the genre without heavy human art or feel work. These are judgments, not measurements.
+How we scored: **Tech** covers server authority and physics difficulty; **Content treadmill** measures how much new content (items, zones, bosses) players expect every week to stay engaged; **AI fit** estimates how well coding agents help with data-driven systems versus heavy hand-crafted art or feel. These are judgments, not measurements.
 
 ## Recommendations by developer profile
 
@@ -66,12 +63,14 @@ data-driven systems for the genre without heavy human art or feel work. These ar
 | First-time Roblox developer | Obby or a 1-action simulator | Smallest system count; teaches the full publish loop | Shooters, trading |
 | Experienced programmer, new to Roblox | Simulator or incremental with deep math | Engineering skill shows in tight systems and balance | Art-heavy RPGs |
 | Solo AI-assisted developer | Simulator, incremental, tycoon, collection | Data-driven, high AI fit, low multiplayer risk | Competitive PvP, survival with many AI enemies |
-| Small team (2-5) | Survival, horror co-op, tower defense | The second-largest share; needs art and design capacity | Roleplay (cold-start problem) |
-| No budget | Simulator with CC0 kits ([assets](../art/assets.md)) | Kits and particles carry the look | Asset-heavy genres |
-| Very limited time | Remix a rising format with one new verb | Speed matters while a wave rises | Anything with trading or matchmaking |
-| Wants reusable systems | Simulator → tycoon → incremental → collection | They share 70% of their systems (estimate) | One-off gimmick games |
+| Small team (2–5) | Survival, horror co-op, tower defense | Second-largest player share; rewards art and design capacity | Roleplay (the **cold-start problem**: social hubs feel dead until servers are full) |
+| No budget | Simulator with CC0 kits ([Assets](../art/assets.md)) | Kits and particles carry the look | Asset-heavy genres |
+| Very limited time | Remix a rising format with one fresh verb | Speed matters while a trend is active | Anything with trading or matchmaking |
+| Wants reusable systems | Simulator → tycoon → incremental → collection | Roughly 70% shared systems (estimate) | One-off gimmick games |
 
 ## Decision framework
+
+Start by describing 3–5 candidate ideas using the [five-axis classification](../genres/README.md#how-to-classify-a-game), then test them against this flow:
 
 ```mermaid
 flowchart TD
@@ -107,6 +106,4 @@ minute (bounce), and return days matter most.
 
 ### Expectations
 
-Most launches fail. The median DevEx participant received $1,440 in a year [S:rbx-newsroom-global-economy-2025].
-A portfolio approach (several small, well-made launches, then invest in the ones whose D1 and D7 retention beat the
-benchmarks) is the evidence-aligned strategy. Record every launch as a [case study](../case-studies/README.md).
+Most launches stay small: the median participant in **DevEx** (Roblox's Developer Exchange program for cashing out earned Robux) received $1,440 over 12 months [S:rbx-newsroom-global-economy-2025]. Shipping a few focused, well-made experiences and doubling down on the one with strong **D1/D7 retention** (the share of new players returning 1 and 7 days later) is far healthier than betting everything on one giant project. Record every launch as a [case study](../case-studies/README.md).

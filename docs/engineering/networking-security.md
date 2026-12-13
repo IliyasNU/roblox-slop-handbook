@@ -28,9 +28,9 @@ Every `OnServerEvent` handler checks, in this order [S:rbx-docs-security]:
 |---|---|
 | Context and permission | The player owns this plot; the round is in the right state; the player is alive |
 | Type and structure | `typeof(id) == "string"`, string length capped, tables have only the expected keys |
-| NaN and infinity | `x == x` (false for NaN) and `math.abs(x) ~= math.huge`. NaN passes `typeof` and fails every comparison, so a plain range check does not stop it |
-| Value range | Ids exist in config; quantities are integers between 1 and the max |
-| Rate | Token bucket per player per remote ([RateLimiter](../../modules/RateLimiter/RateLimiter.luau)) |
+| NaN and infinity | Check `x == x` (false for `NaN`, or "Not a Number") and `math.abs(x) ~= math.huge`. Why it matters: `typeof(0/0)` is still `"number"`, and `if qty < 0 or qty > 100` evaluates to `false` for `NaN`, letting `NaN` slip straight past a naive check and corrupt a player's coin balance |
+| Value range | Ids exist in config; quantities are whole numbers (`x % 1 == 0`) between 1 and the max |
+| Rate | Per-player **token bucket** limiter—each player gets a small burst allowance that refills smoothly over time ([RateLimiter](../../modules/RateLimiter/RateLimiter.luau)) |
 | Physical plausibility | The target is within reach of the character's server-side position; line of sight if relevant |
 | Cooldown | Ability or tool cooldowns tracked on the server ([Cooldowns](../../modules/Cooldowns/Cooldowns.luau)) |
 
@@ -69,8 +69,7 @@ triggered by clients, so validate distance and state there too [S:rbx-docs-secur
 - **Atomic multi-step operations:** "debit cost, then grant item" happens in one server function with no yield in
   between, on a session-locked profile. If anything fails, nothing changes.
 - **Idempotent purchases:** see [data-persistence](data-persistence.md#purchases-and-receipts) [S:gh-profilestore].
-- **Duplicate-transaction guards:** give each client-initiated transaction a nonce, and keep the last N seen
-  per player to reject replays.
+- **Duplicate-transaction guards (nonces):** attach a unique one-time request ID (a **nonce**) to client-initiated purchases or crafts, and remember the last `N` seen per player so replaying the same packet cannot trigger the action twice.
 
 ## Trading
 
@@ -87,8 +86,7 @@ A trade is the highest-risk feature in most games. Build it as a server-owned st
 
 ## Silent failure traps
 
-Multiplayer bugs that produce no error and pass a quick test. These are re-stated from an audited skill set
-that recorded them on real builds [S:gh-syphodev-roblox-ai-skills]:
+These multiplayer bugs rarely throw a red error in Output and often look fine during a quick solo Play test—until real players join [S:gh-syphodev-roblox-ai-skills]:
 
 | Trap | Symptom | Prevention |
 |---|---|---|
@@ -101,9 +99,8 @@ that recorded them on real builds [S:gh-syphodev-roblox-ai-skills]:
 
 ## Physics, movement and anti-cheat
 
-- For predicted movement, follow the [platform prerequisites](platform-changes-2026.md) [S:rbx-prediction]. Validate interactions and authorize rewards on the server in every mode.
-- Otherwise, validate movement-dependent actions (reach, travel speed between actions) on the server and
-  set network ownership deliberately for gameplay-critical parts [S:rbx-docs-security].
+- If you enable Roblox's Server Authority / predicted movement features, read the [platform prerequisites](platform-changes-2026.md) first—a physics setting alone never replaces validating gameplay requests and rewards on the server [S:rbx-prediction].
+- In standard movement games, validate movement-dependent actions (interaction reach, impossible travel speed between checkpoints) on the server and set network ownership deliberately for gameplay-critical parts [S:rbx-docs-security].
 - **Device Trust** (`IntegrityService`) can route or restrict players by device trust level. `Unknown` does not
   mean untrusted, so restrict only where cheating would harm others (for example ranked modes) [S:rbx-docs-security].
 - Respond to suspicious behavior with proportionate, logged consequences. Heuristics and honeypots beat instant

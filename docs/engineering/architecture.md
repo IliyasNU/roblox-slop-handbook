@@ -7,11 +7,20 @@ sources: [rbx-docs-coding-harness, rbx-docs-feature-guidance, rbx-docs-messaging
 
 # Architecture
 
-Prefer **plain ModuleScripts with explicit dependencies** over frameworks. Knit, once the default, is archived
-([platform changes](platform-changes-2026.md#outdated-advice-to-stop-repeating)). A small game needs:
-one server entry script, one client entry script, a shared folder, and modules that do one job each.
+When a Roblox project grows past three scripts, random scripts scattered inside `Workspace` parts become hard to debug. The cleanest fix is **plain ModuleScripts with explicit dependencies**—not a heavy framework. (Knit, once the community default, is archived; see [platform changes](platform-changes-2026.md#outdated-advice-to-stop-repeating).)
+
+A well-organized game needs four things:
+
+- One server entry `Script` in **ServerScriptService** that starts your server `ModuleScript`s in a known order.
+- One client entry `LocalScript` in **StarterPlayer → StarterPlayerScripts** that starts your UI and effects controllers.
+- One `Shared` folder in **ReplicatedStorage** for configs, remote definitions, and shared types.
+- Small `ModuleScript`s that each own one clear job.
+
+You can use this exact folder structure directly inside Roblox Studio's Explorer—or sync it from disk with Rojo or Script Sync once your project grows.
 
 ## Sync: Rojo or Script Sync
+
+Skip external syncing while building your first Studio prototypes. Once you want Git history, external editors, or CI checks, choose between Rojo and Studio's built-in Script Sync:
 
 | | Rojo | Script Sync (Studio beta) |
 |---|---|---|
@@ -24,6 +33,8 @@ Both work with the built-in MCP server. MCP reaches what sync cannot (StarterGui
 [S:rbx-docs-coding-harness]. Keep the game in git either way.
 
 ## Starter layout
+
+Whether you create these folders directly in Explorer or map them from files on disk, keep the same three destinations:
 
 ```text
 my-game/

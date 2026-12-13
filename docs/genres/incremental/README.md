@@ -7,18 +7,13 @@ sources: [pecorella-math-of-idle-games, bloxodes-report-2026-11, rbx-docs-datast
 
 # Incremental, idle and progression games
 
-An incremental game is a progression model more than a genre: **a number grows, and growing it faster is
-the game.** On Roblox it appears pure (clickers), embedded in simulators and tycoons, and in 3D formats
-such as "+1 per second" escape courses. The maths is shared, so this page is mostly the maths.
+An incremental game is a progression engine as much as a genre: **numbers grow, and finding faster ways to grow them *is* the game.** On Roblox you see it in pure clickers, inside simulators and tycoons, and in 3D formats such as "+1 speed per second" escape courses. Because all of these share the same underlying progression math, this guide walks through the formulas, precision limits, and offline income patterns you need.
 
-## 1. Market analysis
+## 1. Market context
 
-- Incremental mechanics are inside most of the simulation share. See [simulators](../simulators/README.md#1-market-analysis).
-- The "+1" format (a stat rises by one every second while you run a course) had a 2026 wave that is now
-  cooling: "+1 Speed Keyboard Escape" lost about 86K average players from October to November 2026
-  [S:bloxodes-report-2026-11]. `RESEARCHED`
-- **Opportunity:** incremental depth (generators, prestige layers) is rare on Roblox compared with web and
-  mobile idle games. *Hypothesis:* a well-tuned prestige loop in a social 3D space is under-served.
+- Incremental loops sit inside most of Roblox's simulation category (see [Simulators](../simulators/README.md#1-market-analysis)).
+- The "+1" format had a 2026 wave that cooled quickly: *+1 Speed Keyboard Escape* dropped about 86K average players between October and November 2026 [S:bloxodes-report-2026-11].
+- **Opportunity (hypothesis):** deeper generator chains and prestige layers are common in web and mobile idle games, yet still uncommon inside social 3D Roblox worlds.
 
 ## 2. Design: the standard model
 
@@ -29,7 +24,7 @@ From Pecorella's idle-game analysis [S:pecorella-math-of-idle-games]:
 | Generator cost | `cost(n) = base × rate^n`, rate usually 1.07 to 1.15 | Each purchase is pricier: exponential |
 | Generator output | `output = baseRate × owned × multipliers` | Linear in owned count |
 | Milestones | Output ×2 (or more) at 25, 50, 100... owned | Breaks walls, gives targets |
-| Derivative generators | Gen 2 produces Gen 1, Gen 3 produces Gen 2... | Polynomial growth of higher order |
+| Derivative generators | Tier 2 produces Tier 1 generators, Tier 3 produces Tier 2, and so on (like Cookie Clicker or Antimatter Dimensions) | Faster, higher-order growth over time |
 | Prestige | Reset for a currency that boosts everything, often a square root (or similar) of lifetime earnings | Long-term loop; early game replayed faster |
 
 Because cost grows exponentially and output only linearly, every generator eventually stalls. That stall
@@ -50,9 +45,8 @@ Both are implemented in [modules/ProgressionCurves](../../../modules/Progression
 
 ### Prestige timing
 
-- Show what the player would gain from prestiging **now**, and how fast it is growing. Players prestige
-  when the gain feels worth the reset. This is often when it would multiply current income by about 2 to 3 times. `EXPERIMENTAL`
-- The first prestige should arrive in the first or second session, not after a week. It teaches the loop.
+- Show what the player would gain from prestiging **right now**, and how fast that preview is climbing. Players usually choose to reset once prestige roughly doubles or triples their current income (starting heuristic; validate with funnel data).
+- Make the first prestige reachable within the first or second session (late session 1 for fast clickers, session 2 for deeper loops) so players learn the reset loop early ([Economy design](../../game-design/economy.md#prestige-and-rebirth)).
 - Layered prestige (prestige of prestige) is for long-lived games. Ship one layer first.
 
 ### Keeping it understandable
@@ -63,13 +57,15 @@ Both are implemented in [modules/ProgressionCurves](../../../modules/Progression
 
 ## 3. Engineering
 
-### Number precision
+### Number precision (why huge numbers round)
 
-| Range | What happens with Luau numbers (64-bit floats) | Recommendation |
+Every ordinary Luau `number` is a 64-bit floating-point value (the same format as JavaScript):
+
+| Range | What happens in Luau | Recommendation |
 |---|---|---|
-| up to 2^53 ≈ 9.0 × 10^15 | integers exact | plain numbers |
-| 2^53 to about 1.8 × 10^308 | integers lose precision, magnitude fine | fine for idle currency if you never need exact equality; compare with ≥ |
-| above about 1.8 × 10^308 | becomes `inf` | a mantissa-exponent "BigNum" type, or cap the economy with prestige so it never gets there |
+| Up to `2^53` (≈ 9 quadrillion) | Every whole integer is exact | Use plain numbers |
+| `2^53` to ~`1.8 × 10^308` | Whole numbers start rounding in the smallest digits, while overall magnitude stays accurate | Fine for idle currencies as long as you compare with `>=` instead of exact `==` |
+| Above ~`1.8 × 10^308` | Overflows to `inf` (infinity) | Either reset earlier with prestige, or store numbers in scientific notation (`{ m = 1.25, e = 400 }`, a **mantissa-exponent** "BigNum") |
 
 Design the economy so the main currency stays under about 1e300 with prestige resets. That is simpler
 than a BigNum library and is fine for most Roblox games. If you need more, store `{m: number, e: number}` and

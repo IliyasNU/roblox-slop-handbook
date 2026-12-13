@@ -41,8 +41,7 @@ flowchart LR
 
 - **Build path:** producers unlock in a visible order (glowing purchase pads). The player always sees the
   next 1 to 3 purchases and their prices. This is the tycoon's main onboarding tool.
-- **Active vs passive:** give an active action that earns about 2 to 5 times passive income per minute, so
-  attentive players progress faster and idle players still progress. `EXPERIMENTAL`
+- **Active vs. passive:** give players a hands-on action that earns roughly 2–5× passive income per minute so active players move faster while idle players still make steady progress (starting design target; tune with playtests).
 - **Offline income:** pay a capped amount for time away (for example up to 2 hours at 50% rate). It gives
   a reason to return without punishing absence. Compute it on the server from saved timestamps.
 - **Rebirth:** resets the plot and keeps a multiplier plus cosmetic badges. Prestige formulas: [economy](../../game-design/economy.md#prestige-and-rebirth).
@@ -68,8 +67,7 @@ that is hundreds of moving parts. Instead:
    It credits the CurrencyLedger on a 1-second tick.
 2. The client renders **cosmetic drops** locally from an ObjectPool, timed to match the rate, then destroys them.
    The rewards stay exact, and the visuals are free for other players.
-3. If drops must be physical (a "steal the drops" mechanic), pool them on the server, cap them per plot
-   and set network ownership deliberately ([performance](../../engineering/performance-mobile.md#physics-and-debris)).
+3. If drops must be physical (for example in a "steal the drops" mechanic), pool them on the server, cap them per plot, and set **network ownership** (`BasePart:SetNetworkOwner(nil)` so the server owns physics simulation rather than handing it to whichever player walks closest) ([Physics and debris](../../engineering/performance-mobile.md#physics-and-debris)).
 
 ### Data schema (illustrative)
 
@@ -90,7 +88,7 @@ export type TycoonSave = {
 | Remote | Payload | Server checks |
 |---|---|---|
 | `BuyProducer` | producer id | caller owns the plot; the id is next in the build path (or its prerequisites are met); price affordable |
-| `CollectIncome` (if manual) | none | plot owner; rate limited; the amount comes from the server's accumulator, never from the client |
+| `CollectIncome` (if manual) | none | Plot owner; rate limited; read the earned amount from the server's running **accumulator** (a server-side total built up over time), never from the client |
 | `Rebirth` | none | requirement met, server computes the new multiplier |
 
 ### Co-op tycoons
@@ -138,4 +136,4 @@ for restricted players ([monetization](../../publishing/monetization.md)).
   - [ ] Plot ownership checked on every plot interaction
   - [ ] Plot restored from the purchase list after rejoining, including after a schema migration
   - [ ] Income ticks on the server; client drops are cosmetic
-  - [ ] 20-player server: server heartbeat stable with every plot fully built
+  - [ ] 20-player server: **server heartbeat** (frame tick time in the Developer Console) stays steady with every plot fully built

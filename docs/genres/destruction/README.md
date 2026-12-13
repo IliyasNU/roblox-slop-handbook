@@ -56,35 +56,18 @@ flowchart LR
 | Model | How it works | Cost | Use for |
 |---|---|---|---|
 | **Chunk grid** | Targets built from a grid of blocks. A hit removes blocks within a radius | Cheap and deterministic | Buildings and walls in simulators |
-| **Pre-fractured welds** | A model of pre-cut pieces held together by welds. A hit breaks the welds near the impact | Medium | Hero props, vehicles |
-| **State swap** | Intact model, then a damaged model, then rubble, by health thresholds | Cheapest | Mobile-heavy games, huge counts |
-| Runtime CSG (`SubtractAsync`) | Boolean subtraction at runtime | Expensive and asynchronous | Avoid for real-time destruction |
+| **Pre-fractured welds** | A model built from pre-cut chunks glued together with `WeldConstraint`s; hits break welds near the impact | Medium | Hero props, vehicles |
+| **State swap** | Swap between intact, damaged, and rubble models at health thresholds | Cheapest | Mobile-heavy games, huge object counts |
+| **Runtime CSG (`SubtractAsync`)** | Carving new 3D holes in solid geometry live while playing | Expensive and asynchronous | Avoid for real-time destruction |
 
 ### Who simulates what
 
-1. **The server decides what breaks.** It validates the hit (tool cooldown, range, line of sight if needed),
-   finds affected chunks with `WorldRoot:GetPartBoundsInRadius` and `OverlapParams`, marks them destroyed
-   in a compact state (a set of chunk ids per target), and credits the reward.
-2. **The server broadcasts a break event**, not physics: `{targetId, center, radius, seed, chunkIds}`.
-3. **Each client spawns cosmetic debris locally** from an ObjectPool, driven by the seed so it looks the
-   same everywhere. Debris has `CanCollide` off after a short time and `CanQuery`/`CanTouch` off, and returns
-   to the pool after 3 to 6 seconds.
-4. **Physical server debris only when gameplay needs it** (a falling block that can crush players). Cap
-   it hard. Consider `BasePart:SetNetworkOwner` for predictable ownership.
+1. **The server decides what breaks.** Validate the hit (tool cooldown, reach, line of sight), find affected chunks with `workspace:GetPartBoundsInRadius` + `OverlapParams` (filters telling Roblox which parts to check), mark those chunk IDs destroyed in server state, and award currency.
+2. **The server broadcasts one compact break event**—not individual physics parts: `{ targetId, center, radius, seed, chunkIds }`.
+3. **Each client spawns cosmetic debris locally** from an `ObjectPool` using the shared `seed` so every player sees matching rubble. Turn `CanCollide` off quickly, keep `CanQuery` (raycast detection) and `CanTouch` off so debris never slows down queries, and recycle chunks after 3–6 seconds.
+4. **Keep server-simulated loose parts rare.** Only simulate physical debris on the server when it affects gameplay (like falling blocks that damage players), cap the total count, and call `BasePart:SetNetworkOwner` deliberately so physics ownership does not flicker between players.
 
-This keeps network traffic small (one event per hit instead of hundreds of moving parts) and lets each
-device choose its own debris budget.
-
-### Budgets (starting points, `EXPERIMENTAL`)
-
-| Budget | Desktop | Mobile |
-|---|---|---|
-| Live cosmetic debris per client | 200 | 60 |
-| Debris lifetime | 6 s | 3 s |
-| Server-simulated loose parts total | 100 | n/a |
-| Particle bursts per hit | 2 emitters | 1 emitter |
-
-Expose them in a settings module that reads device quality ([performance-mobile](../../engineering/performance-mobile.md#physics-and-debris)).
+See the shared quality-tier debris budgets in [Performance and mobile](../../engineering/performance-mobile.md#physics-and-debris) (`200` desktop / `60` mobile cosmetic chunks as starting points, `EXPERIMENTAL`).
 
 ### Data and remotes
 
@@ -96,20 +79,16 @@ Expose them in a settings module that reads device quality ([performance-mobile]
 
 Save only progression (upgrades, currency, unlocked zones). Never save world damage. Rebuild targets on server start.
 
-### Character and joints note
+### Character ragdolls note
 
-R15 avatars are moving to AnimationConstraint joints. From 2027-02-18, every R15 game gets them, and
-code that edits Motor6D `C0`/`C1` or swaps Motor6Ds for ragdolls breaks. For ragdoll deaths, set
-`StarterPlayer.CharacterBreakJointsOnDeath = false` and follow the official guidance
-[S:rbx-docs-feature-guidance]. See [platform-changes-2026](../../engineering/platform-changes-2026.md).
+For R15 ragdoll deaths, set `StarterPlayer.CharacterBreakJointsOnDeath = false` rather than swapping `Motor6D` joints manually—see the 2027-02-18 Avatar Joint Upgrade details in [2026 platform changes](../../engineering/platform-changes-2026.md#new-or-replaced-engine-features) [S:rbx-docs-feature-guidance].
 
 ## 4. Visual direction
 
-- Blocky, toy-like targets read clearly and fracture well on a grid.
-- Layered impact: flash (limited), dust puff, chunks, smoke, then a lingering crater or scorch decal.
-- Camera shake scaled by distance and hit size, using trauma with a cap and reduced-motion support
-  ([CameraShake](../../../modules/CameraShake/CameraShake.luau)).
-- Sound: layered impact (thump + crack + debris rattle) with pitch variation; distant hits low-passed.
+- Blocky, toy-like targets read clearly and fracture cleanly on a grid.
+- Layer impacts: safe flash, dust puff, chunks, smoke, and a fading crater or scorch decal.
+- Scale camera shake by distance and hit size with reduced-motion support ([CameraShake](../../../modules/CameraShake/CameraShake.luau)).
+- Layer impact audio (thump + crack + debris rattle) with pitch variation, and **low-pass** distant hits (muffling sharp high frequencies so faraway explosions sound naturally distant).
 
 ## 5. Production profile
 

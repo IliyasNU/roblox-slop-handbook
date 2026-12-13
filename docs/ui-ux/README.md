@@ -7,13 +7,11 @@ sources: [garden-ui, egg-ui, cube-up, feedback-thread, rbx-docs-screengui, rbx-d
 
 # UI/UX and visual design
 
-Roblox game UI is **not** a web dashboard. It is chunky, playful, high-contrast and readable on a 6-inch
-phone held in landscape. The two failure modes agents produce most often are flat, gray, rounded-rectangle
-"admin panel" UI, and dense desktop layouts that become unusable on touch.
+Roblox game UI is **not** a web dashboard. It needs to feel chunky, playful, high-contrast, and effortless to tap on a 6-inch phone held sideways. Two mistakes show up constantly in beginner and AI-generated interfaces: flat gray "admin panel" boxes, and cramped desktop layouts whose buttons are impossible to hit with a thumb.
 
-> Roblox retired its UI Styling entry from its own agent guidance in December 2026 because agents given it
-> built *less creative* UI than agents without it [S:rbx-docs-feature-guidance]. Systems help consistency.
-> They do not replace intentional visual design. Design the look first, then systematize it.
+> **Where UI lives in Studio:** Put your `ScreenGui` inside **StarterGui**. When a player joins, Roblox copies it into their `PlayerGui`, where a `LocalScript` updates labels and listens to button clicks.
+
+> Roblox retired its generic UI Styling entry from its own agent guidance in December 2026 because automated layouts built with it looked less creative than bespoke designs [S:rbx-docs-feature-guidance]. Design the visual identity first, then turn it into reusable components.
 
 ## Visual language
 
@@ -51,10 +49,9 @@ Phone, landscape (thumb zones marked T)
 - Currencies at the **top-left or top-center**, below the Roblox top bar. Menu buttons on the **left edge**.
   Shop and monetization on the **right edge**. The main action button **bottom-right**, near the jump button.
 - Keep the bottom-left free for the thumbstick and the center free for the game.
-- Use `ScreenGui.ScreenInsets` to respect device insets and core UI. `ClipToDeviceSafeArea` defaults to true
-  [S:rbx-docs-screengui]. Check against notches in Studio's device emulator.
-- Size with **Scale**, not Offset. Add `UIAspectRatioConstraint` to panels and `UITextSizeConstraint` to scaled text.
-- One `UIScale` on each root panel, driven by viewport size, gives a single knob for "everything is too big on tablets".
+- Use `ScreenGui.ScreenInsets` so your HUD automatically clears phone notches and Roblox's top bar (`ClipToDeviceSafeArea` defaults to `true` [S:rbx-docs-screengui]). Test against notches in Studio's **Test → Device** emulator.
+- Size panels with **Scale** (percentage of screen size, e.g. `0.25`) instead of **Offset** (fixed pixels, which look huge on small phones and tiny on 4K monitors). Pair scaled panels with `UIAspectRatioConstraint` so squares stay square, and `UITextSizeConstraint` so text stays legible.
+- Put one `UIScale` on each root HUD container if you need a single knob to shrink or grow the layout across tablets and phones.
 
 ## Input-aware UI
 
@@ -96,7 +93,7 @@ Each line is a spec an agent can build from. A module is named where we have one
 |---|---|
 | Simulator | Currency and multiplier visibility, zone price gates in the world, one-tap upgrades, rebirth preview |
 | Tycoon | World-space price pads (BillboardGui), "next purchase" arrow, income per second |
-| Horror | Minimal HUD (stamina, item), diegetic UI (flashlight battery on the model), no bright menus during play |
+| Horror | Minimal HUD (stamina, held item), **diegetic UI** (information built into the 3D world, like a battery meter on the flashlight itself), no bright menus during play |
 | Shooter | Crosshair, ammo, hit markers, damage direction indicator, kill feed, scoreboard on hold |
 | RPG | Health and mana, ability bar with cooldowns, quest tracker, inventory and equipment comparison |
 | Racing | Speed, position, lap, mini-map or next-checkpoint arrow; large steering controls on mobile |
@@ -134,25 +131,21 @@ Icon checklist: readable at 64 px, one subject, no small text, a consistent bran
 
 ## A simulator screen review
 
-**RESEARCHED.** The Grow a Garden guide places travel destinations together and money near the lower left
-[S:garden-ui]. The Steal an Egg guide identifies distinct shop and collection index buttons [S:egg-ui].
-These are observations from secondary guides. Neither demonstrates that a position improves retention.
-A separate mobile postmortem reports missed precision taps [S:cube-up]. Treat it as a reason to test the hit area.
+When planning a simulator HUD, place controls by how often the player taps them rather than copying another game blindly. Secondary guides note that *Grow a Garden* groups travel destinations together with currency near the lower left [S:garden-ui], while *Steal an Egg* keeps Shop and Collection Index as distinct buttons [S:egg-ui]. Treat those as layout observations, not proof that one corner increases retention. Mobile postmortems also highlight missed precision taps [S:cube-up], which is why testing actual button hit areas matters more than pixel aesthetics.
 
-**EXPERIMENTAL.** Choose placement by the action. For a roaming collector, keep the current task above the
-world target, the bag near Sell and the index away from the movement thumb. For a stationary collection
-scene, try [Star Lab](../../examples/star-lab/README.md). Its single numeric group and mint action leave the center
-for the item. The gold edge identifies the result. Rounded FredokaOne lettering, dark border strokes and
-a vertical value gradient survive the small view. Use separate wrappers for responsive layout and press
-scale. A fixed glow behind white digits can erase their edge.
+### Practical placement choices (`EXPERIMENTAL`)
 
-| Surface | Build one state transition | Reject the build if |
+- **Roaming collector:** keep the current goal near the top of the screen, place the Bag / Sell controls within easy right-thumb reach, and keep the Collection Index away from the left movement thumbstick.
+- **Stationary scene (see [Star Lab](../../examples/star-lab/README.md)):** grouping the Stars counter with a clear Collect button leaves the center of the screen wide open for the 3D reward burst. Rounded `FredokaOne` lettering, dark `UIStroke` borders, and a subtle vertical gradient hold up well on small screens—just keep separate wrapper frames for responsive scaling vs. button press squash, and avoid bright fixed glows behind white digits that wash out the text edge.
+
+### State transitions to test before shipping
+
+| Surface | Test this state transition | Reject the UI if... |
 |---|---|---|
-| Upgrade | Level 3 → 4, rate 8 → 10, cost 120. Show pending until the server responds | A double tap spends twice or a rejection strands the button |
-| Inventory | Filter owned/new, select an item by stable ID and equip it. Preserve scroll position | Sorting while a response arrives equips the wrong row |
-| Shop | Show the benefit, current price, ownership and a reachable close control. Reconcile after cancellation | Closing reopens the prompt or a cancelled purchase changes the balance |
-| HUD | Rotate with the largest supported balance and long translation. Retest with gamepad focus | Counter covers a target or action collides with system controls |
-| Feedback | Put an optional entry under settings, as a hypothesis from community discussion [S:feedback-thread] | Progress depends on a rating, or the UI requests personal data |
+| Upgrade card | Level 3 → 4 (rate 8 → 10, cost 120), showing a pending state while the server responds | A fast double-tap spends currency twice, or a server rejection leaves the button stuck disabled |
+| Inventory | Filter by Owned/New, select an item by stable ID, equip it, and keep scroll position | Re-sorting while a server reply arrives equips the wrong item |
+| Shop | Show benefit, price, ownership state, and an easy-to-reach close button; reconcile after cancel | Closing reopens the purchase prompt, or a cancelled purchase changes displayed coins |
+| Main HUD | Rotate between portrait and landscape with your largest expected number and long translated strings; test gamepad focus | The counter overlaps a 3D target, or a button collides with Roblox's touch controls |
+| Feedback button | Optional entry tucked inside Settings (community suggestion [S:feedback-thread]) | Gameplay depends on rating, or the dialog asks for personal info |
 
-Compare [before](../../examples/star-lab/screens/landscape.jpg) and [after](../../examples/star-lab/screens/wide.jpg).
-Measure separation after strokes and hover growth. In a character game repeat with joystick and jump visible.
+Compare the cramped [before capture](../../examples/star-lab/screens/landscape.jpg) with the spaced [after capture](../../examples/star-lab/screens/wide-pulse-safe.jpg) from Star Lab—always measure button spacing *after* `UIStroke` borders and hover/pulse animations, and retest with a live character's thumbstick and jump button visible.

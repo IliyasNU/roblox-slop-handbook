@@ -7,13 +7,14 @@ sources: [rbx-docs-luau-intro, rbx-docs-luau-runtime, rbx-docs-require, rbx-docs
 
 # Luau practices
 
+Luau is Roblox's typed dialect of Lua. These practical habits catch bugs before you press Play, stop memory leaks in long servers, and keep your scripts readable six months later.
+
 ## Typing
 
-- Start every file with `--!strict`. Annotate public functions and exported types. Let inference handle locals.
-- Roblox's New Type Solver follows how code narrows types, so it needs fewer casts than the old solver
-  [S:rbx-docs-luau-intro]. When you do need `:: any`, leave a comment explaining why.
-- Share types through a `Types.luau` module (`export type Save = {...}`) required by both sides.
-- Use string literal unions for closed sets: `type Rarity = "Common" | "Rare" | "Legendary"`.
+- Start every file with `--!strict`. Annotate function parameters, return types, and exported types; let Luau infer ordinary local variables.
+- Roblox's New Type Solver understands **type narrowing** (for example, once you write `if value ~= nil then`, Luau knows `value` is no longer `nil` inside the block), so you need far fewer casts than before [S:rbx-docs-luau-intro]. Whenever you still need `:: any`, add a short comment explaining why.
+- Put shared data shapes in one `Types.luau` module (`export type Save = { ... }`) required by both server and client.
+- Use string literal unions for closed sets so typos fail at edit time: `type Rarity = "Common" | "Rare" | "Legendary"`.
 
 ```lua
 -- illustrative
@@ -34,21 +35,15 @@ end
 | `task.delay(s, fn)` | `delay(s, fn)` |
 | `task.cancel(thread)` to stop a delayed or spawned thread | flags checked in loops only |
 
-Yielding functions (`*Async`, `WaitForChild`, `task.wait`) can let other code run in between. **Set guards
-before the first yield**: two `PlayerAdded` paths that both check `if loaded[player]` before either sets it
-will both load the profile [S:gh-syphodev-roblox-ai-skills].
+A **yielding function** (anything ending in `*Async`, `WaitForChild`, or `task.wait`) pauses your current script and lets other code run in the meantime. **Always set your lock or guard flag before the first yield:** if two `PlayerAdded` handlers both check `if loaded[player]` before yielding to load data, both will run and overwrite each other [S:gh-syphodev-roblox-ai-skills].
 
 ## Lifetimes and cleanup
 
-Every connection, instance, thread and tween you create belongs to a lifetime: a player, a round, a UI
-screen or an effect. Give each lifetime a cleanup object and clean it when the lifetime ends
-([Cleanup](../../modules/Cleanup/Cleanup.luau)).
+Every connection, instance, thread, and tween belongs to a lifetime: a player session, a match round, an open menu, or a short VFX burst. Track them with a cleanup helper and destroy them when that lifetime ends ([Cleanup](../../modules/Cleanup/Cleanup.luau)).
 
 - Disconnect connections on `PlayerRemoving`, at round end, and when a screen closes.
-- `Instance:Destroy()` disconnects the instance's own events and locks its parent. Setting `Parent = nil` keeps it
-  alive if referenced.
-- Do not key weak tables by Instances to track live objects. Entries can disappear while the instance still
-  exists. Use strong tables and remove entries on `AncestryChanged` or `Destroying` [S:gh-syphodev-roblox-ai-skills].
+- `Instance:Destroy()` disconnects the instance's events and locks its parent. Simply setting `Parent = nil` leaves the instance in memory if any script still holds a reference to it.
+- Avoid **weak tables** (`setmetatable({}, { __mode = "k" })`) keyed by Roblox `Instance`s to track live objects—garbage collection can drop entries while the instance still exists in the world. Use ordinary tables and remove keys on `Destroying` or `AncestryChanged` [S:gh-syphodev-roblox-ai-skills].
 
 ## Errors and logging
 
@@ -66,27 +61,22 @@ screen or an effect. Give each lifetime a cleanup object and clean it when the l
 - One `RenderStepped` or `Heartbeat` connection that updates many objects is cheaper than one connection per object.
 - `--!native` (or `@native` per function) can speed up hot, numeric code. It only applies to server scripts
   and to client scripts on Android, so profile first [S:rbx-docs-luau-runtime].
-- Parallel Luau (Actors) helps with heavy, independent computation such as pathfinding batches or procedural
-  generation. Measure before adopting it, because it adds message-passing complexity.
+- **Parallel Luau** (running scripts inside `Actor` instances with `task.desynchronize()`) lets heavy, independent math—like procedural terrain chunks or large pathfinding batches—run across multiple CPU cores. Skip it for ordinary gameplay code; measure first, because passing data between Actors adds complexity.
 
 ## Modules and requires
 
-- One responsibility per module, and an explicit public table. Keep private state local to the module.
-- Instance requires (`require(script.Parent.Signal)`) and require-by-string (`require("./Signal")`, resolving from
-  `script.Parent`) both work in Roblox [S:rbx-docs-require]. Pick one style per project.
-- Avoid circular requires. If two services need each other, pass one into the other at start.
+- Keep one responsibility per module and return a clear public table while keeping internal state `local`.
+- Both instance requires (`require(script.Parent.Signal)`) and string-path requires (`require("./Signal")`) work in Roblox [S:rbx-docs-require]. Pick one style per project and stick to it.
+- Avoid circular requires (Module A requiring Module B while Module B requires Module A). If two services need each other, pass one into the other inside your startup script.
 
-## Hard rules worth copying
+## Seven habits worth adopting in every project
 
-A compact list in the style of an always-loaded agent file (adapted from an audited project's `CLAUDE.md`
-[S:gh-blissdirective-roblox-game-design]):
+A short checklist adapted from real Roblox engineering guidelines [S:gh-blissdirective-roblox-game-design]:
 
-1. The server is authoritative. Clients only send intents.
-2. Every data call: `pcall`, `UpdateAsync` or a session-locked library, retry with backoff, final save on
-   `PlayerRemoving` and `BindToClose`.
-3. Saves carry a schema version.
-4. The task library everywhere.
-5. `game:GetService` for every service.
-6. Clean up what you create.
-7. New APIs per [platform-changes-2026.md](platform-changes-2026.md). For example, input goes through the Input
-   Action System and UI branches on `PreferredInput` [S:rbx-docs-feature-guidance].
+1. Keep the server authoritative—clients send requests, never final results.
+2. Wrap every DataStore call in `pcall`, use `UpdateAsync` or ProfileStore, retry with backoff, and save on `PlayerRemoving` and `BindToClose`.
+3. Version every save schema so future updates migrate cleanly.
+4. Use the `task` library (`task.wait`, `task.spawn`, `task.delay`) instead of legacy globals.
+5. Access Roblox services with `game:GetService("...")`.
+6. Clean up every connection, instance, and thread when its player, round, or menu ends.
+7. Check [2026 platform changes](platform-changes-2026.md) for current APIs (such as the Input Action System and `UserInputService.PreferredInput` [S:rbx-docs-feature-guidance]).

@@ -11,7 +11,7 @@ Our own games are the evidence nobody else has. Each game gets a page built from
 
 | Game | Genre (five axes) | Status | Page |
 |---|---|---|---|
-| Catch a Storm! | collect weather / upgrades, passive income, islands / weather / solo-in-public / to be designed | in development (owner's first project) | not started: create `catch-a-storm.md` when the first build is playable |
+| Catch a Storm! | collect weather / upgrades, passive income, islands / weather / solo-in-public / to be designed | in development | not started: create `catch-a-storm.md` when the first build is playable |
 
 How case studies feed the handbook:
 

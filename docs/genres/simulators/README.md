@@ -49,16 +49,14 @@ flowchart LR
 |---|---|---|
 | Collection (pets, items, creatures) | Long-term goals; multipliers | Add an index with completion rewards. RNG rules in [rng-collection](../rng-collection/README.md) |
 | Zones | Visible progress, new scenery | Each zone multiplies rewards by about 3 to 10 times and costs about 10 to 30 minutes of play (tune with data) |
-| Rebirth / prestige | Renews the early game with a multiplier | Introduce it after the second or third zone, not in the first session |
+| Rebirth / prestige | Renews the early game with a multiplier | Introduce it after 2–3 zones—usually session 2 for simulators (see [Economy design](../../game-design/economy.md#prestige-and-rebirth)) |
 | Daily rewards and timers | D1 and D2-7 return days | Small, guaranteed, not punishing if missed |
 | Events | Spikes and comebacks | Weekly cadence. Events drove the platform's biggest peaks |
 | Social | Co-play days | Trading, co-op bosses, server-wide goals, leaderboards |
 
 ### Progression
 
-- **Time-to-next-thing (TTNT)** is the master metric. Something new should be unlocked every 1 to 3 minutes
-  in the first 10 minutes, every 5 to 10 minutes in the first hour, then every session. `EXPERIMENTAL`
-  (a design heuristic; validate with your funnel data).
+- **Time-to-next-thing (TTNT)** is your pacing compass—how long a player waits before unlocking something new. As a starting design heuristic (validate with your funnel data), aim for a new unlock every 1–3 minutes in the first 10 minutes, every 5–10 minutes in the first hour, and every session after that.
 - Upgrade costs grow exponentially while income grows polynomially, so each zone eventually "walls" and
   pushes the player to the next zone or a rebirth. This is the idle-game standard [S:pecorella-math-of-idle-games].
   Curves and formulas: [economy](../../game-design/economy.md).
@@ -147,11 +145,9 @@ Agents can then add content without touching logic, and balance can be simulated
 
 ### Performance requirements
 
-- Pickups, coins and floating numbers come from an **ObjectPool**. Never `Instance.new` per reward.
-- Cap simultaneous particles per player. Scale emission with device quality
-  ([performance-mobile](../../engineering/performance-mobile.md)).
-- Zones far from the player should stream out (StreamingEnabled). Static scenery can use SLIM LODs where
-  available (beta in 2026) [S:rbx-docs-feature-guidance].
+- Pickups, coins, and floating numbers should come from an **[`ObjectPool`](../../../modules/ObjectPool/ObjectPool.luau)** (reusing inactive objects instead of calling `Instance.new` on every pickup).
+- Cap simultaneous particles per player and scale emission by device quality ([Performance and mobile](../../engineering/performance-mobile.md)).
+- Let distant zones stream out with `StreamingEnabled`; use SLIM cloud LODs where available for far-away static scenery ([Streaming and large maps](../../engineering/performance-mobile.md#streaming-and-large-maps)) [S:rbx-docs-feature-guidance].
 
 ### Testing strategy
 
@@ -181,7 +177,7 @@ failures. Run a multi-client test of `ActionRequest` spam ([testing](../../engin
 | Required skills | Luau, UI, VFX, economy tuning | Art can be kit-based |
 | Asset cost | low | Kits, recolors, particles |
 | Solo workload to a decent launch | 2 to 4 weeks (AI-assisted) | estimate from scope below, not measured |
-| Multiplayer complexity | low (solo-in-public) | Medium if trading or PvP is added |
+| Multiplayer complexity | Low (**solo-in-public**—players progress independently in a shared server) | Medium if trading or PvP is added |
 | AI automation fit | high | Data-driven content, standard systems |
 | Maintenance | weekly events and content | The game dies without updates |
 
@@ -223,7 +219,7 @@ Policy and patterns: [monetization](../../publishing/monetization.md).
 
 ```text
 Build the core loop of a Roblox simulator in this repository, following
-roblox-slop-handbook/genres/simulators/README.md sections 2-3. Action: <verb>.
+docs/genres/simulators/README.md sections 2-3. Action: <verb>.
 Use the handbook modules ProgressionCurves, CurrencyLedger, RemoteGuard, FloatingNumbers.
 Content goes in a config ModuleScript. The server computes all rewards.
 Stop after the 1-day prototype scope and report what you verified and what you did not.

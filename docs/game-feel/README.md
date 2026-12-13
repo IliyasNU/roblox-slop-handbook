@@ -18,8 +18,7 @@ keep and one they bounce from.
 > speculation, not established fact, and this handbook makes none. The goal is clarity and delight, not
 > compulsion: juice should make good actions feel good, not hide a manipulative loop.
 
-Every API named here was checked against the engine reference [S:rbx-creator-docs]. Implementations are
-labeled `EXPERIMENTAL` until they are tested in Studio.
+Every Roblox API named here was checked against the engine reference [S:rbx-creator-docs]. The reward feedback chain runs in [Star Lab](../../examples/star-lab/README.md) (`EXPERIMENTAL`, single-client desktop and phone-emulator captures); audio playback, physical phone profiling, and other advanced effects remain design guidance until verified on hardware.
 
 ## Principles
 
@@ -66,9 +65,9 @@ Scores are our judgment for typical Roblox games, 1 (low) to 5 (high). "Perf" is
   `trauma^2` (or `^3`), so small hits barely move the camera while stacked hits shake hard. Offsets and roll
   come from smooth noise (`math.noise`) instead of `math.random`, which jitters. This model comes from Squirrel
   Eiserloh's GDC 2016 talk, as implemented in engine examples that cite it [S:gdc-2016-eiserloh-cameras] [S:bevy-screen-shake-example].
-- **Roblox:** apply the offset **after** the default camera updates, by binding at a render priority just
-  after `Enum.RenderPriority.Camera`. Multiply the shake into `Camera.CFrame`, and never accumulate it
-  (the default camera script resets the CFrame each frame).
+- **Roblox:** apply the offset **after** Roblox's default camera script finishes each frame by binding right
+  after `Enum.RenderPriority.Camera` (render priority controls which callbacks run first each frame). Multiply the
+  shake into `Camera.CFrame`, and never accumulate it across frames (the default camera script resets `CFrame` each frame).
 - **Mistakes:** shaking on the server (camera is client-only); shaking for UI clicks; uniform random jitter; no cap.
 - **Comfort:** scale by a user setting, and cut to 0 to 20% when `GuiService.ReducedMotionEnabled` is true
   [S:rbx-docs-guiservice].
@@ -102,9 +101,9 @@ A few frames of freeze on impact sell weight. Roblox cannot pause the shared wor
 ### Squash and stretch, springs and tweens
 
 - **Tweens** (`TweenService:Create`) suit fixed, designed motions: fades, slides, FOV kicks.
-- **Springs** suit motion that must react to interruption, such as a button pressed repeatedly or a
-  bobbing pickup. A spring keeps velocity between impulses, so repeated taps feel continuous. Use a critically
-  damped spring for "snappy without wobble" and an under-damped one for playful overshoot
+- **Springs** suit motion that gets interrupted—such as a button tapped rapidly or a bobbing pickup. A spring keeps
+  its momentum between impulses, so repeated taps feel continuous. A **critically damped** spring snaps cleanly to
+  its target with zero wobble; an **under-damped** spring overshoots slightly for a playful bounce
   ([Spring](../../modules/Spring/Spring.luau)).
 - **On UI:** animate a `UIScale` child's `Scale`, not the `Size`. That keeps layouts stable.
 - **On models:** `Model:ScaleTo(scale)` scales a whole model; for single parts, tween `Size` with the
@@ -114,13 +113,14 @@ A few frames of freeze on impact sell weight. Roblox cannot pause the shared wor
 
 - Prefer `ParticleEmitter:Emit(n)` **bursts** on impact over enabling emitters for a duration. Bursts are
   exact and cheap.
-- Animate particle textures with **flipbooks** (`FlipbookLayout`, `FlipbookMode`) for smoke and sparks
-  [S:rbx-docs-particle-emitters].
-- Keep emitter instances in pooled attachments, move the attachment to the hit point, emit, return it to the pool.
-  Never `Instance.new` an emitter per hit.
+- Animate particle textures with **flipbooks** (sprite sheets played frame-by-frame via `FlipbookLayout` and
+  `FlipbookMode`) for crisp smoke and sparks [S:rbx-docs-particle-emitters].
+- Keep emitter instances inside pooled `Attachment`s: move the attachment to the hit point, call `Emit(n)`, and return
+  it to the pool. Never call `Instance.new("ParticleEmitter")` per hit.
 - **Shockwave:** a flat ring mesh (or a cylinder with a decal) tweened from small to large while its
   transparency goes from 0.2 to 1 over 0.25 to 0.4 s.
-- **Trails:** short `Lifetime` (0.1 to 0.3 s) for speed readability. Longer trails look smeared and cost fill rate.
+- **Trails:** keep `Lifetime` short (0.1 to 0.3 s) so motion stays readable. Long transparent trails look smeared and
+  burn GPU **fill rate** (drawing overlapping transparent pixels over and over on mobile GPUs).
 
 ### Glow, bloom and outlines
 
@@ -220,42 +220,32 @@ The server only authorizes and sends the amount.
   reduced intensity or not at all.
 - **Clean up connections** when effects end ([Cleanup](../../modules/Cleanup/Cleanup.luau)).
 
-## Video references
+## Further watching
 
-| Talk | Status | Why watch |
-|---|---|---|
-| Juice It or Lose It (Jonasson and Purho, 2012) | known from summaries, not watched by us | The canonical step-by-step juice demonstration [S:gdc-2012-juice-it-or-lose-it] |
-| The Art of Screenshake (Nijman, 2013) | known from summaries, not watched by us | About 30 small feel tweaks to a shooter [S:indigo-2013-art-of-screenshake] |
-| Juicing Your Cameras With Math (Eiserloh, GDC 2016) | known from implementations, not watched by us | Trauma shake and smoothing math [S:gdc-2016-eiserloh-cameras] |
+These three classic talks shaped most of the techniques on this page (cited via summaries and community implementations in our source registry rather than full transcripts):
 
-No timestamps are recorded because no transcript was read. Original GIF demonstrations of each toolkit module
-are planned for the first Studio test pass ([ROADMAP.md](../reference/roadmap.md)).
+- **Juice It or Lose It** (Jonasson & Purho, 2012) — step-by-step demonstration turning a plain Breakout clone into a responsive game [S:gdc-2012-juice-it-or-lose-it].
+- **The Art of Screenshake** (Nijman, 2013) — ~30 concrete game-feel tweaks applied to a 2D shooter [S:indigo-2013-art-of-screenshake].
+- **Juicing Your Cameras With Math** (Eiserloh, GDC 2016) — the trauma-squared camera shake and smooth noise model [S:gdc-2016-eiserloh-cameras].
 
 ## Build one confirmed reward
 
-The [playground](../../examples/star-lab/README.md) is a runnable starting point. See its [client](../../examples/star-lab/Lab.client.luau)
-and [server](../../examples/star-lab/Audit.server.luau). One event carries both the authoritative total and the delta.
-Use the total for the HUD. Merging cosmetic deltas must never alter the wallet.
+If you want to see these modules working together in Studio right now, open [Star Lab](../../examples/star-lab/README.md) ([client script](../../examples/star-lab/Lab.client.luau), [server script](../../examples/star-lab/Audit.server.luau)).
 
-| Trigger | Full motion in the lab | Low motion |
+When the player clicks **Collect**, the server sends back one event containing both the authoritative new **total** and the **delta** (`+25`). Always display the server's total on the main counter so cosmetic popup merging can never drift away from the player's real balance:
+
+| Moment | Full motion (Star Lab) | Low motion (`ReducedMotionEnabled` or toggle) |
 |---|---|---|
-| Press | Local scale feedback on the button | Retain a readable action |
-| Accepted | Retarget total, spring impulse, camera trauma, emit up to eight pooled shards | Immediate total, zero camera displacement |
-| Next frames | Stretch the crystal vertically. Divide each side by the square root of stretch to conserve volume | Keep the crystal still |
-| End | Release shards by 0.52 s, fade the delta over its 1.25 s lifetime | Keep the readable fading delta |
+| Button press | Immediate local squash via `ButtonFeedback` | Clean readable press without bounce |
+| Server confirmation | Counter rolls to new total, spring impulse stretches the prop, brief camera trauma, up to 8 pooled shards | Counter jumps straight to the confirmed total; zero camera movement |
+| Follow-through | Prop stretches vertically while squeezing X/Z by `1 / sqrt(stretch)` to preserve volume | Prop stays still |
+| Settle | Pooled shards return by ~0.52 s; floating `+25` fades out over ~1.25 s | Floating delta still fades cleanly for clarity |
 
-**EXPERIMENTAL extensions.** These are separate trials. No audio or custom particles ship in this scene.
+### Adding more layers safely (`EXPERIMENTAL`)
 
-- Use one quiet press click, a short transient at confirmed contact, and a pitched tail only for a milestone.
-  Load permitted clips beforehand, check availability, cap simultaneous voices and skip missing sounds.
-  Record the visible contact and audio onset together. If a reply arrives late, avoid playing two reward sounds.
-- Compare a brief FOV pulse with a fixed camera. Store the owned baseline and restore it on interruption.
-  Never stack it on the shake trial. For hit stop, pause only the local presentation pose, leaving input,
-  simulation, timers and network updates running. Honor reduced motion [S:rbx-comfort].
-- Burst particles once at a contact attachment. Use a Trail for a moving tip, a Beam for two live endpoints
-  or a single growing, fading ring for a ground shockwave. Clear a reused trail before repositioning.
-  Test the brightest effect against a white background and disable it if it hides the number.
-- Keep environmental loops distant and slow. For destruction, return cosmetic chunks to a bounded pool,
-  clear emitters and connections on reset and drop surplus debris. Verify the underlying outcome is unchanged.
-- Compare baseline, one extra layer and low motion on a real phone. Reject layers that obscure the next target,
-  reduce input accuracy or exceed the game's frame budget. A still capture cannot establish smoothness.
+Star Lab intentionally ships without audio clips or custom particle textures so it runs with zero uploaded assets. When you expand a reward loop in your own game:
+
+- **Audio:** start with three short layers—a quiet press click, a crisp confirm hit, and a pitched celebratory tail reserved for big milestones. Preload clips, cap simultaneous voices, and skip missing sounds instead of crashing. Fire the reward sound once on confirmation so laggy replies never double-trigger audio.
+- **Camera kicks and hit stop:** test an FOV pulse by itself before combining it with camera shake, and save the camera's baseline `FieldOfView` so interrupting an animation always restores it cleanly. Keep hit stop purely visual on the client—never pause server timers or input. Always check reduced motion [S:rbx-comfort].
+- **Particles and readability:** test your brightest burst against a bright sky or white surface; if the flash hides your floating `+25` number, dial back the glow before adding more effects. Reset reused `Trail` instances before teleporting them back to a pool.
+- **Test on a real phone:** compare baseline, one extra effect layer, and low-motion mode on physical hardware. Cut any layer that blocks the next target, hurts tap accuracy, or drops frame pacing—a still screenshot never proves smooth motion.

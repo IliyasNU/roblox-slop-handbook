@@ -14,12 +14,12 @@ plus a viral modifier.
 
 ## 1. Market analysis
 
-| Evidence | Class |
+| Evidence | Notes |
 |---|---|
-| Steal a Brainrot set the single-game concurrency record at 25.4M (October 2025) [S:pocketgamer-sab-25m] | fact (reported) |
-| Its "admin war" events with Grow a Garden pushed Roblox to 47.4M concurrent users in August 2025 [S:pocketgamer-roblox-47m] | fact (reported) |
-| By November 2026 Steal a Brainrot averaged about 67K players, down about 92K from October [S:bloxodes-report-2026-11]; ROLearn measured -87,881 [S:rolearn-market-2026-11] | fact (measured) |
-| One November 2026 scan reported that games using brainrot as a *theme only* performed poorly in search results [S:gh-jestermaxdelta-roblox-building-skill] | lead, not independently verified |
+| *Steal a Brainrot* set a single-game concurrency record of 25.4M in October 2025 [S:pocketgamer-sab-25m] | Reported |
+| Its "admin war" events alongside *Grow a Garden* helped push Roblox to 47.4M concurrent users in August 2025 [S:pocketgamer-roblox-47m] | Reported |
+| By November 2026 *Steal a Brainrot* averaged ~67K players, down ~92K from October [S:bloxodes-report-2026-11] (ROLearn measured -87,881 [S:rolearn-market-2026-11]) | Measured |
+| A November 2026 community scan noted that games using brainrot as a *theme only* struggled in search [S:gh-jestermaxdelta-roblox-building-skill] | Single community observation |
 
 **Reading:** the theme's peak was 2025. In late 2026 the theme alone is not a draw, while the *mechanics*
 popularized by the hit (stealing from other players' bases, collecting income-producing characters,
@@ -45,9 +45,7 @@ not cause success. Readability, a social hook and timing do. *Do not assume low 
 
 - **Pick the host loop first**, then the theme. Write the five-axis classification
   ([genres/README.md](../README.md#how-to-classify-a-game)) and state the one new element.
-- **Characters:** design original absurd characters. Meme characters you did not create can raise IP
-  questions, and look like clones. Absurd original combinations (object + animal + sound) carry the same
-  energy and are yours.
+- **Characters:** design original absurd characters. Copying viral meme art or audio you did not create raises **IP** (intellectual property / copyright) risks and makes your game look like a clone. Invented combinations (object + animal + funny sound) bring the same energy and belong to you.
 - **Comedy is timing:** big squash and stretch, abrupt sound cuts, exaggerated reactions, silly deaths
   and ragdolls. See [game-juice](../../game-feel/README.md).
 - **Voice and sound:** short character barks are a signature. Use sounds you have the right to use (your own
@@ -58,11 +56,8 @@ not cause success. Readability, a social hook and timing do. *Do not assume low 
 
 Same as the host genre. Additional needs:
 
-- **Stealing mechanics:** carried items are server-owned; the steal is validated by distance and ownership;
-  bases have a defense window (lock timers); stolen items transfer atomically between profiles
-  ([networking-security](../../engineering/networking-security.md)).
-- **Admin events:** a server-wide event state driven by ConfigService flags or a scheduled timestamp, so
-  events start everywhere at once without a republish ([monetization](../../publishing/monetization.md#analytics-and-experiments)).
+- **Stealing mechanics:** keep carried items server-owned, validate reach and ownership on the server, add fair base defense windows (lock timers), and transfer stolen items **atomically** (removing from Player A and granting to Player B in one server step so crashes cannot duplicate or delete the item) ([Networking and security](../../engineering/networking-security.md)).
+- **Admin events:** drive server-wide event states from **`ConfigService` flags** (live remote settings you flip in Creator Hub without republishing) or scheduled timestamps so every server starts the event together ([Monetization and analytics](../../publishing/monetization.md#analytics-and-experiments)).
 - **Announcements:** rate-limit global "X got a Secret!" messages so they stay special.
 
 ## 4. Visual direction
