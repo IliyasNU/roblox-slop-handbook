@@ -65,28 +65,48 @@ local function defaultRng(): () -> number
 	end
 end
 
+local function isFinite(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
 local function isFinitePositive(value: any): boolean
-	return type(value) == "number" and value == value and value > 0 and value ~= math.huge
+	return isFinite(value) and value > 0
+end
+
+local function validateLuck(luck: Luck?)
+	if luck == nil then
+		return
+	end
+	assert(type(luck) == "table", "luck must be a table")
+	assert(isFinite(luck.minTier), "luck.minTier must be finite")
+	assert(isFinitePositive(luck.multiplier), "luck.multiplier must be a finite positive number")
 end
 
 function WeightedRandom.new(entries: { Entry }, options: Options?): WeightedTable
 	assert(type(entries) == "table" and #entries > 0, "WeightedRandom.new needs at least one entry")
 	local seen: { [string]: boolean } = {}
 	for index, entry in entries do
+		assert(type(entry) == "table", "entry " .. index .. " must be a table")
 		assert(type(entry.id) == "string", "entry " .. index .. " needs a string id")
 		assert(not seen[entry.id], "duplicate entry id: " .. entry.id)
 		seen[entry.id] = true
 		assert(isFinitePositive(entry.weight), "entry " .. entry.id .. " needs a finite positive weight")
+		assert(entry.tier == nil or isFinite(entry.tier), "entry " .. entry.id .. " tier must be finite")
 	end
 	local snapshots: { Entry } = {}
 	for _, e in entries do
 		table.insert(snapshots, table.clone(e))
 	end
 	local opts: Options = options or {}
+	if opts.rng ~= nil then
+		assert(type(opts.rng) == "function", "rng must be a function")
+	end
+	local maxLuck = if opts.maxLuckMultiplier == nil then 10 else opts.maxLuckMultiplier
+	assert(isFinitePositive(maxLuck) and maxLuck >= 1, "maxLuckMultiplier must be finite and >= 1")
 	local fields: Fields = {
 		_entries = snapshots,
 		_rng = opts.rng or defaultRng(),
-		_maxLuck = opts.maxLuckMultiplier or 10,
+		_maxLuck = maxLuck,
 	}
 	return setmetatable(fields, WeightedRandom)
 end
@@ -104,6 +124,7 @@ local function effectiveWeight(self: WeightedTable, entry: Entry, luck: Luck?): 
 end
 
 local function pick(self: WeightedTable, candidates: { Entry }, luck: Luck?): Entry
+	validateLuck(luck)
 	local total = 0
 	for _, entry in candidates do
 		total += effectiveWeight(self, entry, luck)
@@ -127,6 +148,7 @@ local function pick(self: WeightedTable, candidates: { Entry }, luck: Luck?): En
 end
 
 local function distribution(self: WeightedTable, candidates: { Entry }, luck: Luck?): { Odd }
+	validateLuck(luck)
 	local total = 0
 	for _, entry in candidates do
 		total += effectiveWeight(self, entry, luck)
@@ -148,16 +170,20 @@ function WeightedRandom.Odds(self: WeightedTable, luck: Luck?): { Odd }
 end
 
 local function candidatesFor(self: WeightedTable, state: PityState, rule: PityRule): ({ Entry }, boolean)
-	assert(state.counter >= 0 and state.counter % 1 == 0, "invalid pity counter")
-	assert(rule.threshold >= 1 and rule.threshold % 1 == 0, "invalid pity threshold")
-	if state.counter >= rule.threshold - 1 then
-		local eligible: { Entry } = {}
-		for _, entry in self._entries do
-			if (entry.tier or 1) >= rule.minTier then
-				table.insert(eligible, entry)
-			end
+	assert(type(state) == "table", "invalid pity state")
+	assert(isFinite(state.counter) and state.counter >= 0 and state.counter % 1 == 0, "invalid pity counter")
+	assert(type(rule) == "table", "invalid pity rule")
+	assert(isFinite(rule.threshold) and rule.threshold >= 1 and rule.threshold % 1 == 0, "invalid pity threshold")
+	assert(isFinite(rule.minTier), "invalid pity minTier")
+	local eligible: { Entry } = {}
+	for _, entry in self._entries do
+		if (entry.tier or 1) >= rule.minTier then
+			table.insert(eligible, entry)
 		end
-		assert(#eligible > 0, "pity rule has no eligible entries at minTier " .. rule.minTier)
+	end
+	-- Always check eligibility eagerly so a misconfigured minTier fails on the first roll, not on roll threshold.
+	assert(#eligible > 0, "pity rule has no eligible entries at minTier " .. tostring(rule.minTier))
+	if state.counter >= rule.threshold - 1 then
 		return eligible, true
 	end
 	return self._entries, false
@@ -189,8 +215,23 @@ function WeightedRandom.RollWithPity(
 end
 
 function WeightedRandom.formatPercent(probability: number, decimals: number?): string
-	local places = decimals or 2
+	assert(isFinite(probability) and probability >= 0, "probability must be finite and non-negative")
+	local places = if decimals == nil then 2 else decimals
+	assert(
+		isFinite(places) and places >= 0 and places <= 10 and places % 1 == 0,
+		"decimals must be an integer in [0, 10]"
+	)
+	if probability == 0 then
+		return "0%"
+	end
 	local text = string.format("%." .. places .. "f", probability * 100)
+	-- Never display a positive drop chance as "0%" (required for Paid Random Items disclosure).
+	if tonumber(text) == 0 then
+		if places == 0 then
+			return "<1%"
+		end
+		return "<0." .. string.rep("0", places - 1) .. "1%"
+	end
 	-- Trim trailing zeros but keep at least one digit: 12.50 -> 12.5, 10.00 -> 10
 	if string.find(text, "%.") then
 		text = string.gsub(text, "0+$", "")

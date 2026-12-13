@@ -22,10 +22,14 @@
 			transitions = { Lobby = { "Round" }, Round = { "Results" }, Results = { "Lobby" } },
 			-- optional: extra checks before a transition is allowed
 			guard = function(from, to, ...) return true end,
+			-- optional: called when a queued transition is refused after being dequeued
+			onRefused = function(from, to, reason) end,
 		}
 	BEHAVIOR   Transition order: guard, then exit(old), then the state changes, then enter(new, ...),
-	           then OnChanged handlers. Transitions requested from inside enter/exit are queued and run after
-	           the current one completes, so state never changes mid-callback.
+	           then OnChanged handlers. Transitions requested from inside enter/exit (including initial
+	           enter) are queued and run after the current one completes, so state never changes mid-callback.
+	           If enter raises, OnChanged listeners are still notified of the state change before the error
+	           propagates, and queued transitions are cleared.
 	ERRORS     Unknown states in the definition raise at construction. A refused transition returns
 	           false and a reason ("unknown state", "not allowed", "guard refused").
 	LIMITS     No hierarchical states and no timers; drive timeouts from Update.
@@ -47,6 +51,12 @@ export type Definition = {
 	states: { [string]: StateDef },
 	transitions: { [string]: { string } }?,
 	guard: ((from: string, to: string, ...any) -> boolean)?,
+	onRefused: ((from: string, to: string, reason: string) -> ())?,
+}
+
+type ListenerEntry = {
+	handler: (to: string, from: string) -> (),
+	active: boolean,
 }
 
 type Fields = {
@@ -54,41 +64,13 @@ type Fields = {
 	_state: string,
 	_busy: boolean,
 	_queue: { { any } },
-	_listeners: { (to: string, from: string) -> () },
+	_listeners: { ListenerEntry },
 }
 export type StateMachine = typeof(setmetatable({} :: Fields, StateMachine))
 
-function StateMachine.new(definition: Definition): StateMachine
-	assert(type(definition) == "table", "StateMachine.new expects a definition table")
-	assert(
-		definition.states[definition.initial] ~= nil,
-		"initial state is not defined: " .. tostring(definition.initial)
-	)
-	if definition.transitions then
-		for from, targets in definition.transitions do
-			assert(from == "*" or definition.states[from] ~= nil, "transitions reference unknown state: " .. from)
-			for _, to in targets do
-				assert(definition.states[to] ~= nil, "transitions reference unknown state: " .. to)
-			end
-		end
-	end
-	local fields: Fields = {
-		_definition = definition,
-		_state = definition.initial,
-		_busy = false,
-		_queue = {},
-		_listeners = {},
-	}
-	local machine = setmetatable(fields, StateMachine)
-	local initialDef = definition.states[definition.initial]
-	if initialDef.enter then
-		initialDef.enter(machine)
-	end
-	return machine
-end
-
-function StateMachine.GetState(self: StateMachine): string
-	return self._state
+local function reportWarning(message: string)
+	local report: any = warn or print -- warn is a Roblox global
+	report(message)
 end
 
 local function allowed(self: StateMachine, target: string): (boolean, string?)
@@ -111,9 +93,18 @@ local function allowed(self: StateMachine, target: string): (boolean, string?)
 	return false, "not allowed"
 end
 
-function StateMachine.Can(self: StateMachine, target: string): boolean
-	local ok = allowed(self, target)
-	return ok
+local function notifyListeners(self: StateMachine, to: string, from: string)
+	for _, entry in table.clone(self._listeners) do
+		if entry.active then
+			local ok, err = pcall(function()
+				entry.handler(to, from)
+				return true
+			end)
+			if not ok then
+				reportWarning("[StateMachine] listener failed: " .. tostring(err))
+			end
+		end
+	end
 end
 
 local function perform(self: StateMachine, target: string, ...: any): (boolean, string?)
@@ -133,25 +124,99 @@ local function perform(self: StateMachine, target: string, ...: any): (boolean, 
 	end
 	self._state = target
 	local toDef = definition.states[target]
+	local enterOk = true
+	local enterErr: any = nil
 	if toDef.enter then
-		toDef.enter(self, ...)
+		local enterFn = toDef.enter
+		local args = table.pack(...)
+		enterOk, enterErr = pcall(function()
+			enterFn(self, table.unpack(args, 1, args.n))
+			return true
+		end)
 	end
-	for _, listener in table.clone(self._listeners) do
-		listener(target, from)
+	-- Always notify observers once _state has changed so subscribers cannot desync from GetState().
+	notifyListeners(self, target, from)
+	if not enterOk then
+		error(enterErr, 0)
 	end
 	return true, nil
 end
 
-local function drain(self: StateMachine, target: string, ...: any): (boolean, string?)
-	local accepted, reason = perform(self, target, ...)
+local function drainQueue(self: StateMachine)
 	local remaining = 128
 	while #self._queue > 0 do
 		assert(remaining > 0, "transition cycle")
 		remaining -= 1
 		local request: any = table.remove(self._queue, 1)
-		perform(self, table.unpack(request, 1, request.n))
+		local target = request[1]
+		local ok, reason = perform(self, table.unpack(request, 1, request.n))
+		if not ok and self._definition.onRefused then
+			local onRefused = self._definition.onRefused
+			local cbOk, cbErr = pcall(function()
+				onRefused(self._state, tostring(target), reason or "refused")
+				return true
+			end)
+			if not cbOk then
+				reportWarning("[StateMachine] onRefused failed: " .. tostring(cbErr))
+			end
+		end
 	end
+end
+
+local function drain(self: StateMachine, target: string, ...: any): (boolean, string?)
+	local accepted, reason = perform(self, target, ...)
+	drainQueue(self)
 	return accepted, reason
+end
+
+function StateMachine.new(definition: Definition): StateMachine
+	assert(type(definition) == "table", "StateMachine.new expects a definition table")
+	assert(type(definition.states) == "table", "StateMachine.new expects a states table")
+	assert(
+		definition.states[definition.initial] ~= nil,
+		"initial state is not defined: " .. tostring(definition.initial)
+	)
+	if definition.transitions then
+		for from, targets in definition.transitions do
+			assert(from == "*" or definition.states[from] ~= nil, "transitions reference unknown state: " .. from)
+			for _, to in targets do
+				assert(definition.states[to] ~= nil, "transitions reference unknown state: " .. to)
+			end
+		end
+	end
+	local fields: Fields = {
+		_definition = definition,
+		_state = definition.initial,
+		_busy = false,
+		_queue = {},
+		_listeners = {},
+	}
+	local machine = setmetatable(fields, StateMachine)
+	local initialDef = definition.states[definition.initial]
+	if initialDef.enter then
+		local enterFn = initialDef.enter
+		machine._busy = true
+		local ran, err = pcall(function()
+			enterFn(machine)
+			drainQueue(machine)
+			return true
+		end)
+		machine._busy = false
+		table.clear(machine._queue)
+		if not ran then
+			error(err, 0)
+		end
+	end
+	return machine
+end
+
+function StateMachine.GetState(self: StateMachine): string
+	return self._state
+end
+
+function StateMachine.Can(self: StateMachine, target: string): boolean
+	local ok = allowed(self, target)
+	return ok
 end
 
 function StateMachine.Transition(self: StateMachine, target: string, ...: any): (boolean, string?)
@@ -163,7 +228,7 @@ function StateMachine.Transition(self: StateMachine, target: string, ...: any): 
 	local ran, accepted, reason = pcall(drain, self, target, ...)
 	self._busy = false
 	table.clear(self._queue)
-	-- enter/listener errors leave the selected state in place. Side effects cannot be undone.
+	-- enter errors leave the selected state in place (side effects cannot be undone).
 	if not ran then
 		error(accepted, 0)
 	end
@@ -178,9 +243,15 @@ function StateMachine.Update(self: StateMachine, dt: number)
 end
 
 function StateMachine.OnChanged(self: StateMachine, handler: (to: string, from: string) -> ()): () -> ()
-	table.insert(self._listeners, handler)
+	assert(type(handler) == "function", "StateMachine:OnChanged expects a function")
+	local entry: ListenerEntry = { handler = handler, active = true }
+	table.insert(self._listeners, entry)
 	return function()
-		local index = table.find(self._listeners, handler)
+		if not entry.active then
+			return
+		end
+		entry.active = false
+		local index = table.find(self._listeners, entry)
 		if index then
 			table.remove(self._listeners, index)
 		end

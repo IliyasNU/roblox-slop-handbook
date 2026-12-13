@@ -6,12 +6,14 @@
 	API
 		FloatingNumbers.new(config: Config?): FloatingNumbers
 		numbers:Spawn(position: Vector3, amount: number, style: Style?)
+		numbers:GetActiveCount(): number
 		numbers:Destroy()
 	CONFIG
 		maxActive: number?           -- hard cap on visible popups (default 12); the oldest is recycled
 		mergeWindow: number?         -- seconds in which popups with the same mergeKey add up (default 0.35)
 		lifetime: number?            -- seconds on screen (default 0.9)
 		rise: number?                -- studs to rise (default 3)
+		baseSize: UDim2?             -- BillboardGui size at scale 1 (default UDim2.fromScale(4.5, 1.35) in studs)
 		formatter: ((n: number) -> string)?  -- default: compact formatting such as 1.2K
 		font: Enum.Font?             -- default FredokaOne
 		reducedMotion: (() -> boolean)?      -- default GuiService.ReducedMotionEnabled (no rise, no pop)
@@ -23,15 +25,16 @@
 			numbers:Spawn(position, amount, { prefix = "+", color = Color3.fromRGB(255, 220, 70), mergeKey = "coins" })
 		end)
 	BEHAVIOR   Popups with the same mergeKey inside mergeWindow update one label instead of stacking.
-	           Each popup pops in with overshoot, rises, then fades. Anchors are invisible, anchored,
-	           non-colliding parts created locally (not replicated).
-	ERRORS     Non-finite amounts are ignored.
+	           Each popup pops in with overshoot, rises, then fades on a single RenderStepped connection
+	           (disconnected automatically when idle) without allocating Tween or Part instances per hit.
+	           Anchors are local Attachments parented to workspace.Terrain.
+	ERRORS     Invalid config raises at construction. Non-finite amounts and calls after Destroy are ignored.
 	LIMITS     Client-only. Keep counts low on mobile (see engineering/performance-mobile.md).
 	GENRES     simulators, tycoons, RPG, fighting, destruction
 	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
-local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
 local GuiService = game:GetService("GuiService")
 
 local FloatingNumbers = {}
@@ -42,6 +45,7 @@ export type Config = {
 	mergeWindow: number?,
 	lifetime: number?,
 	rise: number?,
+	baseSize: UDim2?,
 	formatter: ((n: number) -> string)?,
 	font: Enum.Font?,
 	reducedMotion: (() -> boolean)?,
@@ -49,7 +53,7 @@ export type Config = {
 export type Style = { color: Color3?, prefix: string?, scale: number?, mergeKey: string? }
 
 type Popup = {
-	anchor: Part,
+	anchor: Attachment,
 	gui: BillboardGui,
 	label: TextLabel,
 	stroke: UIStroke,
@@ -57,19 +61,51 @@ type Popup = {
 	amount: number,
 	mergeKey: string?,
 	spawnedAt: number,
-	token: number,
-	tweens: { Tween },
+	elapsed: number,
+	lifetime: number,
+	rise: number,
+	reduced: boolean,
 }
 
 type Fields = {
 	_config: Config,
-	_folder: Folder,
+	_baseSize: UDim2,
 	_free: { Popup },
 	_active: { Popup },
+	_stepConnection: RBXScriptConnection?,
+	_destroyed: boolean,
 }
 export type FloatingNumbers = typeof(setmetatable({} :: Fields, FloatingNumbers))
 
+local DEFAULT_BASE_SIZE = UDim2.fromScale(4.5, 1.35)
+local POP_DURATION = 0.18
+local FADE_START = 0.6
+local MAX_STEP_DT = 0.1
+
+local function isFinite(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local function scaleUDim2(size: UDim2, factor: number): UDim2
+	return UDim2.new(
+		size.X.Scale * factor,
+		math.round(size.X.Offset * factor),
+		size.Y.Scale * factor,
+		math.round(size.Y.Offset * factor)
+	)
+end
+
+local function easeOutBack(t: number): number
+	local c1 = 1.70158
+	local c3 = c1 + 1
+	local p = t - 1
+	return 1 + c3 * p * p * p + c1 * p * p
+end
+
 local function defaultFormat(n: number): string
+	if n == 0 then
+		return "0"
+	end
 	local abs = math.abs(n)
 	local sign = if n < 0 then "-" else ""
 	local suffixes = { "", "K", "M", "B", "T" }
@@ -78,40 +114,53 @@ local function defaultFormat(n: number): string
 		abs /= 1000
 		tier += 1
 	end
-	local text = if tier == 1 then tostring(math.floor(abs + 0.5)) else string.format("%.1f", abs)
+	local rounded = if tier == 1 then math.floor(abs + 0.5) else math.floor(abs * 10 + 0.5) / 10
+	if rounded >= 1000 and tier < #suffixes then
+		rounded /= 1000
+		tier += 1
+	end
+	if rounded == 0 then
+		return "0"
+	end
+	local text = if tier == 1 then tostring(math.floor(rounded + 0.5)) else string.format("%.1f", rounded)
 	text = string.gsub(text, "%.0$", "")
 	return sign .. text .. suffixes[tier]
 end
 
 function FloatingNumbers.new(config: Config?): FloatingNumbers
-	local limit = if config then config.maxActive or 12 else 12
-	assert(limit >= 1 and limit % 1 == 0, "invalid popup limit")
-	if config and config.lifetime then
-		assert(config.lifetime > 0 and config.lifetime < math.huge, "invalid lifetime")
+	local cfg: Config = config or {}
+	local limit = if cfg.maxActive == nil then 12 else cfg.maxActive
+	assert(isFinite(limit) and limit >= 1 and limit % 1 == 0, "invalid popup limit")
+	if cfg.lifetime ~= nil then
+		assert(isFinite(cfg.lifetime) and cfg.lifetime > 0, "invalid lifetime")
 	end
-	local folder = Instance.new("Folder")
-	folder.Name = "FloatingNumbers"
-	folder.Parent = workspace
-	local fields: Fields = { _config = config or {}, _folder = folder, _free = {}, _active = {} }
+	if cfg.mergeWindow ~= nil then
+		assert(isFinite(cfg.mergeWindow) and cfg.mergeWindow >= 0, "invalid mergeWindow")
+	end
+	if cfg.rise ~= nil then
+		assert(isFinite(cfg.rise), "invalid rise")
+	end
+	local fields: Fields = {
+		_config = cfg,
+		_baseSize = cfg.baseSize or DEFAULT_BASE_SIZE,
+		_free = {},
+		_active = {},
+		_stepConnection = nil,
+		_destroyed = false,
+	}
 	return setmetatable(fields, FloatingNumbers)
 end
 
 local function makePopup(self: FloatingNumbers): Popup
-	local anchor = Instance.new("Part")
+	local anchor = Instance.new("Attachment")
 	anchor.Name = "FloatingNumberAnchor"
-	anchor.Size = Vector3.new(0.1, 0.1, 0.1)
-	anchor.Transparency = 1
-	anchor.Anchored = true
-	anchor.CanCollide = false
-	anchor.CanQuery = false
-	anchor.CanTouch = false
-	anchor.CastShadow = false
 
 	local gui = Instance.new("BillboardGui")
-	gui.Size = UDim2.fromOffset(200, 60)
+	gui.Size = self._baseSize
 	gui.AlwaysOnTop = true
 	gui.LightInfluence = 0
 	gui.MaxDistance = 120
+	gui.Enabled = false
 	gui.Adornee = anchor
 	gui.Parent = anchor
 
@@ -132,7 +181,7 @@ local function makePopup(self: FloatingNumbers): Popup
 	local uiScale = Instance.new("UIScale")
 	uiScale.Parent = label
 
-	anchor.Parent = self._folder
+	anchor.Parent = workspace.Terrain
 	return {
 		anchor = anchor,
 		gui = gui,
@@ -142,97 +191,110 @@ local function makePopup(self: FloatingNumbers): Popup
 		amount = 0,
 		mergeKey = nil,
 		spawnedAt = 0,
-		token = 0,
-		tweens = {},
+		elapsed = 0,
+		lifetime = 0.9,
+		rise = 3,
+		reduced = false,
 	}
 end
 
-local function cancelTweens(popup: Popup)
-	for _, tween in popup.tweens do
-		tween:Cancel()
+local function stopLoopIfIdle(self: FloatingNumbers)
+	if #self._active == 0 and self._stepConnection ~= nil then
+		self._stepConnection:Disconnect()
+		self._stepConnection = nil
 	end
-	table.clear(popup.tweens)
 end
 
-local function release(self: FloatingNumbers, popup: Popup)
-	cancelTweens(popup)
-	local index = table.find(self._active, popup)
-	if index then
-		table.remove(self._active, index)
+local function releaseAt(self: FloatingNumbers, index: number)
+	local popup = table.remove(self._active, index)
+	if popup == nil then
+		return
 	end
 	popup.gui.Enabled = false
 	popup.mergeKey = nil
 	table.insert(self._free, popup)
 end
 
-local function play(popup: Popup, tween: Tween)
-	table.insert(popup.tweens, tween)
-	tween:Play()
+local function applyFrame(popup: Popup)
+	local progress = math.clamp(popup.elapsed / popup.lifetime, 0, 1)
+	if popup.reduced then
+		popup.uiScale.Scale = 1
+		popup.gui.StudsOffsetWorldSpace = Vector3.zero
+	else
+		local popT = math.clamp(popup.elapsed / POP_DURATION, 0, 1)
+		popup.uiScale.Scale = 0.6 + 0.4 * easeOutBack(popT)
+		local riseT = 1 - (1 - progress) * (1 - progress)
+		popup.gui.StudsOffsetWorldSpace = Vector3.new(0, popup.rise * riseT, 0)
+	end
+	if progress > FADE_START then
+		local fadeT = math.clamp((progress - FADE_START) / (1 - FADE_START), 0, 1)
+		local alpha = fadeT * fadeT
+		popup.label.TextTransparency = alpha
+		popup.stroke.Transparency = alpha
+	else
+		popup.label.TextTransparency = 0
+		popup.stroke.Transparency = 0
+	end
 end
 
-local function animate(self: FloatingNumbers, popup: Popup)
-	local cfg = self._config
-	local lifetime = cfg.lifetime or 0.9
-	local reduced = if cfg.reducedMotion then cfg.reducedMotion() else GuiService.ReducedMotionEnabled
-	popup.token += 1
-	cancelTweens(popup)
-	local token = popup.token
-
-	popup.label.TextTransparency = 0
-	popup.stroke.Transparency = 0
-	popup.gui.StudsOffsetWorldSpace = Vector3.zero
-	popup.gui.Enabled = true
-
-	if reduced then
-		popup.uiScale.Scale = 1
-	else
-		popup.uiScale.Scale = 0.6
-		play(
-			popup,
-			TweenService:Create(
-				popup.uiScale,
-				TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-				{ Scale = 1 }
-			)
-		)
-		play(
-			popup,
-			TweenService:Create(popup.gui, TweenInfo.new(lifetime, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-				StudsOffsetWorldSpace = Vector3.new(0, cfg.rise or 3, 0),
-			})
-		)
+local function ensureLoop(self: FloatingNumbers)
+	if self._stepConnection ~= nil or self._destroyed then
+		return
 	end
-	local fadeInfo =
-		TweenInfo.new(lifetime * 0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, lifetime * 0.6)
-	play(popup, TweenService:Create(popup.label, fadeInfo, { TextTransparency = 1 }))
-	local strokeFade = TweenService:Create(popup.stroke, fadeInfo, { Transparency = 1 })
-	play(popup, strokeFade)
-	strokeFade.Completed:Once(function(state)
-		if state == Enum.PlaybackState.Completed and popup.token == token then
-			release(self, popup)
+	self._stepConnection = RunService.RenderStepped:Connect(function(dt: number)
+		if self._destroyed then
+			stopLoopIfIdle(self)
+			return
 		end
+		local step = if dt == dt and dt > 0 then math.min(dt, MAX_STEP_DT) else 0
+		for index = #self._active, 1, -1 do
+			local popup = self._active[index]
+			popup.elapsed += step
+			if popup.elapsed >= popup.lifetime then
+				releaseAt(self, index)
+			else
+				applyFrame(popup)
+			end
+		end
+		stopLoopIfIdle(self)
 	end)
 end
 
+local function startAnimation(self: FloatingNumbers, popup: Popup)
+	local cfg = self._config
+	popup.elapsed = 0
+	popup.lifetime = cfg.lifetime or 0.9
+	popup.rise = if cfg.rise == nil then 3 else cfg.rise
+	popup.reduced = if cfg.reducedMotion then cfg.reducedMotion() else GuiService.ReducedMotionEnabled
+	popup.gui.Enabled = true
+	applyFrame(popup)
+	ensureLoop(self)
+end
+
 function FloatingNumbers.Spawn(self: FloatingNumbers, position: Vector3, amount: number, style: Style?)
-	if amount ~= amount or amount == math.huge or amount == -math.huge then
+	if self._destroyed then
+		return
+	end
+	if not isFinite(amount) then
 		return
 	end
 	local cfg = self._config
 	local st: Style = style or {}
+	local scaleFactor = if st.scale ~= nil and isFinite(st.scale) and st.scale > 0 then st.scale else 1
 	local now = os.clock()
 	local format = cfg.formatter or defaultFormat
+	local mergeWindow = if cfg.mergeWindow == nil then 0.35 else cfg.mergeWindow
 
 	if st.mergeKey then
 		for _, popup in self._active do
-			if popup.mergeKey == st.mergeKey and now - popup.spawnedAt <= (cfg.mergeWindow or 0.35) then
-				popup.anchor.Position = position
-				popup.gui.Size = UDim2.fromOffset(200 * (st.scale or 1), 60 * (st.scale or 1))
+			if popup.mergeKey == st.mergeKey and now - popup.spawnedAt <= mergeWindow then
+				popup.anchor.WorldPosition = position
+				popup.gui.Size = scaleUDim2(self._baseSize, scaleFactor)
 				popup.label.TextColor3 = st.color or Color3.new(1, 1, 1)
 				popup.amount += amount
 				popup.spawnedAt = now
 				popup.label.Text = (st.prefix or "") .. format(popup.amount)
-				animate(self, popup)
+				startAnimation(self, popup)
 				return
 			end
 		end
@@ -252,23 +314,35 @@ function FloatingNumbers.Spawn(self: FloatingNumbers, position: Vector3, amount:
 	chosen.amount = amount
 	chosen.mergeKey = st.mergeKey
 	chosen.spawnedAt = now
-	chosen.anchor.CFrame =
-		CFrame.new(position + Vector3.new((math.random() - 0.5) * 1.2, 0, (math.random() - 0.5) * 1.2))
+	chosen.anchor.WorldPosition = position + Vector3.new((math.random() - 0.5) * 1.2, 0, (math.random() - 0.5) * 1.2)
 	chosen.label.Text = (st.prefix or "") .. format(amount)
 	chosen.label.TextColor3 = st.color or Color3.fromRGB(255, 255, 255)
-	chosen.gui.Size = UDim2.fromOffset(200 * (st.scale or 1), 60 * (st.scale or 1))
+	chosen.gui.Size = scaleUDim2(self._baseSize, scaleFactor)
 	table.insert(self._active, chosen)
-	animate(self, chosen)
+	startAnimation(self, chosen)
+end
+
+function FloatingNumbers.GetActiveCount(self: FloatingNumbers): number
+	return #self._active
 end
 
 function FloatingNumbers.Destroy(self: FloatingNumbers)
-	for _, popup in self._active do
-		popup.token += 1
-		cancelTweens(popup)
+	if self._destroyed then
+		return
 	end
-	self._active = {}
-	self._free = {}
-	self._folder:Destroy()
+	self._destroyed = true
+	if self._stepConnection ~= nil then
+		self._stepConnection:Disconnect()
+		self._stepConnection = nil
+	end
+	for _, popup in self._active do
+		popup.anchor:Destroy()
+	end
+	for _, popup in self._free do
+		popup.anchor:Destroy()
+	end
+	table.clear(self._active)
+	table.clear(self._free)
 end
 
 return FloatingNumbers
