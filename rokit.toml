@@ -1,5 +1,5 @@
 # Toolchain for this repository. Install Rokit (https://github.com/rojo-rbx/rokit), then run `rokit install`.
-# Versions are the latest release tags seen on 2026-12-13 (git ls-remote); not yet installed or run by us.
+# Versions are the latest release tags seen on 2026-12-13 (git ls-remote); tested locally via release binaries, see AUDIT.md.
 [tools]
 rojo = "rojo-rbx/rojo@7.7.1"
 stylua = "JohnnyMorganz/StyLua@2.6.0"

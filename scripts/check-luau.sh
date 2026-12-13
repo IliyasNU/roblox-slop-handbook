@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Luau checks: format, lint, type-check against Roblox definitions, and unit tests.
-# Requires the tools in rokit.toml. Status: written but NOT yet run (see modules/README.md).
+# Requires the tools in rokit.toml. See AUDIT.md for local results.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-LUAU_PATHS=(modules tests genres)
+LUAU_PATHS=(modules tests genres playground)
 failed=0
 
 run() {
@@ -22,17 +22,23 @@ need() {
 }
 
 need stylua && run "stylua (format check)" stylua --check "${LUAU_PATHS[@]}"
-need selene && run "selene (lint)" selene modules tests
+need selene && run "selene (lint)" selene modules tests genres playground
 
 if need luau-lsp; then
 	DEFS="build/globalTypes.d.luau"
-	if [ ! -f "$DEFS" ]; then
-		mkdir -p build
-		echo "    downloading Roblox type definitions for luau-lsp"
-		curl -fsSL -o "$DEFS" https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.d.luau || true
-	fi
-	if [ -f "$DEFS" ]; then
-		mapfile -t MODULE_FILES < <(find modules -name '*.luau' | sort)
+	HASH="2857efa8245485f8c25c19c018ee1ef9b46afab4efd2ea70fc3257cd3faf7080"
+    valid() {
+        [ -f "$1" ] && echo "$HASH  $1" | sha256sum --check --status
+    }
+    if ! valid "$DEFS"; then
+        mkdir -p build
+        tmp=$(mktemp build/types.XXXXXX) || exit 1
+        trap 'rm -f "$tmp"' EXIT
+        curl -fsSL -o "$tmp" https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/1.70.1/scripts/globalTypes.d.luau &&
+            valid "$tmp" && mv "$tmp" "$DEFS"
+    fi
+    if valid "$DEFS"; then
+        mapfile -t MODULE_FILES < <(find modules -name '*.luau' | sort)
 		run "luau-lsp analyze (strict, Roblox definitions)" \
 			luau-lsp analyze --platform roblox --definitions "@roblox=$DEFS" "${MODULE_FILES[@]}"
 	else
