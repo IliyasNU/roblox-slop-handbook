@@ -2,7 +2,7 @@
 title: Multiplayer networking and defensive security
 status: RESEARCHED
 updated: 2026-12-13
-sources: [rbx-docs-security, rbx-docs-unreliable-remote, rbx-docs-feature-guidance, rbx-docs-policyservice, gh-syphodev-roblox-ai-skills, gh-profilestore]
+sources: [rbx-prediction, rbx-docs-security, rbx-docs-unreliable-remote, rbx-docs-feature-guidance, rbx-docs-policyservice, gh-syphodev-roblox-ai-skills, gh-profilestore]
 ---
 
 # Multiplayer networking and defensive security
@@ -101,8 +101,7 @@ that recorded them on real builds [S:gh-syphodev-roblox-ai-skills]:
 
 ## Physics, movement and anti-cheat
 
-- For competitive games, consider **Server Authority** mode. The server simulates and clients predict, which blocks
-  speed and fly hacks for default characters without custom checks [S:rbx-docs-feature-guidance].
+- For predicted movement, follow the [platform prerequisites](platform-changes-2026.md) [S:rbx-prediction]. Validate interactions and authorize rewards on the server in every mode.
 - Otherwise, validate movement-dependent actions (reach, travel speed between actions) on the server and
   set network ownership deliberately for gameplay-critical parts [S:rbx-docs-security].
 - **Device Trust** (`IntegrityService`) can route or restrict players by device trust level. `Unknown` does not

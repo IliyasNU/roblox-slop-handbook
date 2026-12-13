@@ -60,7 +60,7 @@ status = "RESEARCHED"
 sections = ["README.md", "CREDITS.md", "references/INDEX.md (file list)", "references/market-scan-2026-11.md (leads only)", "references/knowledge-base.md (source list only)"]
 timestamps = []
 knowledge = """
-Inspected at commit a5f58ef (2026-11-27), 96 commits from 2026-11-08. The README installs it from
+Follow-up at 5c3d8e6 found a specific JoCoding MIT notice under scripts/ui. It grants no general repository license. Originally inspected at commit a5f58ef (2026-11-27), 96 commits from 2026-11-08. The README installs it from
 jestermaxdelta/roblox-game-dev-claude-skill, a different repository name from the URL we were given. It
 splits one large skill into 14 small skills so the agent loads only the guide it needs, which is the same
 token-saving idea as our AGENTS.md routing. References cover genres (16 playbooks), UI recipes,
@@ -121,22 +121,18 @@ SEO titles are a bait pattern and must not be run.
 
 [[source]]
 id = "yt-fdz8gx4agzc"
-title = "YouTube video fDZ8GX4aGzc (title not retrieved)"
+title = "I Made $1,008 in 7 Days Building a Roblox Game With AI (No Code)"
 url = "https://www.youtube.com/watch?v=fDZ8GX4aGzc"
-author = "unknown"
+author = "Sanji Nai-Chien"
 type = "video"
-published = "unknown"
+published = "2026-12-10"
 accessed = "2026-12-13"
-access = "inaccessible"
-license = "YouTube standard license (assumed)"
+access = "metadata-only"
+license = "Rights retained by source. Link only. No redistribution assumed."
 status = "EXPERIMENTAL"
-sections = []
+sections = ["YouTube public metadata and description"]
 timestamps = []
-knowledge = """
-Not accessible. The fetch service was redirected to YouTube's bot-protection page, the desktop browser was
-offline, and a search for the video id returned nothing. Nothing from this video is used in the handbook.
-Retry from a signed-in browser and fill in this entry.
-"""
+knowledge = "No playback or usable transcript. The page mentions Higgsfield. The title is an author claim. No income or timing evidence."
 
 [[source]]
 id = "yt-ofobwnrucry"
@@ -147,39 +143,26 @@ type = "video"
 published = "2026-10-22"
 accessed = "2026-12-13"
 access = "metadata-only"
-license = "YouTube standard license (assumed)"
+license = "Rights retained by source. Link only. No redistribution assumed."
 status = "EXPERIMENTAL"
-sections = ["title", "description", "chapter list (14 chapters, 0:00 to 14:27)"]
-timestamps = ["0:00 (first chapter)", "14:27 (last chapter)"]
-knowledge = """
-Only the page metadata was read (a stored copy from 2026-10-23); the video and transcript were not. The chapter
-titles describe a research, first prompt, repeated playtest and cleanup loop, then art, bug fixing,
-promotion and results. The description links ForgeGUI (an AI UI, icon and thumbnail generator) and the
-resulting Roblox game. No claims from this video are used beyond the existence of that workflow.
-Next step: get the transcript and record verified timestamps.
-"""
+sections = ["YouTube public metadata and description"]
+timestamps = []
+knowledge = "No playback or usable transcript. The listed chapters suggest repeated playtests. Their contents, tools and outcomes are unverified."
 
 [[source]]
 id = "yt-kogt6lokhbe"
-title = "YouTube video KoGT6LokHBE (title not retrieved)"
+title = "How My 100 Player AI Roblox Game Made 2,000,000 Robux (NO BULLSH*T)"
 url = "https://www.youtube.com/watch?v=KoGT6LokHBE"
-author = "unknown"
+author = "Tap"
 type = "video"
-published = "unknown"
+published = "2026-11-08"
 accessed = "2026-12-13"
-access = "inaccessible"
-license = "YouTube standard license (assumed)"
+access = "metadata-only"
+license = "Rights retained by source. Link only. No redistribution assumed."
 status = "EXPERIMENTAL"
-sections = []
+sections = ["YouTube public metadata and description"]
 timestamps = []
-knowledge = """
-Not accessible. The fetch service's rate limit for youtube.com was hit twice, the desktop browser was
-offline, and a search for the video id returned nothing. Nothing from this video is used in the handbook.
-"""
-
-# --------------------------------------------------------------------------
-# Official Roblox documentation (Roblox/creator-docs, CC BY 4.0 prose)
-# --------------------------------------------------------------------------
+knowledge = "No playback or usable transcript. No independent evidence of earnings or concurrency. Do not use for forecasting."
 
 [[source]]
 id = "rbx-creator-docs"
@@ -1207,3 +1190,183 @@ A machine-readable index of the engine API reference (header: "Last updated: 202
 datatypes and enums with one-line descriptions and links to individual .md reference pages. A table near the top maps
 deprecated APIs to their modern replacements. Read via a stored copy from 2026-11-28.
 """
+
+[[source]]
+id = "rbx-receipts"
+title = "MarketplaceService"
+url = "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService"
+author = "Roblox"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["ProcessReceipt"]
+timestamps = []
+knowledge = "The developer-product callback returns ProductPurchaseDecision. Check the actual product API before choosing an enum."
+
+[[source]]
+id = "rbx-effective-odds"
+title = "Paid random items"
+url = "https://create.roblox.com/docs/production/monetization/paid-random-items"
+author = "Roblox"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["Item odds disclosures"]
+timestamps = []
+knowledge = "Review the currently attainable outcomes and actual odds before a paid roll, including modifiers."
+
+[[source]]
+id = "rbx-prediction"
+title = "Server authority"
+url = "https://create.roblox.com/docs/projects/server-authority"
+author = "Roblox"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["Workspace prerequisites"]
+timestamps = []
+knowledge = "Verify replication, input handling, deferred signals and fixed simulation when enabling prediction."
+
+[[source]]
+id = "rbx-comfort"
+title = "Accessibility"
+url = "https://create.roblox.com/docs/production/publishing/accessibility"
+author = "Roblox"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["Reduced motion"]
+timestamps = []
+knowledge = "Respect the platform preference when selecting animation behavior."
+
+[[source]]
+id = "profile-api"
+title = "ProfileStore API"
+url = "https://madstudioroblox.github.io/ProfileStore/api/"
+author = "MadStudioRoblox"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["Profile.LastSavedData"]
+timestamps = []
+knowledge = "Use the persisted snapshot to check save confirmation. A local mutation alone is insufficient."
+
+[[source]]
+id = "aju-rollout"
+title = "Avatar Joint Upgrade on February 18"
+url = "https://devforum.roblox.com/t/action-required-avatar-joint-upgrade-on-february-18/5011479"
+author = "Roblox"
+type = "official-news"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["Rollout date"]
+timestamps = []
+knowledge = "The announced R15 rollout targets February 18, 2027. Recheck before shipping custom rigs."
+
+[[source]]
+id = "garden-ui"
+title = "Grow a Garden beginner guide"
+url = "https://allthings.how/how-to-play-grow-a-garden-beginners/"
+author = "All Things How"
+type = "article"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["Starting HUD"]
+timestamps = []
+knowledge = "The guide identifies three destination shortcuts and a lower-left balance. No retention evidence."
+
+[[source]]
+id = "egg-ui"
+title = "Steal an Egg hidden secrets"
+url = "https://allthings.how/steal-an-egg-hidden-secrets-roblox/"
+author = "All Things How"
+type = "article"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["HUD image caption"]
+timestamps = []
+knowledge = "The guide identifies separate Shop and Index controls. Secondary observation only."
+
+[[source]]
+id = "cube-up"
+title = "Cube Up postmortem"
+url = "https://www.gamedeveloper.com/audio/postmortem-cube-up"
+author = "Cube Up team via Game Developer"
+type = "article"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["What went wrong / Design"]
+timestamps = []
+knowledge = "Precision taps caused unintended failures. Use as a mobile test prompt, not a Roblox benchmark."
+
+[[source]]
+id = "blender-uv"
+title = "UV Operators"
+url = "https://docs.blender.org/manual/en/5.0/modeling/meshes/editing/uv.html"
+author = "Blender Foundation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["Unwrap"]
+timestamps = []
+knowledge = "Review seams and preserve an existing UV set before unwrapping."
+
+[[source]]
+id = "android-pacing"
+title = "Frame Pacing library"
+url = "https://developer.android.com/games/sdk/frame-pacing/"
+author = "Google"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["Overview"]
+timestamps = []
+knowledge = "Frame presentation consistency matters. This native Android library is outside the Luau runtime."
+
+[[source]]
+id = "feedback-thread"
+title = "Do you collect feedback ingame?"
+url = "https://www.reddit.com/r/robloxgamedev/comments/1xic2mp/do_you_collect_feedback_ingame_how_do_you_present/"
+author = "r/robloxgamedev participants"
+type = "article"
+published = "unknown"
+accessed = "2026-12-13"
+access = "partial"
+license = "Rights retained by source. Link only. No redistribution assumed."
+status = "RESEARCHED"
+sections = ["Discussion excerpts"]
+timestamps = []
+knowledge = "Developers discuss optional feedback entry points. Anecdotal only. No efficacy data."

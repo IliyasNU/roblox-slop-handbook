@@ -2,7 +2,7 @@
 title: Data persistence and purchases
 status: RESEARCHED
 updated: 2026-12-13
-sources: [rbx-docs-datastore-limits, gh-profilestore, rbx-docs-feature-guidance, rbx-docs-monetization-2026, rbx-docs-policyservice]
+sources: [rbx-docs-datastore-limits, gh-profilestore, rbx-docs-feature-guidance, rbx-docs-monetization-2026, rbx-docs-policyservice, rbx-receipts, profile-api]
 ---
 
 # Data persistence and purchases
@@ -34,7 +34,17 @@ local Players = game:GetService("Players")
 local ProfileStore = require(script.Parent.Vendor.ProfileStore)
 local DataSchema = require(game.ReplicatedStorage.Shared.Vendor.DataSchema)
 
-local schema = DataSchema.new({ version = 2, defaults = { coins = 0, upgrades = {}, purchaseIds = {} } })
+local schema = DataSchema.new({
+ version = 2,
+ defaults = { coins = 0, upgrades = {}, purchaseIds = {} },
+ migrations = {
+  [2] = function(old)
+   if old.coins == nil then old.coins = old.gold end
+   old.gold = nil
+   return old
+  end,
+ },
+})
 local store = ProfileStore.New("PlayerData_v1", schema:Defaults())
 local profiles: { [Player]: any } = {}
 
@@ -49,7 +59,17 @@ local function onPlayerAdded(player: Player)
 		return
 	end
 	profile:AddUserId(player.UserId) -- GDPR and right-to-be-forgotten support
-	profile.Data = schema:Migrate(profile.Data) -- versioned upgrades and filled defaults
+	local ok, candidate, info = pcall(function()
+        return schema:Migrate(profile.Data)
+    end)
+    if not ok or info.newerThanSchema or type(candidate.coins) ~= "number"
+        or candidate.coins < 0 or candidate.coins > 1e15 or candidate.coins % 1 ~= 0
+        or type(candidate.upgrades) ~= "table" or type(candidate.purchaseIds) ~= "table" then
+        profile:EndSession()
+        player:Kick("Your save needs a compatible server. Please rejoin.")
+        return
+    end
+    profile.Data = candidate
 	profile.OnSessionEnd:Connect(function()
 		profiles[player] = nil
 		player:Kick("Your session ended. Please rejoin.")
@@ -97,16 +117,17 @@ If you write your own layer, these are the non-negotiables:
 
 ## Purchases and receipts
 
-`MarketplaceService.ProcessReceipt` must be **idempotent**. Roblox retries a receipt until your callback returns
-`PurchaseGranted`, and returns `NotProcessedYet` otherwise, retrying when the player next joins
-[S:rbx-docs-monetization-2026]. The safe pattern stores each processed `PurchaseId` in the player's saved data
-and confirms only after that data has been saved [S:gh-profilestore]:
+For developer products, install a single server `MarketplaceService.ProcessReceipt` callback.
+Your callback returns `Enum.ProductPurchaseDecision` [S:rbx-receipts]. Treat a repeated receipt as normal.
+Do not rely on a periodic retry or a particular order of arrival.
 
-1. Find the player and their loaded profile. If either is missing, return `NotProcessedYet`.
-2. If `receipt.PurchaseId` is already in `profile.Data.purchaseIds`, the grant happened before. Return `PurchaseGranted` only
-   once it is also present in the **saved** copy of the data.
-3. Otherwise grant the product, append the `PurchaseId` (keep the last 50 or so), request a save, and return
-   `NotProcessedYet` until the saved copy contains the id. Roblox calls again, and step 2 confirms.
+1. Require the right active profile and a known product. Otherwise return `NotProcessedYet` and log the unresolved state.
+2. Check the saved purchase IDs in `profile.LastSavedData` [S:profile-api]. A saved grant and ID in the same record allow `PurchaseGranted`.
+3. If the ID exists only in memory, skip the grant and continue save confirmation. For a new ID serialize work for that profile, validate capacity and stage the entitlement and ID together before yielding.
+4. Request a save. Confirm the ID in the persisted snapshot while the session is active, with a bounded wait. Return `NotProcessedYet` on session loss, failure or uncertainty. Test rejoin and concurrent delivery before release.
+
+`CurrencyLedger:ApplyOnce` only remembers recent IDs. Eviction, process loss or an exception after a mutation
+can allow a repeat. Do not use it as the receipt record. Plan durable retention, record size monitoring and recovery before enabling purchases. This integration outline has no live purchase test.
 
 Grant logic lives on the server, keyed by product id in a table. Never grant from a client event such as
 `PromptProductPurchaseFinished`. Before shipping, run the Studio MCP's `rbx-process-receipt-misuse` skill if your
@@ -127,4 +148,4 @@ and cache the result for the session.
 ## Policy-sensitive data
 
 Store per-player policy flags only for the session. Re-read `PolicyService` each session
-([monetization](../monetization/README.md#rules-that-are-not-optional)) [S:rbx-docs-policyservice].
+([monetization](../monetization/README.md#rules-that-are-not-optional)) [S:rbx-docs-policyservice, rbx-receipts, profile-api].

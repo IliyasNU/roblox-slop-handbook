@@ -14,7 +14,7 @@ any claim in the handbook. When a source is investigated, register it in
 
 | Source | Why it matters | Found via |
 |---|---|---|
-| The three starting videos: [fDZ8GX4aGzc](https://www.youtube.com/watch?v=fDZ8GX4aGzc), [OfObWnrucRY](https://www.youtube.com/watch?v=OfObWnrucRY), [KoGT6LokHBE](https://www.youtube.com/watch?v=KoGT6LokHBE) | Owner-provided. They could not be read in iteration 1 (see the [audit](audits/2026-12-initial-source-audit.md)). Get the transcripts from a signed-in browser. | owner |
+| The three starting videos: [fDZ8GX4aGzc](https://www.youtube.com/watch?v=fDZ8GX4aGzc), [OfObWnrucRY](https://www.youtube.com/watch?v=OfObWnrucRY), [KoGT6LokHBE](https://www.youtube.com/watch?v=KoGT6LokHBE) | Owner-provided. Metadata checked for all three. Content review still requires transcripts or playback. | owner |
 | Roblox Q3 2026 shareholder letter (ir.roblox.com, SEC exhibit 99.1) | We used press coverage. Read the primary source for cohort data (18+ growth, regional DAU). | press coverage |
 | Roblox DevForum: official discovery and analytics announcements of 2026 | Discovery mechanics change often. The official discovery page is the baseline. | rbx-docs-discovery |
 | [Roblox/jest-roblox](https://github.com/Roblox/jest-roblox) | Official Luau test framework. Evaluate it as a replacement for our minimal runner. | gamesmith open-modules |

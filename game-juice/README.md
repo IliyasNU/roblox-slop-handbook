@@ -2,7 +2,7 @@
 title: Game juice, game feel, VFX and SFX
 status: RESEARCHED
 updated: 2026-12-13
-sources: [gdc-2012-juice-it-or-lose-it, indigo-2013-art-of-screenshake, gdc-2016-eiserloh-cameras, bevy-screen-shake-example, w3c-wcag22-flashes, rbx-docs-guiservice, rbx-docs-particle-emitters, rbx-docs-highlight, rbx-docs-feature-guidance, rbx-creator-docs]
+sources: [rbx-comfort, gdc-2012-juice-it-or-lose-it, indigo-2013-art-of-screenshake, gdc-2016-eiserloh-cameras, bevy-screen-shake-example, w3c-wcag22-flashes, rbx-docs-guiservice, rbx-docs-particle-emitters, rbx-docs-highlight, rbx-docs-feature-guidance, rbx-creator-docs]
 ---
 
 # Game juice, game feel, VFX and SFX
@@ -229,3 +229,32 @@ The server only authorizes and sends the amount.
 
 No timestamps are recorded because no transcript was read. Original GIF demonstrations of each toolkit module
 are planned for the first Studio test pass ([ROADMAP.md](../ROADMAP.md)).
+
+## Build one confirmed reward
+
+The [playground](../playground/README.md) is a runnable starting point. See its [client](../playground/Lab.client.luau)
+and [server](../playground/Audit.server.luau). One event carries both the authoritative total and the delta.
+Use the total for the HUD. Merging cosmetic deltas must never alter the wallet.
+
+| Trigger | Full motion in the lab | Low motion |
+|---|---|---|
+| Press | Local scale feedback on the button | Retain a readable action |
+| Accepted | Retarget total, spring impulse, camera trauma, emit up to eight pooled shards | Immediate total, zero camera displacement |
+| Next frames | Stretch the crystal vertically. Divide each side by the square root of stretch to conserve volume | Keep the crystal still |
+| End | Release shards by 0.52 s, fade the delta over its 1.25 s lifetime | Keep the readable fading delta |
+
+**EXPERIMENTAL extensions.** These are separate trials. No audio or custom particles ship in this scene.
+
+- Use one quiet press click, a short transient at confirmed contact, and a pitched tail only for a milestone.
+  Load permitted clips beforehand, check availability, cap simultaneous voices and skip missing sounds.
+  Record the visible contact and audio onset together. If a reply arrives late, avoid playing two reward sounds.
+- Compare a brief FOV pulse with a fixed camera. Store the owned baseline and restore it on interruption.
+  Never stack it on the shake trial. For hit stop, pause only the local presentation pose, leaving input,
+  simulation, timers and network updates running. Honor reduced motion [S:rbx-comfort].
+- Burst particles once at a contact attachment. Use a Trail for a moving tip, a Beam for two live endpoints
+  or a single growing, fading ring for a ground shockwave. Clear a reused trail before repositioning.
+  Test the brightest effect against a white background and disable it if it hides the number.
+- Keep environmental loops distant and slow. For destruction, return cosmetic chunks to a bounded pool,
+  clear emitters and connections on reset and drop surplus debris. Verify the underlying outcome is unchanged.
+- Compare baseline, one extra layer and low motion on a real phone. Reject layers that obscure the next target,
+  reduce input accuracy or exceed the game's frame budget. A still capture cannot establish smoothness.

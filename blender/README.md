@@ -2,7 +2,7 @@
 title: Blender to Roblox pipeline
 status: RESEARCHED
 updated: 2026-12-13
-sources: [rbx-docs-blender-export, rbx-docs-mesh-specs, rbx-docs-feature-guidance, rbx-docs-studio-mcp, gh-ishsharm0-roblox-gamesmith, gh-syphodev-roblox-ai-skills]
+sources: [blender-uv, rbx-docs-blender-export, rbx-docs-mesh-specs, rbx-docs-feature-guidance, rbx-docs-studio-mcp, gh-ishsharm0-roblox-gamesmith, gh-syphodev-roblox-ai-skills]
 ---
 
 # Blender to Roblox
@@ -92,3 +92,10 @@ for obj in bpy.data.collections["Kit"].objects:
 
 **Agent rule:** every generated asset gets a rendered preview (front, side, three-quarter) that the agent
 actually looks at before export, plus an automated budget check.
+
+## One reusable mesh check
+
+Before re-unwrapping a variant, duplicate its UV set and inspect seams [S:blender-uv].
+Export one mesh at the intended scale, import it into a throwaway Studio place, and compare
+the silhouette, pivot and texture under the actual camera. Approve the sample before multiplying
+color variants. Record import settings and the asset license alongside the source file.

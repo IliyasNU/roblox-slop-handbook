@@ -2,7 +2,7 @@
 title: Performance and mobile optimization
 status: RESEARCHED
 updated: 2026-12-13
-sources: [rbx-docs-performance, rbx-docs-feature-guidance, rbx-docs-highlight, rbx-docs-mesh-specs, rbx-docs-luau-runtime, rbx-docs-unreliable-remote, rbx-creator-docs]
+sources: [android-pacing, rbx-docs-performance, rbx-docs-feature-guidance, rbx-docs-highlight, rbx-docs-mesh-specs, rbx-docs-luau-runtime, rbx-docs-unreliable-remote, rbx-creator-docs]
 ---
 
 # Performance and mobile optimization
@@ -95,3 +95,11 @@ Measure on your own devices and replace these numbers. Record the measurements i
 - [ ] Memory stable over a 30-minute session (no InstanceCount climb)
 - [ ] Low quality tier visibly reduces effects
 - [ ] Loading to playable in under about 10 s on a mid-range phone on mobile data
+
+## Frame consistency trial
+
+Use [the lab](../playground/README.md) as a controlled input case. Reproduce the same sequence on the
+weakest supported device and separately in the busy game map. Warm up first. Log the device, graphics tier,
+duration, p50/p95/p99 frame intervals, longest stall, peak live objects and idle count after cleanup.
+Compare paired runs with effects on and off. Averages can hide uneven presentation [S:android-pacing].
+The Android reference explains the principle. Luau does not install the native pacing library.

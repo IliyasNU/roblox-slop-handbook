@@ -16,9 +16,9 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 | [gh-jestermaxdelta-roblox-building-skill](#gh-jestermaxdelta-roblox-building-skill) | Roblox Game Design Skill (plugin 'roblox-dev', 14 sub-skills) | repo | read | `RESEARCHED` | 2026-12-13 |
 | [gh-blissdirective-roblox-game-design](#gh-blissdirective-roblox-game-design) | Roblox-Game-Design (Outpost-7 project repository) | repo | read | `EXPERIMENTAL` | 2026-12-13 |
 | [gh-ishsharm0-roblox-gamesmith](#gh-ishsharm0-roblox-gamesmith) | Roblox Gamesmith (agent skill for whole games) | repo | read | `RESEARCHED` | 2026-12-13 |
-| [yt-fdz8gx4agzc](#yt-fdz8gx4agzc) | YouTube video fDZ8GX4aGzc (title not retrieved) | video | inaccessible | `EXPERIMENTAL` | 2026-12-13 |
+| [yt-fdz8gx4agzc](#yt-fdz8gx4agzc) | I Made $1,008 in 7 Days Building a Roblox Game With AI (No Code) | video | metadata-only | `EXPERIMENTAL` | 2026-12-13 |
 | [yt-ofobwnrucry](#yt-ofobwnrucry) | Building a Viral Roblox Game with AI [FULL PROCESS] | video | metadata-only | `EXPERIMENTAL` | 2026-12-13 |
-| [yt-kogt6lokhbe](#yt-kogt6lokhbe) | YouTube video KoGT6LokHBE (title not retrieved) | video | inaccessible | `EXPERIMENTAL` | 2026-12-13 |
+| [yt-kogt6lokhbe](#yt-kogt6lokhbe) | How My 100 Player AI Roblox Game Made 2,000,000 Robux (NO BULLSH*T) | video | metadata-only | `EXPERIMENTAL` | 2026-12-13 |
 | [rbx-creator-docs](#rbx-creator-docs) | Roblox Creator Documentation source repository | official-docs | read | `DOCUMENTED` | 2026-12-13 |
 | [rbx-docs-feature-guidance](#rbx-docs-feature-guidance) | Roblox best-practices feature list for AI agents (best-practices.json, retired.json) | official-data | read | `DOCUMENTED` | 2026-12-13 |
 | [rbx-docs-studio-mcp](#rbx-docs-studio-mcp) | Connect to the Roblox Studio MCP server | official-docs | read | `DOCUMENTED` | 2026-12-13 |
@@ -70,6 +70,18 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 | [rbx-docs-luau-runtime](#rbx-docs-luau-runtime) | Luau runtime docs: native code generation, ephemeral APIs, transparent batching | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
 | [rbx-docs-performance](#rbx-docs-performance) | Performance optimization: improve, test on hardware, streaming | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
 | [rbx-docs-engine-llms-txt](#rbx-docs-engine-llms-txt) | Roblox Engine API Reference index (llms.txt) | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
+| [rbx-receipts](#rbx-receipts) | MarketplaceService | official-docs | partial | `RESEARCHED` | 2026-12-13 |
+| [rbx-effective-odds](#rbx-effective-odds) | Paid random items | official-docs | partial | `RESEARCHED` | 2026-12-13 |
+| [rbx-prediction](#rbx-prediction) | Server authority | official-docs | partial | `RESEARCHED` | 2026-12-13 |
+| [rbx-comfort](#rbx-comfort) | Accessibility | official-docs | partial | `RESEARCHED` | 2026-12-13 |
+| [profile-api](#profile-api) | ProfileStore API | official-docs | partial | `RESEARCHED` | 2026-12-13 |
+| [aju-rollout](#aju-rollout) | Avatar Joint Upgrade on February 18 | official-news | partial | `RESEARCHED` | 2026-12-13 |
+| [garden-ui](#garden-ui) | Grow a Garden beginner guide | article | partial | `RESEARCHED` | 2026-12-13 |
+| [egg-ui](#egg-ui) | Steal an Egg hidden secrets | article | partial | `RESEARCHED` | 2026-12-13 |
+| [cube-up](#cube-up) | Cube Up postmortem | article | partial | `RESEARCHED` | 2026-12-13 |
+| [blender-uv](#blender-uv) | UV Operators | official-docs | partial | `RESEARCHED` | 2026-12-13 |
+| [android-pacing](#android-pacing) | Frame Pacing library | official-docs | partial | `RESEARCHED` | 2026-12-13 |
+| [feedback-thread](#feedback-thread) | Do you collect feedback ingame? | article | partial | `RESEARCHED` | 2026-12-13 |
 
 ## gh-syphodev-roblox-ai-skills
 
@@ -95,7 +107,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Relevant sections:** README.md; CREDITS.md; references/INDEX.md (file list); references/market-scan-2026-11.md (leads only); references/knowledge-base.md (source list only)
 - **Cited in:** [agent-skills/README.md](agent-skills/README.md), [ai-workflows/README.md](ai-workflows/README.md), [genres/brainrot/README.md](genres/brainrot/README.md), [genres/destruction/README.md](genres/destruction/README.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
-**Extracted knowledge.** Inspected at commit a5f58ef (2026-11-27), 96 commits from 2026-11-08. The README installs it from jestermaxdelta/roblox-game-dev-claude-skill, a different repository name from the URL we were given. It splits one large skill into 14 small skills so the agent loads only the guide it needs, which is the same token-saving idea as our AGENTS.md routing. References cover genres (16 playbooks), UI recipes, VFX timing charts, Blender craft, monetization and policy, and a dated November 2026 market scan. Facts are tagged by provenance ([official], [community], [lihfolk], [jocoding]). We used its market scan only as leads and checked the numbers against independent trackers (rolearn-market-2026-11, bloxodes-report-2026-11). It points to further sources: LihFolk Vault V2 (CC BY 4.0), JoCoding-Inc/roblox-skills (MIT), and a knowledge base compiled from 31 open-source repositories.
+**Extracted knowledge.** Follow-up at 5c3d8e6 found a specific JoCoding MIT notice under scripts/ui. It grants no general repository license. Originally inspected at commit a5f58ef (2026-11-27), 96 commits from 2026-11-08. The README installs it from jestermaxdelta/roblox-game-dev-claude-skill, a different repository name from the URL we were given. It splits one large skill into 14 small skills so the agent loads only the guide it needs, which is the same token-saving idea as our AGENTS.md routing. References cover genres (16 playbooks), UI recipes, VFX timing charts, Blender craft, monetization and policy, and a dated November 2026 market scan. Facts are tagged by provenance ([official], [community], [lihfolk], [jocoding]). We used its market scan only as leads and checked the numbers against independent trackers (rolearn-market-2026-11, bloxodes-report-2026-11). It points to further sources: LihFolk Vault V2 (CC BY 4.0), JoCoding-Inc/roblox-skills (MIT), and a knowledge base compiled from 31 open-source repositories.
 
 ## gh-blissdirective-roblox-game-design
 
@@ -125,15 +137,16 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 
 ## yt-fdz8gx4agzc
 
-- **Title:** YouTube video fDZ8GX4aGzc (title not retrieved)
+- **Title:** I Made $1,008 in 7 Days Building a Roblox Game With AI (No Code)
 - **URL:** <https://www.youtube.com/watch?v=fDZ8GX4aGzc>
-- **Author:** unknown
-- **Type:** video | **Published:** unknown | **Accessed:** 2026-12-13
-- **Access:** inaccessible | **Status:** `EXPERIMENTAL`
-- **License:** YouTube standard license (assumed)
+- **Author:** Sanji Nai-Chien
+- **Type:** video | **Published:** 2026-12-10 | **Accessed:** 2026-12-13
+- **Access:** metadata-only | **Status:** `EXPERIMENTAL`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** YouTube public metadata and description
 - **Cited in:** [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
-**Extracted knowledge.** Not accessible. The fetch service was redirected to YouTube's bot-protection page, the desktop browser was offline, and a search for the video id returned nothing. Nothing from this video is used in the handbook. Retry from a signed-in browser and fill in this entry.
+**Extracted knowledge.** No playback or usable transcript. The page mentions Higgsfield. The title is an author claim. No income or timing evidence.
 
 ## yt-ofobwnrucry
 
@@ -142,24 +155,24 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Author:** tef
 - **Type:** video | **Published:** 2026-10-22 | **Accessed:** 2026-12-13
 - **Access:** metadata-only | **Status:** `EXPERIMENTAL`
-- **License:** YouTube standard license (assumed)
-- **Relevant sections:** title; description; chapter list (14 chapters, 0:00 to 14:27)
-- **Verified timestamps:** 0:00 (first chapter); 14:27 (last chapter)
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** YouTube public metadata and description
 - **Cited in:** [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
-**Extracted knowledge.** Only the page metadata was read (a stored copy from 2026-10-23); the video and transcript were not. The chapter titles describe a research, first prompt, repeated playtest and cleanup loop, then art, bug fixing, promotion and results. The description links ForgeGUI (an AI UI, icon and thumbnail generator) and the resulting Roblox game. No claims from this video are used beyond the existence of that workflow. Next step: get the transcript and record verified timestamps.
+**Extracted knowledge.** No playback or usable transcript. The listed chapters suggest repeated playtests. Their contents, tools and outcomes are unverified.
 
 ## yt-kogt6lokhbe
 
-- **Title:** YouTube video KoGT6LokHBE (title not retrieved)
+- **Title:** How My 100 Player AI Roblox Game Made 2,000,000 Robux (NO BULLSH*T)
 - **URL:** <https://www.youtube.com/watch?v=KoGT6LokHBE>
-- **Author:** unknown
-- **Type:** video | **Published:** unknown | **Accessed:** 2026-12-13
-- **Access:** inaccessible | **Status:** `EXPERIMENTAL`
-- **License:** YouTube standard license (assumed)
+- **Author:** Tap
+- **Type:** video | **Published:** 2026-11-08 | **Accessed:** 2026-12-13
+- **Access:** metadata-only | **Status:** `EXPERIMENTAL`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** YouTube public metadata and description
 - **Cited in:** [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
-**Extracted knowledge.** Not accessible. The fetch service's rate limit for youtube.com was hit twice, the desktop browser was offline, and a search for the video id returned nothing. Nothing from this video is used in the handbook.
+**Extracted knowledge.** No playback or usable transcript. No independent evidence of earnings or concurrency. Do not use for forecasting.
 
 ## rbx-creator-docs
 
@@ -261,7 +274,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `DOCUMENTED`
 - **License:** CC BY 4.0
 - **Relevant sections:** GetPolicyInfoForPlayerAsync return fields
-- **Cited in:** [engineering/data-persistence.md](engineering/data-persistence.md), [engineering/networking-security.md](engineering/networking-security.md), [genres/rng-collection/README.md](genres/rng-collection/README.md), [monetization/README.md](monetization/README.md)
+- **Cited in:** [engineering/networking-security.md](engineering/networking-security.md), [genres/rng-collection/README.md](genres/rng-collection/README.md), [monetization/README.md](monetization/README.md)
 
 **Extracted knowledge.** GetPolicyInfoForPlayerAsync returns per-player policy fields including ArePaidRandomItemsRestricted and IsPaidItemTradingAllowed. Use these instead of hard-coded country lists.
 
@@ -729,7 +742,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `DOCUMENTED`
 - **License:** CC BY 4.0
 - **Relevant sections:** developer-products.md (ProcessReceipt sample); roblox-plus.md; shop.md; 18-plus-devex-rate.md; engagement-based-payouts.md; creator-rewards.md; paid-access-robux.md; immersive-ads.md; commerce-products.md
-- **Cited in:** [engineering/data-persistence.md](engineering/data-persistence.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md), [monetization/README.md](monetization/README.md)
+- **Cited in:** [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md), [monetization/README.md](monetization/README.md)
 
 **Extracted knowledge.** ProcessReceipt returns PurchaseGranted only after the grant succeeds, and NotProcessedYet otherwise, so Roblox retries when the user next joins. Engagement-based payouts were deprecated on 2025-07-24 and replaced by Creator Rewards (Robux for driving daily engagement and audience expansion). Roblox Plus subscribers get 10% off eligible purchases (20% from the third month, covered by Roblox), free paid private servers (creators still compensated) and free Robux transfers. Shop is a personalized storefront for passes and eligible developer products, ranked by Roblox. The U.S. 18+ DevEx rate is 0.0054 for certain earned Robux from age-verified U.S. adults in eligible games (criteria emphasize character articulation and creative direction). Other channels: paid access in Robux (not on Xbox), immersive ads (billboard video and image ads), and commerce products (real-world goods via Shopify).
 
@@ -823,3 +836,159 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Cited in:** [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md)
 
 **Extracted knowledge.** A machine-readable index of the engine API reference (header: "Last updated: 2026-11-24"). Sections list classes, datatypes and enums with one-line descriptions and links to individual .md reference pages. A table near the top maps deprecated APIs to their modern replacements. Read via a stored copy from 2026-11-28.
+
+## rbx-receipts
+
+- **Title:** MarketplaceService
+- **URL:** <https://create.roblox.com/docs/reference/engine/classes/MarketplaceService>
+- **Author:** Roblox
+- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** ProcessReceipt
+- **Cited in:** [engineering/data-persistence.md](engineering/data-persistence.md)
+
+**Extracted knowledge.** The developer-product callback returns ProductPurchaseDecision. Check the actual product API before choosing an enum.
+
+## rbx-effective-odds
+
+- **Title:** Paid random items
+- **URL:** <https://create.roblox.com/docs/production/monetization/paid-random-items>
+- **Author:** Roblox
+- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** Item odds disclosures
+- **Cited in:** [genres/rng-collection/README.md](genres/rng-collection/README.md)
+
+**Extracted knowledge.** Review the currently attainable outcomes and actual odds before a paid roll, including modifiers.
+
+## rbx-prediction
+
+- **Title:** Server authority
+- **URL:** <https://create.roblox.com/docs/projects/server-authority>
+- **Author:** Roblox
+- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** Workspace prerequisites
+- **Cited in:** [engineering/networking-security.md](engineering/networking-security.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md)
+
+**Extracted knowledge.** Verify replication, input handling, deferred signals and fixed simulation when enabling prediction.
+
+## rbx-comfort
+
+- **Title:** Accessibility
+- **URL:** <https://create.roblox.com/docs/production/publishing/accessibility>
+- **Author:** Roblox
+- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** Reduced motion
+- **Cited in:** [game-juice/README.md](game-juice/README.md), [playground/README.md](playground/README.md)
+
+**Extracted knowledge.** Respect the platform preference when selecting animation behavior.
+
+## profile-api
+
+- **Title:** ProfileStore API
+- **URL:** <https://madstudioroblox.github.io/ProfileStore/api/>
+- **Author:** MadStudioRoblox
+- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** Profile.LastSavedData
+- **Cited in:** [engineering/data-persistence.md](engineering/data-persistence.md)
+
+**Extracted knowledge.** Use the persisted snapshot to check save confirmation. A local mutation alone is insufficient.
+
+## aju-rollout
+
+- **Title:** Avatar Joint Upgrade on February 18
+- **URL:** <https://devforum.roblox.com/t/action-required-avatar-joint-upgrade-on-february-18/5011479>
+- **Author:** Roblox
+- **Type:** official-news | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** Rollout date
+- **Cited in:** [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md)
+
+**Extracted knowledge.** The announced R15 rollout targets February 18, 2027. Recheck before shipping custom rigs.
+
+## garden-ui
+
+- **Title:** Grow a Garden beginner guide
+- **URL:** <https://allthings.how/how-to-play-grow-a-garden-beginners/>
+- **Author:** All Things How
+- **Type:** article | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** Starting HUD
+- **Cited in:** [ui-ux/README.md](ui-ux/README.md)
+
+**Extracted knowledge.** The guide identifies three destination shortcuts and a lower-left balance. No retention evidence.
+
+## egg-ui
+
+- **Title:** Steal an Egg hidden secrets
+- **URL:** <https://allthings.how/steal-an-egg-hidden-secrets-roblox/>
+- **Author:** All Things How
+- **Type:** article | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** HUD image caption
+- **Cited in:** [ui-ux/README.md](ui-ux/README.md)
+
+**Extracted knowledge.** The guide identifies separate Shop and Index controls. Secondary observation only.
+
+## cube-up
+
+- **Title:** Cube Up postmortem
+- **URL:** <https://www.gamedeveloper.com/audio/postmortem-cube-up>
+- **Author:** Cube Up team via Game Developer
+- **Type:** article | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** What went wrong / Design
+- **Cited in:** [ui-ux/README.md](ui-ux/README.md)
+
+**Extracted knowledge.** Precision taps caused unintended failures. Use as a mobile test prompt, not a Roblox benchmark.
+
+## blender-uv
+
+- **Title:** UV Operators
+- **URL:** <https://docs.blender.org/manual/en/5.0/modeling/meshes/editing/uv.html>
+- **Author:** Blender Foundation
+- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** Unwrap
+- **Cited in:** [blender/README.md](blender/README.md)
+
+**Extracted knowledge.** Review seams and preserve an existing UV set before unwrapping.
+
+## android-pacing
+
+- **Title:** Frame Pacing library
+- **URL:** <https://developer.android.com/games/sdk/frame-pacing/>
+- **Author:** Google
+- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** Overview
+- **Cited in:** [engineering/performance-mobile.md](engineering/performance-mobile.md)
+
+**Extracted knowledge.** Frame presentation consistency matters. This native Android library is outside the Luau runtime.
+
+## feedback-thread
+
+- **Title:** Do you collect feedback ingame?
+- **URL:** <https://www.reddit.com/r/robloxgamedev/comments/1xic2mp/do_you_collect_feedback_ingame_how_do_you_present/>
+- **Author:** r/robloxgamedev participants
+- **Type:** article | **Published:** unknown | **Accessed:** 2026-12-13
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Rights retained by source. Link only. No redistribution assumed.
+- **Relevant sections:** Discussion excerpts
+- **Cited in:** [ui-ux/README.md](ui-ux/README.md)
+
+**Extracted knowledge.** Developers discuss optional feedback entry points. Anecdotal only. No efficacy data.

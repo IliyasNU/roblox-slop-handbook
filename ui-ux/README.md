@@ -2,7 +2,7 @@
 title: UI/UX and visual design for Roblox games
 status: RESEARCHED
 updated: 2026-12-13
-sources: [rbx-docs-screengui, rbx-docs-guiservice, rbx-docs-feature-guidance, rbx-docs-thumbnails, w3c-wcag22-contrast, rbx-docs-discovery, rbx-creator-docs]
+sources: [garden-ui, egg-ui, cube-up, feedback-thread, rbx-docs-screengui, rbx-docs-guiservice, rbx-docs-feature-guidance, rbx-docs-thumbnails, w3c-wcag22-contrast, rbx-docs-discovery, rbx-creator-docs]
 ---
 
 # UI/UX and visual design
@@ -131,3 +131,28 @@ impression) is one of Roblox's most important discovery signals [S:rbx-docs-disc
 | Test | Compare thumbnails with Roblox's tools and record the result in a [case study](../templates/case-study.md). Do not guess the winner |
 
 Icon checklist: readable at 64 px, one subject, no small text, a consistent brand motif, distinct from the top 10 in the genre.
+
+## A simulator screen review
+
+**RESEARCHED.** The Grow a Garden guide places travel destinations together and money near the lower left
+[S:garden-ui]. The Steal an Egg guide identifies distinct shop and collection index buttons [S:egg-ui].
+These are observations from secondary guides. Neither demonstrates that a position improves retention.
+A separate mobile postmortem reports missed precision taps [S:cube-up]. Treat it as a reason to test the hit area.
+
+**EXPERIMENTAL.** Choose placement by the action. For a roaming collector, keep the current task above the
+world target, the bag near Sell and the index away from the movement thumb. For a stationary collection
+scene, try [Star Lab](../playground/README.md). Its single numeric group and mint action leave the center
+for the item. The gold edge identifies the result. Rounded FredokaOne lettering, dark border strokes and
+a vertical value gradient survive the small view. Use separate wrappers for responsive layout and press
+scale. A fixed glow behind white digits can erase their edge.
+
+| Surface | Build one state transition | Reject the build if |
+|---|---|---|
+| Upgrade | Level 3 → 4, rate 8 → 10, cost 120. Show pending until the server responds | A double tap spends twice or a rejection strands the button |
+| Inventory | Filter owned/new, select an item by stable ID and equip it. Preserve scroll position | Sorting while a response arrives equips the wrong row |
+| Shop | Show the benefit, current price, ownership and a reachable close control. Reconcile after cancellation | Closing reopens the prompt or a cancelled purchase changes the balance |
+| HUD | Rotate with the largest supported balance and long translation. Retest with gamepad focus | Counter covers a target or action collides with system controls |
+| Feedback | Put an optional entry under settings, as a hypothesis from community discussion [S:feedback-thread] | Progress depends on a rating, or the UI requests personal data |
+
+Compare [before](../playground/screens/landscape.jpg) and [after](../playground/screens/wide.jpg).
+Measure separation after strokes and hover growth. In a character game repeat with joystick and jump visible.

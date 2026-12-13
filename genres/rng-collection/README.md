@@ -2,7 +2,7 @@
 title: RNG and collection games
 status: RESEARCHED
 updated: 2026-12-13
-sources: [rbx-docs-feature-guidance, rbx-docs-policyservice, rolearn-market-2026-11, w3c-wcag22-flashes]
+sources: [rbx-effective-odds, rbx-docs-feature-guidance, rbx-docs-policyservice, rolearn-market-2026-11, w3c-wcag22-flashes]
 ---
 
 # RNG and collection games
@@ -58,7 +58,12 @@ bought. Sell direct items, cosmetics and convenience instead. If you sell anythi
 
 A counter per player per table. After `N` rolls without a tier ≥ X, the next roll guarantees it. The
 counter resets when that tier drops. Pity makes rare items reachable without making them common.
-Implemented in [WeightedRandom](../../modules/WeightedRandom/WeightedRandom.luau) (`rollWithPity`). Disclose pity rules next to the odds.
+Implemented in [WeightedRandom](../../modules/WeightedRandom/WeightedRandom.luau) (`RollWithPity`). Disclose pity rules next to the odds [S:rbx-effective-odds].
+
+Use `pool:OddsWithPity(state, rule, luck)` for the server preview, then `pool:RollWithPity(state, rule, luck)`
+under the same conditions. The preview lists eligible rows only. Invalidate an open offer when luck,
+the counter or the table changes. Ordinary `Odds(luck)` ignores guarantees. Never round a possible
+outcome down to a visible 0%. Verify policy eligibility separately.
 
 ### Duplicates
 

@@ -2,7 +2,7 @@
 title: Platform changes agents must know (2025-2026)
 status: DOCUMENTED
 updated: 2026-12-13
-sources: [rbx-docs-feature-guidance, rbx-docs-studio-mcp, rbx-docs-coding-harness, rbx-docs-require, rbx-docs-luau-intro, rbx-docs-configs, rbx-docs-monetization-2026, rbx-docs-highlight, rbx-docs-security, rbx-docs-luau-runtime, gh-ishsharm0-roblox-gamesmith, gh-blissdirective-roblox-game-design]
+sources: [rbx-prediction, aju-rollout, rbx-docs-feature-guidance, rbx-docs-studio-mcp, rbx-docs-coding-harness, rbx-docs-require, rbx-docs-luau-intro, rbx-docs-configs, rbx-docs-monetization-2026, rbx-docs-highlight, rbx-docs-security, rbx-docs-luau-runtime, gh-ishsharm0-roblox-gamesmith, gh-blissdirective-roblox-game-design]
 ---
 
 # Platform changes agents must know (2025-2026)
@@ -15,9 +15,9 @@ engine reference on 2026-12-12. **Re-check monthly.**
 
 | Area | Now | Replaces | Status |
 |---|---|---|---|
-| Characters | **Avatar Joint Upgrade:** R15 joints become `AnimationConstraint`s. **From 2027-02-18 all R15 games get them, with no opt-out.** Code that finds Motor6Ds, writes `C0`/`C1` or moves rig attachments breaks. Pose via `joint.Transform` in a client `PreSimulation` handler; use `IKControl` for look-at; ragdoll deaths via `CharacterBreakJointsOnDeath = false` | Motor6D edits, Motor6D-to-BallSocket ragdolls | stable, 2026-12-01 |
+| Characters | **Avatar Joint Upgrade:** R15 joints become `AnimationConstraint`s. **Scheduled for 2027-02-18 across R15 experiences.** [S:aju-rollout] Code that finds Motor6Ds, writes `C0`/`C1` or moves rig attachments breaks. Pose via `joint.Transform` in a client `PreSimulation` handler; use `IKControl` for look-at; ragdoll deaths via `CharacterBreakJointsOnDeath = false` | Motor6D edits, Motor6D-to-BallSocket ragdolls | stable, 2026-12-01 |
 | Movement | **Character Controller Library** (Luau, on `ControllerManager`), recommended for new games; custom abilities plug in | `WalkSpeed`/`JumpPower` hacks, `ChangeState` tricks, custom sprint scripts | stable, 2026-04-08 |
-| Networking | **Server Authority:** the server runs the game, clients predict and roll back. Blocks speed and fly hacks for default characters. Enabled by setting Workspace `AuthorityMode` to Server; gameplay goes in a shared module bound with `BindToSimulation` | `SetNetworkOwner` anti-cheat, server speed checks, gameplay on Heartbeat or RenderStepped | stable, 2026-07-09 |
+| Networking | For predicted simulation, review Workspace `AuthorityMode`, `NextGenerationReplication`, `PlayerScriptsUseInputActionSystem`, deferred `SignalBehavior` and `UseFixedSimulation` together [S:rbx-prediction]. Keep purchases and irreversible grants outside replayable code. | Assuming that a physics setting validates gameplay requests | Check the current Studio build |
 | Input | **Input Action System** (`InputContext`, `InputAction`, `InputBinding`). Default player scripts use it, and `ContextActionService` is being sunset | `ContextActionService:BindAction`, raw `InputBegan` for gameplay, per-device code | stable, 2026-06-11 |
 | Input | **`UserInputService.PreferredInput`** (keyboard and mouse, gamepad, touch), which updates when the player switches | `TouchEnabled` and `LastInputType` checks | stable, 2025-10-14 |
 | Audio | **Audio API**: `AudioPlayer` → `Wire` → `AudioEmitter` (3D) or `AudioDeviceOutput` (2D), plus effects | `Sound`, `SoundGroup` (not deprecated; keep working code) | stable, 2024-09-10 |
