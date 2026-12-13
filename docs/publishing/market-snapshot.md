@@ -104,7 +104,7 @@ ranks in roughly the top 1,900 experiences.
 3. Live events move numbers more than anything else in the data. The 2025 records came from scheduled
    "admin" events [S:pocketgamer-roblox-47m]. A weekly event cadence is part of the design, not marketing garnish.
 4. A trend clone competes with its parent's head start. Clones that arrive late tend to fade. Add one
-   genuinely new action rather than a new skin (see [genres/brainrot](../genres/brainrot/README.md)).
+   genuinely new action rather than a new skin (see [Brainrot guide](../genres/brainrot/README.md)).
 
 ## 5. How discovery works (official)
 
@@ -122,7 +122,7 @@ Roblox's Recommended for You sort ranks games on per-user signals from organical
 | Important | Spend days and Robux spent per user | Fair, repeatable reasons to spend |
 
 The signals are per-user averages, so a small game with engaged players is not disadvantaged
-[S:rbx-docs-discovery]. Each one is instrumented in [engineering/testing.md](../engineering/testing.md) and
+[S:rbx-docs-discovery]. Each one is instrumented in [Testing](../engineering/testing.md) and
 the [analytics guidance](monetization.md#analytics-and-experiments).
 
 ## 6. Why games fail

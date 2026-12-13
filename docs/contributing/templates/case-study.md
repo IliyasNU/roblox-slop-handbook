@@ -6,7 +6,7 @@ updated: 2026-12-13
 
 # Case study: GAME NAME
 
-Copy this file to `case-studies/<game-slug>.md`. Fill in only what you observed. Write "not measured" rather
+Copy this file to `docs/case-studies/<game-slug>.md`. Fill in only what you observed. Write "not measured" rather
 than guessing. Failed experiments belong here as much as wins.
 
 ## Summary
@@ -47,7 +47,7 @@ Sources, pipeline, time per asset, what we would change.
 
 ## Screenshots and media
 
-Link images in `case-studies/media/<game-slug>/`. Caption each with its date and build.
+Link images in `docs/case-studies/media/<game-slug>/`. Caption each with its date and build.
 
 ## Design decisions
 

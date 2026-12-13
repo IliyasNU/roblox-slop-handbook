@@ -34,7 +34,7 @@ This handbook favors **light, fair monetization** that players feel good about r
 | Receipts | **Idempotent** grants (safe if delivered more than once): record `PurchaseId` inside saved data and return `PurchaseGranted` only after the save succeeds | [S:rbx-docs-monetization-2026] [S:gh-profilestore] |
 | Maturity questionnaire | Declare monetization features (including paid random items) and content honestly | [S:rbx-docs-feature-guidance] |
 
-Receipt handling code: [engineering/data-persistence.md](../engineering/data-persistence.md#purchases-and-receipts).
+Receipt handling code: [Data persistence](../engineering/data-persistence.md#purchases-and-receipts).
 Before shipping any developer product, run the Studio MCP's receipt audit skill (`rbx-process-receipt-misuse`)
 if it is available in your Studio ([ai-workflows](../engineering/ai-workflows.md)).
 

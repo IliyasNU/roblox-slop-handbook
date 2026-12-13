@@ -16,8 +16,8 @@ If you spotted a typo, a broken link, or a confusing sentence in a Markdown page
 2. Click the **Edit this file** (pencil) button in the top-right corner of the file viewer.
 3. If you have not edited this repository before, GitHub automatically creates a **fork**—your own personal copy of the repository—behind the scenes.
 4. Make your edit.
-5. Click **Commit changes...**, write a short description of what you changed, and choose **Create a new branch for this commit and start a pull request**.
-6. Click **Propose changes**, fill in the short pull request checklist, and submit.
+5. Click **Commit changes...**, write a short summary of what you fixed, and click **Propose changes** (GitHub automatically puts your edit on a new branch in your fork).
+6. Fill in the short pull request checklist and click **Create pull request**.
 
 That is enough for a small documentation fix. You do not need to install Python, Git, or Roblox Studio tooling for a one-line text fix.
 

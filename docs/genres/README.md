@@ -89,7 +89,7 @@ Each entry is a starting point, not a handbook. Status `EXPERIMENTAL` unless a c
   detection, scripted scares on triggers, procedural or hand-built rooms, lighting budgets, spectating.
 - **Risks:** a scare that only works once (no replay), lights and shadows that cost too much on phones,
   maturity rating questions (gore and fear intensity must match the content rating).
-- **Patterns and modules:** environmental events, procedural generation ([world-generation](../art/world-building.md)).
+- **Patterns and modules:** environmental events, procedural generation ([World building](../art/world-building.md)).
   StateMachine, WeightedRandom, Cleanup.
 
 ### Social and roleplay
@@ -127,7 +127,7 @@ Each entry is a starting point, not a handbook. Status `EXPERIMENTAL` unless a c
 - **Loop:** spawn, aim, shoot, score, round ends, unlock cosmetics or loadouts.
 - **Evidence:** RIVALS averaged 145,829 CCU in November 2026 [S:rolearn-market-2026-11].
 - **Key systems:** first-person camera and **viewmodel** (the local-only arms/tool model shown to the player), server-authoritative hit validation, **lag compensation** (accounting for player ping when checking whether a shot lined up), spawn logic, matchmaking, spectating. Consider Server Authority mode for movement anti-cheat [S:rbx-docs-feature-guidance].
-- **Scope:** fictional game mechanics only ([STANDARDS.md](../reference/standards.md#8-safety-scope)).
+- **Scope:** fictional game mechanics only ([Standards](../reference/standards.md#8-safety-scope)).
 
 ### Racing and vehicles
 

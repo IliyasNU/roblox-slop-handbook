@@ -74,10 +74,10 @@ coin.Touched:Connect(function(hit: BasePart)
 
 	-- Confirm a player character touched the coin, not the Baseplate.
 	local character = hit.Parent
-	if not character then
+	if not character or not character:IsA("Model") then
 		return
 	end
-	local player = Players:GetPlayerFromCharacter(character)
+	local player = Players:GetPlayerFromCharacter(character :: Model)
 	if not player then
 		return
 	end

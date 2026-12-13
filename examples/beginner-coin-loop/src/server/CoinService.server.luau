@@ -3,7 +3,7 @@
 	CoinService (Beginner Coin Loop example)
 	Server script: creates leaderstats.Coins for each player and awards coins when
 	a player touches Workspace.Coin.
-	Status: EXPERIMENTAL (statically checked only; verify in Roblox Studio).
+	Status: EXPERIMENTAL (static review only; not yet run in Studio or Luau CI).
 ]=]
 
 local Players = game:GetService("Players")
@@ -42,11 +42,11 @@ coin.Touched:Connect(function(hit: BasePart)
 	end
 
 	local character = hit.Parent
-	if not character then
+	if not character or not character:IsA("Model") then
 		return
 	end
 
-	local player = Players:GetPlayerFromCharacter(character)
+	local player = Players:GetPlayerFromCharacter(character :: Model)
 	if not player then
 		return
 	end
@@ -61,8 +61,9 @@ coin.Touched:Connect(function(hit: BasePart)
 		return
 	end
 
+	local coins = coinsValue :: IntValue
 	isAvailable = false
-	coinsValue.Value += COIN_REWARD
+	coins.Value += COIN_REWARD
 
 	coin.Transparency = 1
 	coin.CanTouch = false

@@ -73,7 +73,7 @@ Keep the header comment. It is the documentation and records the verification st
 
 ## Adding a module
 
-1. Write the header from [templates/module-readme.md](../docs/contributing/templates/module-readme.md).
+1. Write the header from [the module README template](../docs/contributing/templates/module-readme.md).
 2. Keep it standalone. If it needs another module's feature, accept a function in its config instead.
 3. Add a spec in `tests/` for every pure function, including NaN, infinity and boundary cases.
 4. Run `./scripts/check-luau.sh`. Record the results in the module header and in this table.

@@ -23,7 +23,7 @@ If you use a coding agent (Claude Code, Codex, Gemini CLI, Cursor, or another MC
 |---|---|---|
 | **Built-in Studio MCP server** | Read, edit and search scripts; run Luau in Edit, Server or Client; play and stop; console output; screen capture; simulated input and navigation; generate meshes, materials, avatars and animations; search and insert assets; open and save places; a `skill` tool and `subagent`s for exploring and playtesting [S:rbx-docs-studio-mcp] | Studio → Assistant → `...` → **Manage MCP Servers** → enable; quick connect for Cursor and VS Code, or JSON or CLI configuration for other clients [S:rbx-docs-coding-harness] |
 | **Script Sync** (beta) | `.luau` files on disk appear as scripts in linked services | File → Beta Features → Script Sync; right-click a service → Script Sync → Sync to [S:rbx-docs-coding-harness] |
-| **Rojo** | Full project-file sync, including models; headless builds for CI | [engineering/architecture.md](architecture.md#sync-rojo-or-script-sync) |
+| **Rojo** | Full project-file sync, including models; headless builds for CI | [Architecture](architecture.md#sync-rojo-or-script-sync) |
 
 Verification step from the official guide: have the agent read the game tree via MCP, then change a synced script
 and check the output during a playtest. `InstanceFileSyncService:GetStatus(instance)` reports sync state
@@ -74,7 +74,7 @@ Generated code is not finished work until steps 7 to 10 have run, or the report 
 | Failure | Prevention in this handbook |
 |---|---|
 | Hallucinated or outdated APIs | [platform-changes-2026.md](platform-changes-2026.md); check the engine reference before use; the `rbx-docs-search` skill |
-| Claiming tests that never ran | Verification labels; reports must list what was not verified ([STANDARDS.md](../reference/standards.md)) |
+| Claiming tests that never ran | Verification labels; reports must list what was not verified ([Standards](../reference/standards.md)) |
 | Gameplay that compiles but does not work | MCP integration tests plus screenshots in every loop |
 | Generic "AI" visuals and admin-panel UI | Style bible ([assets](../art/assets.md#art-direction)); [ui-ux](../ui-ux/README.md) visual language |
 | Over-abstraction (frameworks for a 3-file game) | Standalone modules; explicit start order ([architecture](architecture.md)) |

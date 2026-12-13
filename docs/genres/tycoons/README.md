@@ -100,7 +100,7 @@ and a rule for who gets the income. Keep the first version single-owner.
 
 - Each producer tier should look different. Bigger tiers should be **taller**, so progress shows from across the map.
 - The purchase pad shows its price in large text and its affordability by color, and juices the moment of purchase
-  (build animation, dust, sound, camera nudge). See [game-juice](../../game-feel/README.md).
+  (build animation, dust, sound, camera nudge). See [Game feel](../../game-feel/README.md).
 - Use themes that can expand vertically: factory to skyscraper, food truck to restaurant chain, rocket base to space station.
 
 ## 5. Production profile

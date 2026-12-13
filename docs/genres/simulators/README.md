@@ -161,7 +161,7 @@ failures. Run a multi-client test of `ActionRequest` spam ([testing](../../engin
   thumbnail. Grass to desert to ice to lava is the cliché. Choose a sequence that fits your theme.
 - **Lighting:** bright and saturated, soft shadows. Use Atmosphere for depth. Keep bloom subtle so UI text stays readable.
 - **Action feedback** is the art budget's best investment: hit effect, number pop, sound with pitch
-  variation, counter tick. See [game-juice](../../game-feel/README.md).
+  variation, counter tick. See [Game feel](../../game-feel/README.md).
 - **UI conventions:** currencies top-left, menu buttons on the left or right edge, the main action button
   bottom-right on mobile, rebirth and shop as large colorful buttons. See [ui-ux](../../ui-ux/README.md).
 - **Assets:** 1 hero tool or creature per zone, a modular prop kit, particle textures. A CC0 kit plus
@@ -208,7 +208,7 @@ Policy and patterns: [monetization](../../publishing/monetization.md).
 
 ## 8. Practical deliverables
 
-- **Starter architecture:** [engineering/architecture.md](../../engineering/architecture.md#starter-layout).
+- **Starter architecture:** [Architecture](../../engineering/architecture.md#starter-layout).
 - **Modules:** ProgressionCurves, NumberFormat, CurrencyLedger, DataSchema, RemoteGuard, ObjectPool,
   FloatingNumbers, AnimatedCounter, ButtonFeedback, CameraShake ([modules](../../../modules/README.md)).
 - **Sample data:** [example-config.luau](example-config.luau).

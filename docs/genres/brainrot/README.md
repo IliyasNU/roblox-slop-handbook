@@ -33,7 +33,7 @@ scheduled admin events) live on in other themes (Steal An Egg led November 2026 
 4. **Events synchronize crowds.** Scheduled admin events concentrate players and coverage [S:pocketgamer-roblox-47m].
 5. **Low technical floor.** Simple visuals run on cheap phones, which is most of the audience.
 6. **Creator coverage compounds discovery**, because play-through signals reward the click
-   ([market-analysis](../../publishing/market-snapshot.md#5-how-discovery-works-official)).
+   ([Market snapshot](../../publishing/market-snapshot.md#5-how-discovery-works-official)).
 
 ### Survivorship bias warning
 
@@ -44,10 +44,10 @@ not cause success. Readability, a social hook and timing do. *Do not assume low 
 ## 2. Game design
 
 - **Pick the host loop first**, then the theme. Write the five-axis classification
-  ([genres/README.md](../README.md#how-to-classify-a-game)) and state the one new element.
+  ([Genre taxonomy](../README.md#how-to-classify-a-game)) and state the one new element.
 - **Characters:** design original absurd characters. Copying viral meme art or audio you did not create raises **IP** (intellectual property / copyright) risks and makes your game look like a clone. Invented combinations (object + animal + funny sound) bring the same energy and belong to you.
 - **Comedy is timing:** big squash and stretch, abrupt sound cuts, exaggerated reactions, silly deaths
-  and ragdolls. See [game-juice](../../game-feel/README.md).
+  and ragdolls. See [Game feel](../../game-feel/README.md).
 - **Voice and sound:** short character barks are a signature. Use sounds you have the right to use (your own
   recordings, licensed libraries, or text-to-speech with commercial terms).
 - **Events:** design a weekly event slot from day one (limited characters, admin appearances, server-wide luck).

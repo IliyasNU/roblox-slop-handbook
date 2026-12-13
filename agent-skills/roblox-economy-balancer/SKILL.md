@@ -19,7 +19,7 @@ The game's config tables (prices, rewards, zones, upgrades), the target pacing, 
 
 1. List every currency with its faucets and sinks. Flag any currency with no sink.
 2. Translate the config into `examples/economy-simulator/sim-config.example.json` format (extend the simulator if needed).
-3. Run `python3 economy/simulate_progression.py <config> --hours 2 --csv out.csv`. Read the walls and when content runs out.
+3. Run `python3 examples/economy-simulator/simulate_progression.py <config> --hours 2 --csv out.csv`. Read the walls and when content runs out.
 4. Adjust one lever at a time (growth rate, zone multiplier, zone price), and re-run after each change.
 5. For prestige: set the first rebirth inside session 1 or 2, and show a live preview of the gain.
 6. If the game is live, compare simulated milestone times with funnel data. Fix whichever is wrong.

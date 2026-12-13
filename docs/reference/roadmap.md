@@ -6,14 +6,14 @@ updated: 2026-12-13
 
 # Roadmap
 
-Priorities follow market evidence ([market-analysis](../publishing/market-snapshot.md)) and the owner's plans
+Priorities follow market evidence ([market snapshot](../publishing/market-snapshot.md)) and the owner's plans
 (*Catch a Storm!*, a possible drone or destruction arcade game, and a portfolio of about five small games).
 
 ## Status by phase
 
 | Phase | Current scope | Missing or unverified |
 |---|---|---|
-| 1. Foundation | Standards, source registry (70 sources), source audit, agent navigation, genre taxonomy, checks and CI | Video metadata only. Hosted CI pending |
+| 1. Foundation | Standards, source registry (71 sources), source audit, agent navigation, genre taxonomy, checks and CI | Video metadata only. Hosted CI pending |
 | 2. Rapid production | Handbooks: simulators, tycoons, incremental, RNG/collection, brainrot, destruction. Game juice, UI/UX, assets, Blender, economy (with a working simulator), AI workflows | [Studio scenes](../../examples/star-lab/README.md) need real-device profiling; third-party AI asset tools not evaluated |
 | 3. Broader genres | Taxonomy entries for 19 more genres and formats | Full handbooks: survival (next; 13.5% of players), horror, tower defense, obby, fighting, shooters, RPG, sandbox, racing |
 | 4. Infrastructure | 17 modules, 14 specs, 12 skills, templates | [Local checks and Studio](../../research/audits/2026-12-13-independent-audit.md) need hosted CI and two-client coverage |
@@ -38,6 +38,6 @@ Priorities follow market evidence ([market-analysis](../publishing/market-snapsh
 
 ## Open questions for the owner
 
-- Confirm the MIT license for docs and code ([LICENSING.md](licensing.md)).
+- Confirm the MIT license for docs and code ([Licensing](licensing.md)).
 - Which game comes after *Catch a Storm!*? Its genre decides which Phase 3 handbook comes next.
 - Should the handbook be public from the start, or private until the first case study?

@@ -10,7 +10,7 @@ sources: [bloxodes-report-2026-11, gh-jestermaxdelta-roblox-building-skill, rbx-
 **Breaking things is the reward.** The player destroys buildings, vehicles or terrain, earns from what
 they destroyed, and upgrades the tool to destroy bigger things. Variants include destruction simulators, disaster
 survival, ragdoll and crash games, physics sandboxes and arcade vehicles (including a fictional drone
-arcade). Content stays fictional and cartoonish ([STANDARDS.md](../../reference/standards.md#8-safety-scope)).
+arcade). Content stays fictional and cartoonish ([Standards](../../reference/standards.md#8-safety-scope)).
 
 Page status is `EXPERIMENTAL`. The engineering patterns are sound and the APIs were checked against the engine reference [S:rbx-creator-docs],
 but the budgets below are starting points that have not been measured in Studio.

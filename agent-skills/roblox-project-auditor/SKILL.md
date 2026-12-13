@@ -15,7 +15,7 @@ All paths are relative to the roblox-slop-handbook repository.
 ## Load
 
 `AGENTS.md`, `docs/engineering/platform-changes-2026.md`, then the docs for the systems you find (data, security,
-performance, UI). Load a genre handbook from `genres/` if the game's genre has one.
+performance, UI). Load a genre handbook from `docs/genres/` if the game's genre has one.
 
 ## Workflow
 
@@ -35,7 +35,7 @@ performance, UI). Load a genre handbook from `genres/` if the game's genre has o
 
 ## Deliverable
 
-An `research/audits/2026-12-13-independent-audit.md` in the game repository with: inventory, classification, findings table (severity, evidence,
+An `AUDIT.md` (or dated audit report) in the game repository with: inventory, classification, findings table (severity, evidence,
 file and line, fix, effort), the top 5 quick wins, and the "verified / not verified / assumptions" lists.
 
 ## Validation

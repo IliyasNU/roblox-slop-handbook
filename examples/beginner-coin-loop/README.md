@@ -21,15 +21,27 @@ The smallest complete playable loop in this repository: a floating coin in `Work
    - Your leaderboard shows **Coins: 1** (and increases by 1 each pickup).
    - The top-center HUD displays **Coins: 1**.
 
-## Option B: Build with Rojo
+## Option B: Sync into an open Baseplate with Rojo
 
-If you already have Rojo installed (`rokit install`):
+If you already have Rojo installed (`rokit install`), the cleanest way is to sync the scripts directly into an open Studio **Baseplate** (which already provides a floor and `SpawnLocation`):
+
+1. Open a new **Baseplate** in Roblox Studio and add the `Coin` Part described in Option A.
+2. From the repository root, start Rojo and connect from Studio's Rojo plugin:
 
 ```bash
+rojo serve examples/beginner-coin-loop/default.project.json
+```
+
+3. Press **Play** in Studio.
+
+If you prefer building a standalone `.rbxlx` file instead:
+
+```bash
+mkdir -p build
 rojo build examples/beginner-coin-loop/default.project.json -o build/BeginnerCoinLoop.rbxlx
 ```
 
-Open `build/BeginnerCoinLoop.rbxlx` in Roblox Studio, add a `Coin` Part in `Workspace` (Anchored = `true`, CanCollide = `false`), and press **Play**.
+Because `default.project.json` only maps the scripts, add an anchored floor Part (plus a `SpawnLocation`) and the `Coin` Part in `Workspace` after opening `build/BeginnerCoinLoop.rbxlx`, then press **Play**.
 
 ## Files
 

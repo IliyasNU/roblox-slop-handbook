@@ -128,4 +128,4 @@ stores for anything permanent.
 
 Keep all player-facing strings in one place from the start (a `Strings` module or LocalizationTables).
 Translation becomes cheap later, and India, Japan and Saudi Arabia are among the fastest-growing regions
-([market-analysis](../publishing/market-snapshot.md#1-the-platform)).
+([Market snapshot](../publishing/market-snapshot.md#1-the-platform)).

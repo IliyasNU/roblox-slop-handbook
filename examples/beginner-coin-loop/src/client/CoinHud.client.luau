@@ -2,7 +2,7 @@
 --[=[
 	CoinHud (Beginner Coin Loop example)
 	Client LocalScript: displays the local player's server-owned leaderstats.Coins value.
-	Status: EXPERIMENTAL (statically checked only; verify in Roblox Studio).
+	Status: EXPERIMENTAL (static review only; not yet run in Studio or Luau CI).
 ]=]
 
 local Players = game:GetService("Players")
@@ -26,7 +26,7 @@ badge.Size = UDim2.fromOffset(180, 44)
 badge.BackgroundColor3 = Color3.fromRGB(20, 24, 33)
 badge.BackgroundTransparency = 0.15
 badge.TextColor3 = Color3.fromRGB(245, 247, 250)
-badge.Font = Enum.Font.GothamBold
+badge.Font = Enum.Font.BuilderSansBold
 badge.TextSize = 20
 badge.Text = "Coins: 0"
 badge.Parent = screenGui
