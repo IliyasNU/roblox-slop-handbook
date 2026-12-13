@@ -1,0 +1,29 @@
+name: Documentation problem
+description: Report a confusing explanation, typo, broken link, or outdated Roblox API.
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      placeholder: e.g. docs/getting-started/first-script.md
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to learn or build?
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What was confusing, wrong, or outdated?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would have helped?
+      description: Optional. You do not need to know the fix to report a problem.

@@ -1,0 +1,311 @@
+# Canonical machine-readable verification record for reusable modules and runnable examples.
+# Policy: docs/reference/verification.md
+# Historical audit details: research/audits/2026-12-13-independent-audit.md
+#
+# Labels: DOCUMENTED | EXPERIMENTAL | TESTED | OUTDATED
+# Never upgrade a status without running the corresponding checks and recording the date/scope.
+
+[meta]
+updated = "2026-12-13"
+audit_commit = "0cd7e94faae4df2f117f388b383138449ea5d238"
+unit_test_total = 89
+
+[[item]]
+id = "AnimatedCounter"
+kind = "module"
+path = "modules/AnimatedCounter/AnimatedCounter.luau"
+side = "client"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "none (Roblox UI APIs)"
+studio_single_client = "2026-12-13 (Star Lab client probe + rendered scene)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Disconnect on disposal; avoid competing UIScale controllers."
+
+[[item]]
+id = "ButtonFeedback"
+kind = "module"
+path = "modules/ButtonFeedback/ButtonFeedback.luau"
+side = "client"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "none (Roblox UI APIs)"
+studio_single_client = "2026-12-13 (Star Lab client probe + rendered scene)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Touch drag-off and gamepad ButtonA implemented; physical touch, gamepad hardware, and audio remain unverified."
+
+[[item]]
+id = "CameraShake"
+kind = "module"
+path = "modules/CameraShake/CameraShake.luau"
+side = "client"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "none (Roblox camera APIs)"
+studio_single_client = "2026-12-13 (Star Lab Start/Stop + manual Update + zero-motion probe)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Comfort testing and default-camera interaction remain unverified."
+
+[[item]]
+id = "Cleanup"
+kind = "module"
+path = "modules/Cleanup/Cleanup.luau"
+side = "both"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab specs + scene)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Call Destroy on teardown; unit specs cover non-Roblox cleanup types."
+
+[[item]]
+id = "Cooldowns"
+kind = "module"
+path = "modules/Cooldowns/Cooldowns.luau"
+side = "server"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab server spec)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Remove player keys on PlayerRemoving."
+
+[[item]]
+id = "CurrencyLedger"
+kind = "module"
+path = "modules/CurrencyLedger/CurrencyLedger.luau"
+side = "server"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab specs + scene)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Single-writer soft currency only. Hold live purchases until integrated with durable receipts and session locking."
+
+[[item]]
+id = "DataSchema"
+kind = "module"
+path = "modules/DataSchema/DataSchema.luau"
+side = "server"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab server spec + transient migration)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Acyclic tables only. Hold live production migrations until tested against real ProfileStore/DataStore failure drills."
+
+[[item]]
+id = "FloatingNumbers"
+kind = "module"
+path = "modules/FloatingNumbers/FloatingNumbers.luau"
+side = "client"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "none (Roblox BillboardGui APIs)"
+studio_single_client = "2026-12-13 (Star Lab cap/destroy probe + rendered scene)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Check occlusion, merge keys, and phone budgets in a full game scene."
+
+[[item]]
+id = "NumberFormat"
+kind = "module"
+path = "modules/NumberFormat/NumberFormat.luau"
+side = "both"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server + Python port check, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab server spec)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "English abbreviations only; localization is left to the game."
+
+[[item]]
+id = "ObjectPool"
+kind = "module"
+path = "modules/ObjectPool/ObjectPool.luau"
+side = "both"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab specs + scene)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Own reset/destroy callbacks and profile peak instance counts."
+
+[[item]]
+id = "ProgressionCurves"
+kind = "module"
+path = "modules/ProgressionCurves/ProgressionCurves.luau"
+side = "both"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server + Python port check, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab specs + scene)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Bounded levels; keep game configs well below float overflow limits."
+
+[[item]]
+id = "RateLimiter"
+kind = "module"
+path = "modules/RateLimiter/RateLimiter.luau"
+side = "server"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab server spec)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Call Forget for departed players."
+
+[[item]]
+id = "RemoteGuard"
+kind = "module"
+path = "modules/RemoteGuard/RemoteGuard.luau"
+side = "server"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab specs + single-client RemoteEvent)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Validates argument shape and pacing only; business authorization belongs in your handler."
+
+[[item]]
+id = "Signal"
+kind = "module"
+path = "modules/Signal/Signal.luau"
+side = "both"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab server spec)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Synchronous local notifications; listener errors propagate."
+
+[[item]]
+id = "Spring"
+kind = "module"
+path = "modules/Spring/Spring.luau"
+side = "client"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server + Python port check, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab specs + scene)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Analytical O(1) damped harmonic oscillator."
+
+[[item]]
+id = "StateMachine"
+kind = "module"
+path = "modules/StateMachine/StateMachine.luau"
+side = "both"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab server spec)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Explicitly recover after callback errors; no automatic side-effect rollback."
+
+[[item]]
+id = "WeightedRandom"
+kind = "module"
+path = "modules/WeightedRandom/WeightedRandom.luau"
+side = "server"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "pass (Lune + Luau CLI + Studio server + Python port check, 2026-12-13)"
+studio_single_client = "2026-12-13 (Star Lab server spec)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Hold paid rolls until PolicyService and full catalog disclosure are verified in-game."
+
+[[item]]
+id = "star-lab"
+kind = "example"
+path = "examples/star-lab/README.md"
+side = "both"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = false
+unit_tests = "runs all 89 server specs inside Studio"
+studio_single_client = "2026-12-13 (desktop + iPhone 17 Pro emulator captures)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Disposable local place only; disables CharacterAutoLoads so live touch thumbstick/jump controls are not shown."
+
+[[item]]
+id = "economy-simulator"
+kind = "example"
+path = "examples/economy-simulator/README.md"
+side = "tooling"
+status = "EXPERIMENTAL"
+formatted = false
+linted = false
+typechecked = false
+unit_tests = "smoke-tested via Python CLI (2026-12-13)"
+studio_single_client = "not applicable (Python CLI)"
+multiplayer = "not applicable"
+physical_mobile = "not applicable"
+notes = "Greedy optimizer model; real player pacing must still be checked with playtest funnel data."
+
+[[item]]
+id = "beginner-coin-loop"
+kind = "example"
+path = "examples/beginner-coin-loop/README.md"
+side = "both"
+status = "EXPERIMENTAL"
+formatted = false
+linted = false
+typechecked = false
+unit_tests = "none (Studio-first example)"
+studio_single_client = "unverified (written statically; not yet run in Studio)"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+notes = "Minimal Studio-first coin pickup + leaderstats + HUD counter. Requires Studio Play verification."

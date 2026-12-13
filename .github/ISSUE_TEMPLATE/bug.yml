@@ -1,0 +1,43 @@
+name: Module or example bug
+description: Report broken behavior in a Luau module, runnable example, or validation script.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Module, example, or script
+      placeholder: e.g. modules/WeightedRandom/WeightedRandom.luau
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Tell us how to make the problem happen.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include any Output window error or terminal output.
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did you observe this?
+      options:
+        - Roblox Studio
+        - Lune / Luau CLI unit tests
+        - Python validation script
+        - Static reading only (not run yet)
+    validations:
+      required: true

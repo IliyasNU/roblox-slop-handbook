@@ -27,7 +27,7 @@ from handbook_lib import (
 
 # Pages allowed to mention the TESTED label without describing a test (they define or discuss it).
 TESTED_MENTION_ALLOWED = {
-    "docs/reference/standards.md", "docs/reference/verification.md", "README.md",
+    "docs/reference/standards.md", "docs/reference/verification.md", "docs/README.md", "README.md",
     ".github/CONTRIBUTING.md", ".github/PULL_REQUEST_TEMPLATE.md",
     "docs/contributing/first-contribution.md", "docs/contributing/style-guide.md",
     "AGENTS.md", "research/SOURCES.md", "CHANGELOG.md", "docs/reference/roadmap.md",
@@ -135,8 +135,10 @@ def check_links(page, anchors_cache: dict[Path, set[str]]) -> None:
 def check_page(page, registry_ids: set[str], anchors_cache: dict[Path, set[str]]) -> None:
     rel = page.rel
     is_skill = page.path.name == "SKILL.md"
+    is_github_template = rel == ".github/PULL_REQUEST_TEMPLATE.md"
     if not page.has_front:
-        error(rel, "missing front matter")
+        if not is_github_template:
+            error(rel, "missing front matter")
     elif is_skill:
         name = page.front.get("name", "")
         if name != page.path.parent.name:

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" width="960" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">Roblox Slop Handbook</title>
+  <desc id="desc">The name is a joke. The standards are not. Open-source Roblox development handbook for beginners, builders, and contributors.</desc>
+  <rect width="960" height="200" rx="12" fill="#F6F8FA"/>
+  <rect x="1" y="1" width="958" height="198" rx="11" fill="none" stroke="#D0D7DE" stroke-width="1.5"/>
+  <rect x="40" y="38" width="4" height="124" rx="2" fill="#0969DA"/>
+  <text x="64" y="64" fill="#0969DA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="1.6">OPEN-SOURCE ROBLOX DEVELOPMENT HANDBOOK</text>
+  <text x="64" y="114" fill="#1F2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.8">Roblox Slop Handbook</text>
+  <text x="64" y="148" fill="#57606A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17">The name is a joke. The standards are not.  ·  Guides, examples, and typed Luau modules.</text>
+</svg>
