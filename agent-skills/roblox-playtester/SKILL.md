@@ -13,7 +13,7 @@ A build connected through the Studio MCP, the acceptance criteria, and the genre
 
 ## Load
 
-`engineering/testing.md`, `ai-workflows/README.md#the-agent-loop`, and `market-analysis/README.md#5-how-discovery-works-official`.
+`docs/engineering/testing.md`, `docs/engineering/ai-workflows.md#the-agent-loop`, and `docs/publishing/market-snapshot.md#5-how-discovery-works-official`.
 
 ## Workflow
 
@@ -41,4 +41,4 @@ Every finding has captured evidence. Judgments about fun are labeled as opinion 
 
 ## Done when
 
-Log the action, expected state and observed state with a screenshot or attribute. Confirm a button changed state after rotation. Follow `playground/README.md` for the isolated example.
+Log the action, expected state and observed state with a screenshot or attribute. Confirm a button changed state after rotation. Follow `examples/star-lab/README.md` for the isolated example.

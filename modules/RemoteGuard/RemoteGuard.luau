@@ -38,7 +38,7 @@
 	LIMITS     Validates shape and range, not game rules (ownership, price, distance). Keep those checks
 	           in the handler. Prefer primitive arguments; tables from clients are not supported here.
 	GENRES     every networked game
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local RemoteGuard = {}

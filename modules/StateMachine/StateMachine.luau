@@ -34,7 +34,7 @@
 	           false and a reason ("unknown state", "not allowed", "guard refused").
 	LIMITS     No hierarchical states and no timers; drive timeouts from Update.
 	GENRES     party rounds, horror AI, bosses, tower defense waves, UI flows
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local StateMachine = {}

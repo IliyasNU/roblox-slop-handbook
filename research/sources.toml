@@ -1,6 +1,6 @@
 # Source registry for roblox-slop-handbook.
 #
-# One [[source]] table per source. SOURCES.md is generated from this file:
+# One [[source]] table per source. research/SOURCES.md is generated from this file:
 #   python3 scripts/build_sources.py
 # Field rules (enforced by scripts/check.py):
 #   id          unique, lowercase, [a-z0-9-]
@@ -13,7 +13,7 @@
 #   status      TESTED | DOCUMENTED | RESEARCHED | EXPERIMENTAL | OUTDATED
 #               (how far the knowledge we extracted can be trusted)
 #   timestamps  only timestamps we saw in a transcript or chapter list
-# "Cited in" lists in SOURCES.md are computed from [S:id] citations in the docs.
+# "Cited in" lists in research/SOURCES.md are computed from [S:id] citations in the docs.
 
 # --------------------------------------------------------------------------
 # Initial sources provided by the project owner

@@ -33,9 +33,9 @@
 	ERRORS     Invalid entries (empty list, duplicate ids, non-positive or non-finite weights) raise at
 	           construction. A pity rule with no eligible entries raises (configuration error).
 	LIMITS     Roll on the server. Paid random items additionally need PolicyService checks
-	           (see monetization/README.md).
+	           (see docs/publishing/monetization.md).
 	GENRES     RNG and collection, simulators, tower defense units, loot in RPGs, procedural generation
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local WeightedRandom = {}

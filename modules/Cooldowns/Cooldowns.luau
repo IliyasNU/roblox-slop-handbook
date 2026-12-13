@@ -25,7 +25,7 @@
 	ERRORS     Duration must be a finite number >= 0 (raises otherwise).
 	LIMITS     Uses the server clock you pass in. Never trust client timestamps.
 	GENRES     fighting, shooters, RPG abilities, tools in simulators, interaction spam protection
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local Cooldowns = {}

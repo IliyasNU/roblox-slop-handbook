@@ -13,7 +13,7 @@ The release candidate, the reports from the other skills (security, performance,
 
 ## Load
 
-`engineering/testing.md#release-gates`, `monetization/README.md`, `ui-ux/README.md#marketing-visuals`, `market-analysis/README.md#6-why-games-fail`.
+`docs/engineering/testing.md#release-gates`, `docs/publishing/monetization.md`, `docs/ui-ux/README.md#marketing-visuals`, `docs/publishing/market-snapshot.md#6-why-games-fail`.
 
 ## Workflow
 

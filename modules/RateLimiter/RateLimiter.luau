@@ -24,7 +24,7 @@
 	           A cost that is not a finite positive number is refused (returns false).
 	LIMITS     In-memory per server. Remember to Forget keys of players who left.
 	GENRES     all networked games
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local RateLimiter = {}

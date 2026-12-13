@@ -26,7 +26,7 @@
 	ERRORS     Non-finite values are ignored.
 	LIMITS     Display only: the server value is the truth. Formatter output length can change the label size.
 	GENRES     simulators, tycoons, incremental, any game with currency
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local RunService = game:GetService("RunService")

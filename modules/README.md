@@ -21,9 +21,9 @@ limitations, genres and verification status) is the header comment at the top of
 | Formatting and lint | StyLua and Selene passed locally and in CI |
 | Static types | luau-lsp with pinned Roblox definitions passed for 17 modules, 14 test specs + runner, and genre config (`modules/`, `tests/`, `genres/`) |
 | Unit tests | 13 logic specs plus Contracts, 89 cases passed in Lune, Luau CLI and Studio |
-| Integration | [Star Lab](../playground/README.md) ran in Studio after the refactor, including motion controls and emulated phone rotation |
+| Integration | [Star Lab](../examples/star-lab/README.md) ran in Studio after the refactor, including motion controls and emulated phone rotation |
 
-See [the evidence matrix](../AUDIT.md#module-verification-matrix). Modules retain `EXPERIMENTAL` status.
+See [the evidence matrix](../research/audits/2026-12-13-independent-audit.md#module-verification-matrix). Modules retain `EXPERIMENTAL` status.
 Check migration errors, callback contracts, network ownership and mobile budgets in the consuming game.
 
 ## Index
@@ -49,7 +49,7 @@ Check migration errors, callback contracts, network ownership and mobile budgets
 | [ButtonFeedback](ButtonFeedback/ButtonFeedback.luau) | client | Hover, press, release (mouse, touch, gamepad) and click sound for buttons | no (Roblox APIs) | all UI |
 
 Not provided on purpose: **session-locked saving**. Use ProfileStore (Apache-2.0) [S:gh-profilestore] with
-DataSchema for migrations ([data-persistence](../engineering/data-persistence.md)).
+DataSchema for migrations ([data-persistence](../docs/engineering/data-persistence.md)).
 
 ## Install
 
@@ -74,7 +74,7 @@ Keep the header comment. It is the documentation and records the verification st
 
 ## Adding a module
 
-1. Write the header from [templates/module-readme.md](../templates/module-readme.md).
+1. Write the header from [templates/module-readme.md](../docs/contributing/templates/module-readme.md).
 2. Keep it standalone. If it needs another module's feature, accept a function in its config instead.
 3. Add a spec in `tests/` for every pure function, including NaN, infinity and boundary cases.
 4. Run `./scripts/check-luau.sh`. Record the results in the module header and in this table.

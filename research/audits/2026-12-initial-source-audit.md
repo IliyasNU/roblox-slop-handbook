@@ -46,23 +46,23 @@ We adopted ideas re-expressed in our own words. We copied no text or code.
    [AGENTS.md](../../AGENTS.md), with genre-to-module tables.
 2. **Official facts beat skill files** (SyphoDev, gamesmith). Engine facts change monthly, so our pages
    point agents to the docs index, the `.md` doc pages, the Studio MCP docs skill and
-   [engineering/platform-changes-2026.md](../../engineering/platform-changes-2026.md).
+   [engineering/platform-changes-2026.md](../../docs/engineering/platform-changes-2026.md).
 3. **Proof before claims** (gamesmith, SyphoDev). Our verification labels, and the rule that a handoff lists
-   what was not tested, come from the same principle ([STANDARDS.md](../../STANDARDS.md)).
+   what was not tested, come from the same principle ([STANDARDS.md](../../docs/reference/standards.md)).
 4. **Silent multiplayer traps** (SyphoDev). These went into
-   [engineering/networking-security.md](../../engineering/networking-security.md#silent-failure-traps).
-5. **Human-like bot playtests** (gamesmith). These went into [engineering/testing.md](../../engineering/testing.md).
-6. **Module hygiene** (gamesmith). Its adopt, adapt and skip review informs [LICENSING.md](../../LICENSING.md).
+   [engineering/networking-security.md](../../docs/engineering/networking-security.md#silent-failure-traps).
+5. **Human-like bot playtests** (gamesmith). These went into [engineering/testing.md](../../docs/engineering/testing.md).
+6. **Module hygiene** (gamesmith). Its adopt, adapt and skip review informs [LICENSING.md](../../docs/reference/licensing.md).
    Knit is archived, and the old `studio-rust-mcp-server` is superseded by the built-in MCP.
 7. **Security warning** (gamesmith). Many unlicensed "Roblox MCP server" repositories with SEO titles
    appeared in late 2026. Never run them. Use Studio's built-in server
-   ([ai-workflows/README.md](../../ai-workflows/README.md#security-of-agent-tooling)).
+   ([ai-workflows/README.md](../../docs/engineering/ai-workflows.md#security-of-agent-tooling)).
 
 ## What we did not adopt
 
 - **Unsourced numbers.** For example, revenue ceilings per genre and difficulty scores without a method.
   Our comparison matrix marks its scores as opinion and shows the method
-  ([genre-comparison/README.md](../../genre-comparison/README.md)).
+  ([genre-comparison/README.md](../../docs/game-design/choosing-a-genre.md)).
 - **Framework lock-in.** We prefer standalone modules over a service framework, which follows our mission
   statement and the archival of Knit.
 - **Single-platform tooling.** Our checks need only Python and the cross-platform Rokit toolchain.

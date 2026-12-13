@@ -26,4 +26,4 @@ python3 tests/algorithm_ports.py   # independent Python cross-check of four algo
 **2026-12-13.** All 89 cases passed in Lune, Luau CLI and a local Studio server.
 The Python ports in [algorithm_ports.py](algorithm_ports.py) assert each expectation and fail non-zero on drift,
 though they check the maths independently and do not exercise the Luau runtime. See
-[Studio steps](../playground/README.md) and [audit](../AUDIT.md).
+[Studio steps](../examples/star-lab/README.md) and [audit](../research/audits/2026-12-13-independent-audit.md).

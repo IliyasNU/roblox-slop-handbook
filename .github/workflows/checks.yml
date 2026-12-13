@@ -15,7 +15,7 @@ jobs:
       - name: Documentation, links, citations and source registry
         run: python3 scripts/check.py
       - name: Economy simulator smoke run
-        run: python3 economy/simulate_progression.py economy/sim-config.example.json --hours 2
+        run: python3 examples/economy-simulator/simulate_progression.py examples/economy-simulator/sim-config.example.json --hours 2
       - name: Algorithm cross-checks
         run: python3 tests/algorithm_ports.py
 

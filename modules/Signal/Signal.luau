@@ -22,7 +22,7 @@
 	           Wrap risky handler bodies in task.spawn or pcall yourself.
 	LIMITS     No Wait(). Handlers should not yield; spawn a thread if you need to.
 	GENRES     all
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local Signal = {}

@@ -27,9 +27,12 @@ from handbook_lib import (
 
 # Pages allowed to mention the TESTED label without describing a test (they define or discuss it).
 TESTED_MENTION_ALLOWED = {
-    "STANDARDS.md", "README.md", "CONTRIBUTING.md", "AGENTS.md", "SOURCES.md", "CHANGELOG.md",
-    "ROADMAP.md", "modules/README.md", "research/README.md", "templates/module-readme.md",
-    "templates/case-study.md", "engineering/testing.md",
+    "docs/reference/standards.md", "docs/reference/verification.md", "README.md",
+    ".github/CONTRIBUTING.md", ".github/PULL_REQUEST_TEMPLATE.md",
+    "docs/contributing/first-contribution.md", "docs/contributing/style-guide.md",
+    "AGENTS.md", "research/SOURCES.md", "CHANGELOG.md", "docs/reference/roadmap.md",
+    "modules/README.md", "research/README.md", "docs/contributing/templates/module-readme.md",
+    "docs/contributing/templates/case-study.md", "docs/engineering/testing.md",
 }
 LINK_RE = re.compile(r"!?\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 STATUS_LINE_RE = re.compile(r"Status:\**\s*`([A-Za-z_-]+)`")
@@ -159,7 +162,7 @@ def check_page(page, registry_ids: set[str], anchors_cache: dict[Path, set[str]]
     for label in STATUS_LINE_RE.findall(strip_fences(page.text)):
         if label not in KNOWLEDGE_LABELS:
             error(rel, f"invalid verification label `{label}`")
-    if rel not in TESTED_MENTION_ALLOWED and not rel.startswith("templates/"):
+    if rel not in TESTED_MENTION_ALLOWED and not rel.startswith("docs/contributing/templates/"):
         for number, line in enumerate(page.text.split("\n"), start=1):
             if "`TESTED`" in line and "Test:" not in line:
                 error(f"{rel}:{number}", "`TESTED` used without a described test ('Test: ...')")
@@ -240,7 +243,7 @@ def main() -> int:
 
     expected = render_sources_md(sources, cited)
     if not SOURCES_MD.exists() or SOURCES_MD.read_text(encoding="utf-8") != expected:
-        error("SOURCES.md", "out of date; run python3 scripts/build_sources.py")
+        error("research/SOURCES.md", "out of date; run python3 scripts/build_sources.py")
 
     for line in warnings:
         print(line)

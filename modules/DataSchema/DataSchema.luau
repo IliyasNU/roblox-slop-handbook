@@ -27,7 +27,7 @@
 	ERRORS     A missing migration step raises at construction. A migration that does not return a table raises.
 	LIMITS     Defaults must be plain data (no Instances, functions or metatables).
 	GENRES     every game with saves
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local DataSchema = {}

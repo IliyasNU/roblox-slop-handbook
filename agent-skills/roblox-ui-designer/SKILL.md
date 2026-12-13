@@ -13,7 +13,7 @@ The screens needed, the game's style bible (palette, shapes, motif) and the targ
 
 ## Load
 
-`ui-ux/README.md` and `game-juice/README.md` (the UI parts). Load `assets/README.md#art-direction` if there is no style bible yet.
+`docs/ui-ux/README.md` and `docs/game-feel/README.md` (the UI parts). Load `docs/art/assets.md#art-direction` if there is no style bible yet.
 
 ## Workflow
 
@@ -31,7 +31,7 @@ The UI in the game, with screenshots per device, and the component list noted in
 
 ## Validation
 
-The ui-ux accessibility list, and the testing UI section in `engineering/testing.md`.
+The ui-ux accessibility list, and the testing UI section in `docs/engineering/testing.md`.
 
 ## Common mistakes
 
@@ -42,4 +42,4 @@ The ui-ux accessibility list, and the testing UI section in `engineering/testing
 
 ## Done when
 
-See `playground/README.md` for a rotation fixture. Record safe bounds, before and after states and the result of a real press. A missing touch or gamepad session stays unverified.
+See `examples/star-lab/README.md` for a rotation fixture. Record safe bounds, before and after states and the result of a real press. A missing touch or gamepad session stays unverified.

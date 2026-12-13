@@ -13,7 +13,7 @@ A source (URL, file, transcript, playtest data) and the owner's reason for shari
 
 ## Load
 
-`research/README.md` (the 14-step workflow), `STANDARDS.md`, `research/sources.toml`, and `AGENTS.md` (to find where knowledge belongs).
+`research/README.md` (the 14-step workflow), `docs/reference/standards.md`, `research/sources.toml`, and `AGENTS.md` (to find where knowledge belongs).
 
 ## Workflow
 
@@ -23,11 +23,11 @@ A source (URL, file, transcript, playtest data) and the owner's reason for shari
 4. Integrate it into the existing pages where readers look. Do not write one article per source.
 5. Cite with `[S:id]` and set verification labels. Mark superseded advice `OUTDATED`.
 6. Run `python3 scripts/build_sources.py && python3 scripts/check.py`.
-7. Update `CHANGELOG.md`, and `ROADMAP.md` if priorities moved. Remove the source from `research/queue.md` if it was queued.
+7. Update `CHANGELOG.md`, and `docs/reference/roadmap.md` if priorities moved. Remove the source from `research/queue.md` if it was queued.
 
 ## Deliverable
 
-A commit with the updated pages, the registry entry and the regenerated `SOURCES.md`.
+A commit with the updated pages, the registry entry and the regenerated `research/SOURCES.md`.
 
 ## Validation
 

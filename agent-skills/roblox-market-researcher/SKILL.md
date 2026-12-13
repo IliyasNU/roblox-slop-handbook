@@ -13,8 +13,8 @@ A genre, format or idea, and the decision the research must support.
 
 ## Load
 
-`market-analysis/README.md` (method, last snapshot, why games fail), `research/README.md#market-data-refresh`,
-`STANDARDS.md#4-evidence-classes-for-market-and-business-claims`.
+`docs/publishing/market-snapshot.md` (method, last snapshot, why games fail), `research/README.md#market-data-refresh`,
+`docs/reference/standards.md#4-evidence-classes-for-market-and-business-claims`.
 
 ## Workflow
 
@@ -28,7 +28,7 @@ A genre, format or idea, and the decision the research must support.
 
 ## Deliverable
 
-A dated market note. If the findings change the handbook, update `market-analysis/README.md` and
+A dated market note. If the findings change the handbook, update `docs/publishing/market-snapshot.md` and
 `research/sources.toml`.
 
 ## Validation
