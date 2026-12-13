@@ -1,7 +1,7 @@
 ---
 title: Learning path — Your first Roblox game
 status: EXPERIMENTAL
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Your first Roblox game
@@ -9,6 +9,10 @@ updated: 2026-12-13
 This path takes you from an empty Baseplate to a tiny, playable coin collection game with a live HUD counter—entirely inside Roblox Studio. You do **not** need Git, Rojo, Rokit, or any external plugins.
 
 A complete runnable copy of the code from this path lives in [`examples/beginner-coin-loop/`](../../examples/beginner-coin-loop/README.md).
+
+![The finished pickup with the HUD reading Coins 2 after two passes](../../examples/beginner-coin-loop/screens/second-pickup.jpg)
+
+*Aim for two separate pickups. Your baseplate can look different.*
 
 ## Before you start
 
@@ -21,10 +25,11 @@ Finish the three short pages in [Getting started](../getting-started/README.md):
 ## Step 1: Set up the coin in Workspace
 
 1. Open your Baseplate in Studio.
-2. Place a **Part** inside **Workspace** and name it `Coin`.
+2. Reuse `Workspace.Coin` from the last lesson and disable `CoinTouchDemo`. If you are starting fresh, add one **Part** named `Coin` to **Workspace**.
 3. In **Properties**, set:
    - **Anchored** = `true`
    - **CanCollide** = `false`
+   - **CanTouch** = `true`
    - **Color** = bright yellow
 4. Move `Coin` a few studs away from the SpawnLocation so you have to walk to reach it.
 
@@ -47,7 +52,7 @@ What that script does:
 - Runs `setupLeaderstats` for every player who joins (and anyone already in the server if Studio loaded fast).
 - Waits for `workspace.Coin` and connects to `coin.Touched`.
 - Uses a debounce (`isAvailable`) so one footstep awards exactly `1` coin.
-- Hides `Coin` for 3 seconds (`Transparency = 1`, `CanTouch = false`), then respawns it.
+- Hides `Coin` for three seconds and ignores new touches during that time. The [touch connection](../getting-started/first-script.md#step-3-make-your-coin-react-when-touched) stays active.
 
 ### Try it
 

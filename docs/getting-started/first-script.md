@@ -1,7 +1,8 @@
 ---
 title: Your first Luau script
 status: EXPERIMENTAL
-updated: 2026-12-13
+updated: 2026-12-14
+sources: [rbx-docs-cantouch]
 ---
 
 # Your first Luau script
@@ -64,7 +65,7 @@ Let's turn `Coin` into an interactive object that hides for three seconds when a
 local Players = game:GetService("Players")
 local coin = workspace:WaitForChild("Coin") :: BasePart
 
--- Debounce stops Touched from firing 10+ times from one footstep.
+-- Multiple body parts can touch the coin. Count the first touch only.
 local isAvailable = true
 
 coin.Touched:Connect(function(hit: BasePart)
@@ -87,24 +88,23 @@ coin.Touched:Connect(function(hit: BasePart)
 
 	-- Hide the coin, wait 3 seconds, then bring it back.
 	coin.Transparency = 1
-	coin.CanTouch = false
 	task.wait(3)
 	coin.Transparency = 0
-	coin.CanTouch = true
 	isAvailable = true
 end)
 ```
 
-Notice two important habits in that small script:
+Keep `CanTouch` enabled. Switching it off disconnects the handler, so turning it back on will not restore the pickup. [S:rbx-docs-cantouch]
 
-- **`isAvailable` (a debounce):** a character has many body parts (feet, legs, torso). Without a boolean guard, `Touched` fires multiple times in a single frame.
+- **`isAvailable` (a debounce):** a character has many body parts (feet, legs, torso). The guard ignores extra touches while the coin is hidden.
 - **`Players:GetPlayerFromCharacter(character)`:** checks that a real player touched the coin rather than a stray falling part.
 
 ## Press Play and check the result
 
 1. Press **Play** and walk through `Coin`.
 2. The coin should vanish immediately and Output should print `<YourUsername> collected the coin!`.
-3. After three seconds, the coin reappears and you can collect it again.
+3. Step away, wait three seconds and walk through the coin again. Look for a second message.
+4. Stop Play and disable `CoinTouchDemo` before adding `CoinService` in the next lesson.
 
 ## Common problems
 

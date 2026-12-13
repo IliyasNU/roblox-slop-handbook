@@ -1,7 +1,7 @@
 ---
 title: Verification and evidence policy
 status: NAVIGATION
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Verification and evidence
@@ -36,7 +36,7 @@ A single badge hides too much. For every reusable module (`modules/`) and runnab
 - **Multiplayer testing:** two or more live clients (currently **not verified** across modules)
 - **Physical mobile / gamepad / audio:** real device testing (currently **not verified**; Star Lab captures used Studio's phone emulator)
 
-## Current repository snapshot (2026-12-13)
+## Current repository snapshot (2026-12-14)
 
 | Area | Status | What was actually checked | Still open |
 |---|---|---|---|
@@ -44,7 +44,11 @@ A single badge hides too much. For every reusable module (`modules/`) and runnab
 | Market snapshot | `RESEARCHED` | Dated Nov–Dec 2026 third-party trackers & press coverage | Needs fresh cohort snapshot before choosing a commercial project |
 | Reusable Luau modules (17) | `EXPERIMENTAL` | StyLua, Selene, strict `luau-lsp`, 89 unit tests (Lune, Luau CLI, Studio server), single-client Star Lab probes | Multi-client contention, live DataStore/ProfileStore failure drills, physical phones, audio, gamepads |
 | Star Lab (`examples/star-lab/`) | `EXPERIMENTAL` | Single-client Studio Play + iPhone 17 Pro emulator captures (`2026-12-13`) | Physical hardware, live character touch controls, multiplayer |
-| Beginner Coin Loop (`examples/beginner-coin-loop/`) | `EXPERIMENTAL` | Static review only (written during human-first redesign; not yet run in Studio or `check-luau.sh`) | Needs Studio Play run and CI Luau pass |
+| Beginner Coin Loop (`examples/beginner-coin-loop/`) | `TESTED` | Test: [two pickups and two respawns](../../examples/beginner-coin-loop/README.md#what-we-verified) on one Windows Studio client, 2026-12-14. Server and HUD ended at 2. | Multiplayer, physical phones, manual paste, plugin sync |
+
+## Recording a Studio result
+
+Start `studio_single_client` in `research/verification.toml` with an ISO date, a space and the test details. Include the Studio version, device, action, expected result and observation. Keep multiplayer and device evidence separate. See the `beginner-coin-loop` entry for an example.
 
 ## Rules we enforce
 

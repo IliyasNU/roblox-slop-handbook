@@ -1,7 +1,7 @@
 ---
 title: Source registry
 status: NAVIGATION
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Sources
@@ -83,6 +83,15 @@ extracted knowledge can be trusted ([standards](../docs/reference/standards.md))
 | [blender-uv](#blender-uv) | UV Operators | official-docs | partial | `DOCUMENTED` | 2026-12-13 |
 | [android-pacing](#android-pacing) | Frame Pacing library | official-docs | partial | `RESEARCHED` | 2026-12-13 |
 | [feedback-thread](#feedback-thread) | Do you collect feedback ingame? | article | partial | `RESEARCHED` | 2026-12-13 |
+| [rbx-docs-cantouch](#rbx-docs-cantouch) | BasePart.CanTouch | official-docs | partial | `DOCUMENTED` | 2026-12-14 |
+| [rbx-video-rain](#rbx-video-rain) | How to add rain to Roblox games | video | partial | `RESEARCHED` | 2026-12-14 |
+| [rbx-video-devices](#rbx-video-devices) | Hardware Testing Guide | video | partial | `RESEARCHED` | 2026-12-14 |
+| [rbx-video-mcp](#rbx-video-mcp) | How to start coding with AI on Roblox (MCP) | video | partial | `RESEARCHED` | 2026-12-14 |
+| [rbx-video-replication](#rbx-video-replication) | How client-server architecture works on Roblox | video | partial | `RESEARCHED` | 2026-12-14 |
+| [rbx-video-geometry](#rbx-video-geometry) | How Procedural Models work on Roblox | video | partial | `RESEARCHED` | 2026-12-14 |
+| [rbx-video-discovery](#rbx-video-discovery) | Recommended for you algorithm Q&A | video | partial | `RESEARCHED` | 2026-12-14 |
+| [rbx-video-input](#rbx-video-input) | How the Input Action System works on Roblox | video | partial | `RESEARCHED` | 2026-12-14 |
+| [rbx-video-lod](#rbx-video-lod) | Manage level of detail settings on Roblox | video | partial | `RESEARCHED` | 2026-12-14 |
 
 ## gh-syphodev-roblox-ai-skills
 
@@ -1006,3 +1015,128 @@ extracted knowledge can be trusted ([standards](../docs/reference/standards.md))
 - **Cited in:** [docs/ui-ux/README.md](../docs/ui-ux/README.md), [research/audits/2026-12-13-independent-audit.md](../research/audits/2026-12-13-independent-audit.md)
 
 **Extracted knowledge.** Developers discuss optional feedback entry points. Anecdotal only. No efficacy data.
+
+## rbx-docs-cantouch
+
+- **Title:** BasePart.CanTouch
+- **URL:** <https://create.roblox.com/docs/reference/engine/classes/BasePart#CanTouch>
+- **Author:** Roblox
+- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-14
+- **Access:** partial | **Status:** `DOCUMENTED`
+- **License:** Roblox Creator Hub. Reference only.
+- **Relevant sections:** BasePart.CanTouch in the engine reference YAML
+- **Cited in:** [docs/getting-started/first-script.md](../docs/getting-started/first-script.md), [examples/beginner-coin-loop/README.md](../examples/beginner-coin-loop/README.md)
+
+**Extracted knowledge.** Disabling CanTouch disconnects existing touch handlers. Keep it enabled on a reusable pickup and gate rewards in code.
+
+## rbx-video-rain
+
+- **Title:** How to add rain to Roblox games
+- **URL:** <https://www.youtube.com/watch?v=awH9TlwM6d4>
+- **Author:** Roblox Creators
+- **Type:** video | **Published:** 2026-10-13 | **Accessed:** 2026-12-14
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Roblox Creators. Link only.
+- **Relevant sections:** Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/how-to-add-rain-to-roblox-games
+- **Verified timestamps:** 1:52
+- **Cited in:** [docs/videos.md](../docs/videos.md)
+
+**Extracted knowledge.** Use the chapter as a visual companion to Weather and feedback. The practice exercise belongs to the handbook. Playback was not reviewed.
+
+## rbx-video-devices
+
+- **Title:** Hardware Testing Guide
+- **URL:** <https://www.youtube.com/watch?v=m6zSJpk6neU>
+- **Author:** Roblox Creators
+- **Type:** video | **Published:** 2026-06-16 | **Accessed:** 2026-12-14
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Roblox Creators. Link only.
+- **Relevant sections:** Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/hardware-testing-guide
+- **Verified timestamps:** 3:29
+- **Cited in:** [docs/videos.md](../docs/videos.md)
+
+**Extracted knowledge.** Use the chapter as a visual companion to Performance on phones. The practice exercise belongs to the handbook. Playback was not reviewed.
+
+## rbx-video-mcp
+
+- **Title:** How to start coding with AI on Roblox (MCP)
+- **URL:** <https://www.youtube.com/watch?v=v8r1d80DxOY>
+- **Author:** Roblox Creators
+- **Type:** video | **Published:** 2026-06-11 | **Accessed:** 2026-12-14
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Roblox Creators. Link only.
+- **Relevant sections:** Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/how-to-start-coding-with-ai-on-roblox-mcp
+- **Verified timestamps:** 2:31
+- **Cited in:** [docs/videos.md](../docs/videos.md)
+
+**Extracted knowledge.** Use the chapter as a visual companion to AI workflows. The practice exercise belongs to the handbook. Playback was not reviewed.
+
+## rbx-video-replication
+
+- **Title:** How client-server architecture works on Roblox
+- **URL:** <https://www.youtube.com/watch?v=ougjxNrDvQo>
+- **Author:** Roblox Creators
+- **Type:** video | **Published:** 2026-03-26 | **Accessed:** 2026-12-14
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Roblox Creators. Link only.
+- **Relevant sections:** Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/how-client-server-architecture-works-on-roblox
+- **Verified timestamps:** 0:42
+- **Cited in:** [docs/videos.md](../docs/videos.md)
+
+**Extracted knowledge.** Use the chapter as a visual companion to Client and server. The practice exercise belongs to the handbook. Playback was not reviewed.
+
+## rbx-video-geometry
+
+- **Title:** How Procedural Models work on Roblox
+- **URL:** <https://www.youtube.com/watch?v=gu1iPJmyMgA>
+- **Author:** Roblox Creators
+- **Type:** video | **Published:** 2026-09-03 | **Accessed:** 2026-12-14
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Roblox Creators. Link only.
+- **Relevant sections:** Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/how-procedural-models-work-on-roblox
+- **Verified timestamps:** 3:27
+- **Cited in:** [docs/videos.md](../docs/videos.md)
+
+**Extracted knowledge.** Use the chapter as a visual companion to World building. The practice exercise belongs to the handbook. Playback was not reviewed.
+
+## rbx-video-discovery
+
+- **Title:** Recommended for you algorithm Q&A
+- **URL:** <https://www.youtube.com/watch?v=B3R1ybI3yzs>
+- **Author:** Roblox Creators
+- **Type:** video | **Published:** 2026-06-18 | **Accessed:** 2026-12-14
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Roblox Creators. Link only.
+- **Relevant sections:** Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/recommended-for-you-algorithm-q-a
+- **Verified timestamps:** 8:37
+- **Cited in:** [docs/videos.md](../docs/videos.md)
+
+**Extracted knowledge.** Use the chapter as a visual companion to Publishing. The practice exercise belongs to the handbook. Playback was not reviewed.
+
+## rbx-video-input
+
+- **Title:** How the Input Action System works on Roblox
+- **URL:** <https://www.youtube.com/watch?v=Fg-Ksoa7b-s>
+- **Author:** Roblox Creators
+- **Type:** video | **Published:** 2026-06-11 | **Accessed:** 2026-12-14
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Roblox Creators. Link only.
+- **Relevant sections:** Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/how-the-input-action-system-works-on-roblox
+- **Verified timestamps:** 2:38
+- **Cited in:** [docs/videos.md](../docs/videos.md)
+
+**Extracted knowledge.** Use the chapter as a visual companion to UI and controls. The practice exercise belongs to the handbook. Playback was not reviewed.
+
+## rbx-video-lod
+
+- **Title:** Manage level of detail settings on Roblox
+- **URL:** <https://www.youtube.com/watch?v=Wwj8EkMWFhI>
+- **Author:** Roblox Creators
+- **Type:** video | **Published:** 2025-12-11 | **Accessed:** 2026-12-14
+- **Access:** partial | **Status:** `RESEARCHED`
+- **License:** Roblox Creators. Link only.
+- **Relevant sections:** Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/manage-level-of-detail-settings-on-roblox
+- **Verified timestamps:** 1:44
+- **Cited in:** [docs/videos.md](../docs/videos.md)
+
+**Extracted knowledge.** Use the chapter as a visual companion to Asset budgets. The practice exercise belongs to the handbook. Playback was not reviewed.

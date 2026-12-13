@@ -1,11 +1,13 @@
 ---
 title: Performance and mobile optimization
 status: RESEARCHED
-updated: 2026-12-13
+updated: 2026-12-14
 sources: [android-pacing, rbx-docs-performance, rbx-docs-feature-guidance, rbx-docs-highlight, rbx-docs-mesh-specs, rbx-docs-luau-runtime, rbx-docs-unreliable-remote, rbx-creator-docs]
 ---
 
 # Performance and mobile optimization
+
+[Video exercise · A hardware frame trace (3:29)](../videos.md#a-hardware-frame-trace)
 
 Treat mobile as the primary target from the first prototype. Studio runs on a powerful machine. The device
 emulator checks layout and controls but **not** memory or frame rate, so test on real low-end hardware

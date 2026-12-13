@@ -1,11 +1,13 @@
 ---
 title: World design and procedural generation
 status: EXPERIMENTAL
-updated: 2026-12-13
+updated: 2026-12-14
 sources: [rbx-creator-docs, rbx-docs-feature-guidance]
 ---
 
 # World design and procedural generation
+
+[Video exercise · Reusable building pieces (3:27)](../videos.md#reusable-building-pieces)
 
 Generating maps in code lets a small team create replayable dungeons, islands, or obstacle courses quickly—but naive randomness creates two frustrating bugs: rooms that overlap or trap the player, and levels that feel identical after three runs.
 

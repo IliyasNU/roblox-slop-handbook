@@ -13,7 +13,7 @@ Priorities follow market evidence ([market snapshot](../publishing/market-snapsh
 
 | Phase | Current scope | Missing or unverified |
 |---|---|---|
-| 1. Foundation | Standards, source registry (71 sources), source audit, agent navigation, genre taxonomy, checks and CI | Video metadata only. Hosted CI pending |
+| 1. Foundation | Standards, [source registry](../../research/SOURCES.md), source audit, agent navigation, genre taxonomy, checks and CI | [Eight caption-based workshops](../videos.md). Playback review remains open |
 | 2. Rapid production | Handbooks: simulators, tycoons, incremental, RNG/collection, brainrot, destruction. Game juice, UI/UX, assets, Blender, economy (with a working simulator), AI workflows | [Studio scenes](../../examples/star-lab/README.md) need real-device profiling; third-party AI asset tools not evaluated |
 | 3. Broader genres | Taxonomy entries for 19 more genres and formats | Full handbooks: survival (next; 13.5% of players), horror, tower defense, obby, fighting, shooters, RPG, sandbox, racing |
 | 4. Infrastructure | 17 modules, 14 specs, 12 skills, templates | [Local checks and Studio](../../research/audits/2026-12-13-independent-audit.md) need hosted CI and two-client coverage |

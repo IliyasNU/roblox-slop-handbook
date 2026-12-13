@@ -27,6 +27,10 @@ Use this page as the map to `docs/`. You do not need to read it from top to bott
 - [Genre handbooks](genres/README.md) — five-axis game classification, six full genre handbooks, and 19+ taxonomy outlines
 - [Case studies](case-studies/README.md) — real build write-ups (starting with the planned *Catch a Storm!* study)
 
+## Video workshops
+
+[Eight short exercises](videos.md) pair chapters from Roblox Creators with tasks you can check in your own place.
+
 ## Reference and contributing
 
 - [Glossary](reference/glossary.md) — plain-English Roblox and Luau terms

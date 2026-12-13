@@ -1,11 +1,13 @@
 ---
 title: Game juice, game feel, VFX and SFX
 status: RESEARCHED
-updated: 2026-12-13
+updated: 2026-12-14
 sources: [rbx-comfort, gdc-2012-juice-it-or-lose-it, indigo-2013-art-of-screenshake, gdc-2016-eiserloh-cameras, bevy-screen-shake-example, w3c-wcag22-flashes, rbx-docs-guiservice, rbx-docs-particle-emitters, rbx-docs-highlight, rbx-docs-feature-guidance, rbx-creator-docs]
 ---
 
 # Game juice, game feel, VFX and SFX
+
+[Video exercise · Rain that reads clearly (1:52)](../videos.md#rain-that-reads-clearly)
 
 **Juice** is feedback beyond what the rules need: motion, particles, sound, camera and UI reactions that
 make an action feel strong. The classic demonstrations take a plain game and layer small effects until it feels

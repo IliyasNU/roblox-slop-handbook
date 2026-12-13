@@ -1,11 +1,21 @@
 ---
 title: UI/UX and visual design for Roblox games
 status: RESEARCHED
-updated: 2026-12-13
+updated: 2026-12-14
 sources: [garden-ui, egg-ui, cube-up, feedback-thread, rbx-docs-screengui, rbx-docs-guiservice, rbx-docs-feature-guidance, rbx-docs-thumbnails, w3c-wcag22-contrast, rbx-docs-discovery, rbx-creator-docs]
 ---
 
 # UI/UX and visual design
+
+[Video exercise · One action on two devices (2:38)](../videos.md#one-action-on-two-devices)
+
+## Check the same controls in two shapes
+
+<img src="../../examples/star-lab/screens/tall.jpg" width="22%" alt="Star Lab in portrait with the counter and motion switch above the collect button">
+<img src="../../examples/star-lab/screens/wide-pulse-safe.jpg" width="74%" alt="Landscape Star Lab during a reward pulse, showing space between the counter and the motion switch">
+
+In [Star Lab](../../examples/star-lab/README.md#captured-evidence), watch the gap between the counter and the motion switch as the number grows. Pause at the largest scale. A layout can fit at rest and overlap during a pulse. Repeat with your longest translated label. These emulator captures omit live character controls, so repeat the check in a playable place before release.
+
 
 Roblox game UI is **not** a web dashboard. It needs to feel chunky, playful, high-contrast, and effortless to tap on a 6-inch phone held sideways. Two mistakes show up constantly in beginner and AI-generated interfaces: flat gray "admin panel" boxes, and cramped desktop layouts whose buttons are impossible to hit with a thumb.
 

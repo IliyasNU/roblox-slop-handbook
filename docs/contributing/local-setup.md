@@ -1,7 +1,7 @@
 ---
 title: Local development setup
 status: NAVIGATION
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Local setup
@@ -72,6 +72,18 @@ python3 scripts/build_playground.py
 This generates a disposable `build/HandbookLab.rbxlx` file that you can open directly in Roblox Studio. See [Star Lab](../../examples/star-lab/README.md) for the step-by-step verification checklist.
 
 > **Windows non-ASCII path note:** If your checkout path contains non-ASCII characters (for example Cyrillic usernames), some Luau CLI / `luau-lsp` builds fail to resolve relative imports. Map the parent directory temporarily with `subst H: (Resolve-Path '..').Path`, run the Luau commands from `H:\roblox-slop-handbook`, and remove the mapping afterward with `subst H: /D`.
+
+## Check both coin builds
+
+Once `build` exists, run the same checks as CI from the repository root.
+
+```bash
+rojo build examples/beginner-coin-loop/default.project.json -o build/CoinScripts.rbxlx
+rojo build examples/beginner-coin-loop/play.project.json -o build/BeginnerCoinLoop.rbxlx
+python3 scripts/check_coin_build.py
+```
+
+The checker compares both embedded scripts to their source files and checks the standalone spawn, coin and floor. Open the standalone place and [test two pickups](../../examples/beginner-coin-loop/README.md#two-pickup-check) to verify runtime behavior.
 
 ## Optional prose linting (Vale)
 

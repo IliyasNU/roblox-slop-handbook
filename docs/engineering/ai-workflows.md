@@ -1,11 +1,13 @@
 ---
 title: AI-assisted development workflows
 status: RESEARCHED
-updated: 2026-12-13
+updated: 2026-12-14
 sources: [rbx-docs-studio-mcp, rbx-docs-coding-harness, rbx-docs-assistant-skills, rbx-docs-luau-runtime, rbx-docs-ai-build, rbx-docs-security, gh-syphodev-roblox-ai-skills, gh-ishsharm0-roblox-gamesmith, gh-jestermaxdelta-roblox-building-skill]
 ---
 
 # AI-assisted development workflows
+
+[Video exercise · Connect Studio to an assistant (2:31)](../videos.md#connect-studio-to-an-assistant)
 
 If you use a coding agent (Claude Code, Codex, Gemini CLI, Cursor, or another MCP client) to help build a Roblox game, this guide shows how to connect it safely to Studio and keep generated code honest. **Beginners learning Studio for the first time can skip this page** and start with [Getting started](../getting-started/README.md).
 

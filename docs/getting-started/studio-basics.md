@@ -32,11 +32,12 @@ Almost everything you do in Studio happens across three panels. If any of them i
 
 1. In the **Home** tab, click **Part** (or click the small arrow next to **Part** and choose **Cylinder**).
 2. In **Explorer**, expand **Workspace**, find the new `Part`, right-click it, choose **Rename**, and name it `Coin`.
-3. Select `Coin` in **Explorer**, then look at **Properties** and change these four settings:
+3. Select `Coin` in **Explorer**, then look at **Properties** and check these five settings:
    - **BrickColor** (or **Color**): pick bright yellow.
    - **Material**: set to `Neon` or `SmoothPlastic`.
    - **Anchored**: check the box (`true`) so gravity does not knock it over.
    - **CanCollide**: uncheck the box (`false`) so players can walk right through it later.
+   - **CanTouch** should stay checked (`true`) for the pickup script.
 4. Use the **Move** tool in the **Home** tab to lift `Coin` a few studs off the floor near the spawn pad.
 
 ## Press Play and check the result

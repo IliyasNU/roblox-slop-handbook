@@ -1,7 +1,7 @@
 ---
 title: Roblox Slop Handbook
 status: NAVIGATION
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Roblox Slop Handbook
@@ -9,12 +9,10 @@ updated: 2026-12-13
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-  <img alt="Roblox Slop Handbook — The name is a joke. The standards are not. Open-source Roblox development guides, examples, and typed Luau modules." src="docs/assets/banner-light.svg" width="960">
+  <img alt="Roblox Slop Handbook — Three platforms leading to a gold coin. Studio, Luau and game design." src="docs/assets/banner-light.svg" width="960">
 </picture>
 
-> **The name is a joke. The standards are not.**
-
-Roblox Slop Handbook is a free, open-source guide to making Roblox games.
+**[Run a playable example](examples/beginner-coin-loop/README.md#run-the-finished-place)** · [See what we tested](docs/reference/verification.md) · [Check recent changes](CHANGELOG.md)
 
 If you are opening Roblox Studio for the first time, we will help you build something small and understand how it works—without needing Git, Rojo, or external tools. If you have already built a few games, you can skip the basics and jump straight to engineering guides, reusable Luau modules, runnable examples, and genre handbooks.
 
@@ -23,6 +21,7 @@ You do not need to adopt every tool or pattern in this repository. Take what hel
 [Start learning](docs/getting-started/README.md) ·
 [Learning paths](docs/learning-paths/README.md) ·
 [Working examples](examples/README.md) ·
+[Video workshops](docs/videos.md) ·
 [Browse topics](docs/README.md) ·
 [Reusable modules](modules/README.md) ·
 [Contribute](.github/CONTRIBUTING.md) ·
@@ -36,7 +35,9 @@ You do not need to adopt every tool or pattern in this repository. Take what hel
 
 Start with **[Getting started](docs/getting-started/README.md)**, then build **[Your first Roblox game](docs/learning-paths/first-roblox-game.md)**.
 
-You will learn Explorer, Properties, Output, your first Luau script, and the difference between client and server—all inside Roblox Studio.
+<img src="examples/beginner-coin-loop/screens/start.jpg" width="540" alt="Beginner Coin Loop in Studio. Follow the mint tiles to collect a gold coin.">
+
+*Your first goal is to make the coin disappear, return, and count twice. [Follow the lesson](docs/learning-paths/first-roblox-game.md) or [watch the client and server chapter](docs/videos.md#who-owns-the-coin-count).*
 
 ### I can script, but I want to ship a real multiplayer or progression game
 
@@ -83,7 +84,7 @@ Agents should start at [`AGENTS.md`](AGENTS.md) (or [`CLAUDE.md`](CLAUDE.md) for
 
 Runnable projects live in [`examples/`](examples/README.md) so you can open, tweak, and break working code without untangling the rest of the repository:
 
-- **[Beginner Coin Loop](examples/beginner-coin-loop/README.md)** — minimal Studio-first (or Rojo) coin pickup, `leaderstats`, and HUD counter (`EXPERIMENTAL`, static review only).
+- **[Beginner Coin Loop](examples/beginner-coin-loop/README.md)** — walk through a coin twice and compare the server balance with the HUD. [See the Studio test](examples/beginner-coin-loop/README.md#what-we-verified).
 - **[Star Lab](examples/star-lab/README.md)** — disposable Studio place that runs all 89 module unit specs plus an interactive reward HUD and feedback scene (`EXPERIMENTAL`, single-client Studio + phone emulator captures).
 - **[Economy Simulator](examples/economy-simulator/README.md)** — zero-dependency Python CLI that simulates upgrade progression and flags dead walls (`EXPERIMENTAL`, CLI smoke-tested).
 
@@ -137,7 +138,7 @@ This handbook is actively developed and tries never to hide uncertainty. Passing
 | Market snapshot | `RESEARCHED` | Dated Nov–Dec 2026 tracker and press reports | Needs refresh before new commercial bets |
 | 17 Luau modules | `EXPERIMENTAL` | StyLua, Selene, strict `luau-lsp`, 89 unit tests (Lune, Luau CLI, Studio server), single-client Star Lab probes | Multiplayer contention, live DataStore failure drills, physical phones, audio, gamepads |
 | Star Lab (`examples/star-lab/`) | `EXPERIMENTAL` | Single-client Studio Play + desktop & phone emulator screenshots | Physical devices, live character touch controls, multiplayer |
-| Beginner Coin Loop | `EXPERIMENTAL` | Static review only | Needs Studio Play verification and CI Luau pass |
+| Beginner Coin Loop | `TESTED` | Test: [two pickups](examples/beginner-coin-loop/README.md#what-we-verified), one Studio client, 2026-12-14 | Multiplayer, phones, live sync |
 
 Read the full policy in [Verification and evidence](docs/reference/verification.md), inspect the canonical record in [`research/verification.toml`](research/verification.toml), or read the historical technical audit in [`research/audits/2026-12-13-independent-audit.md`](research/audits/2026-12-13-independent-audit.md).
 

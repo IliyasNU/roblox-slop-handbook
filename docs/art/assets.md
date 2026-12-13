@@ -1,11 +1,13 @@
 ---
 title: Assets, art pipelines and art direction
 status: RESEARCHED
-updated: 2026-12-13
+updated: 2026-12-14
 sources: [kenney-license, rbx-docs-assistant-guide, rbx-docs-studio-mcp, rbx-docs-mesh-specs, rbx-docs-feature-guidance, gh-ishsharm0-roblox-gamesmith, gh-syphodev-roblox-ai-skills]
 ---
 
 # Assets, art pipelines and art direction
+
+[Video exercise · What can disappear at a distance? (1:44)](../videos.md#what-can-disappear-at-a-distance)
 
 How to get good-looking, legally usable, performant assets fast. Blender specifics are in
 [blender/](blender.md).

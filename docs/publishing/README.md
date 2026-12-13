@@ -1,10 +1,12 @@
 ---
 title: Publishing, monetization, and market context
 status: NAVIGATION
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Publishing and market
+
+[Video exercise · Read a discovery change (8:37)](../videos.md#read-a-discovery-change)
 
 Practical guidance for shipping a Roblox experience responsibly—policy-safe monetization, event analytics, and dated market context.
 

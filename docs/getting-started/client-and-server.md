@@ -1,10 +1,31 @@
 ---
 title: Client and server explained
 status: EXPERIMENTAL
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Client and server
+
+[Video exercise · Who owns the coin count? (0:42)](../videos.md#who-owns-the-coin-count)
+
+## Trace one pickup
+
+```mermaid
+sequenceDiagram
+    participant A as Your character
+    participant S as CoinService (server)
+    participant H as CoinHud (client)
+    A->>S: Touch the coin
+    S->>S: Check player and availability
+    S->>S: Lock pickup, add 1 and hide coin
+    S-->>H: Coins value replicates
+    H->>H: Redraw the counter
+    Note over S: Wait three seconds
+    S->>S: Show coin and allow another pickup
+```
+
+Follow [the example scripts](../../examples/beginner-coin-loop/README.md) from top to bottom. The server awards the coin. The client displays the new balance. A second foot touching the coin during the wait earns nothing.
+
 
 Every Roblox experience runs on two kinds of machines at the same time:
 

@@ -200,6 +200,20 @@ def check_readme_catalogue() -> None:
         error("README.md", f"final H2 section must be 'Genre catalogue', found '{h2s[-1]}'")
 
 
+def dated_studio_result(record: str) -> bool:
+    """Require a real ISO calendar date followed by a description of the run."""
+    from datetime import date
+
+    stamp, _, description = record.strip().partition(" ")
+    if not DATE_RE.fullmatch(stamp) or not description.strip():
+        return False
+    try:
+        date.fromisoformat(stamp)
+    except ValueError:
+        return False
+    return True
+
+
 def check_verification_record() -> None:
     """Validate research/verification.toml covers every module and valid paths/statuses."""
     record_path = ROOT / "research" / "verification.toml"
@@ -224,8 +238,8 @@ def check_verification_record() -> None:
         target = (ROOT / rel_path).resolve()
         if not rel_path or not target.is_relative_to(ROOT) or not target.exists():
             error(where, f"missing path '{rel_path}'")
-        if status == "TESTED" and not DATE_RE.search(str(item.get("studio_single_client", ""))):
-            error(where, "TESTED status requires a dated Studio verification record")
+        if status == "TESTED" and not dated_studio_result(str(item.get("studio_single_client", ""))):
+            error(where, "TESTED requires studio_single_client starting with YYYY-MM-DD followed by the run details")
         if item.get("kind") == "module":
             recorded_modules.add(rel_path)
 

@@ -1,10 +1,16 @@
 ---
 title: Changelog
 status: NAVIGATION
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Changelog
+
+## 2026-12-14 · Playable examples and video workshops
+
+- Fixed repeat pickups and updated the [first script](docs/getting-started/first-script.md). Verified the [standalone place](examples/beginner-coin-loop/README.md#what-we-verified) in Studio.
+- Added a diagram of the server and HUD, two Studio captures and [eight caption-linked video exercises](docs/videos.md).
+- Added build checks for both coin projects and a downloadable Studio bundle in CI. See the [current verification record](docs/reference/verification.md) for coverage since the redesign.
 
 ## 0.4.0: 2026-12-13 (human-first repository redesign)
 

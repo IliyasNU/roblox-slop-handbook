@@ -38,3 +38,19 @@ jobs:
         run: ./scripts/check-luau.sh
       - name: Build local validation place
         run: python3 scripts/build_playground.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build both beginner projects
+        run: |
+          rojo build examples/beginner-coin-loop/default.project.json -o build/CoinScripts.rbxlx
+          rojo build examples/beginner-coin-loop/play.project.json -o build/BeginnerCoinLoop.rbxlx
+          python3 scripts/check_coin_build.py
+      - name: Share playable Studio examples
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-examples
+          if-no-files-found: error
+          path: |
+            build/HandbookLab.rbxlx
+            build/BeginnerCoinLoop.rbxlx

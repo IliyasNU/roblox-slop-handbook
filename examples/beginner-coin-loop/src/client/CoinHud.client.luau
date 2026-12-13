@@ -2,7 +2,7 @@
 --[=[
 	CoinHud (Beginner Coin Loop example)
 	Client LocalScript: displays the local player's server-owned leaderstats.Coins value.
-	Status: EXPERIMENTAL (static review only; not yet run in Studio or Luau CI).
+	See the example README for the playtest procedure and scope.
 ]=]
 
 local Players = game:GetService("Players")

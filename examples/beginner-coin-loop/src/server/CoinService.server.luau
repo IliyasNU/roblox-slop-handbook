@@ -3,7 +3,7 @@
 	CoinService (Beginner Coin Loop example)
 	Server script: creates leaderstats.Coins for each player and awards coins when
 	a player touches Workspace.Coin.
-	Status: EXPERIMENTAL (static review only; not yet run in Studio or Luau CI).
+	See the example README for the playtest procedure and scope.
 ]=]
 
 local Players = game:GetService("Players")
@@ -34,6 +34,10 @@ if not coinObject:IsA("BasePart") then
 end
 
 local coin = coinObject :: BasePart
+if not coin.CanTouch then
+	warn("BeginnerCoinLoop: enable CanTouch on Workspace.Coin.")
+	return
+end
 local isAvailable = true
 
 coin.Touched:Connect(function(hit: BasePart)
@@ -65,10 +69,9 @@ coin.Touched:Connect(function(hit: BasePart)
 	isAvailable = false
 	coins.Value += COIN_REWARD
 
+	-- Keep CanTouch enabled so this connection survives the cooldown.
 	coin.Transparency = 1
-	coin.CanTouch = false
 	task.wait(RESPAWN_SECONDS)
 	coin.Transparency = 0
-	coin.CanTouch = true
 	isAvailable = true
 end)
