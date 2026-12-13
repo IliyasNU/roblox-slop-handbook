@@ -8,7 +8,7 @@
 		machine:GetState(): string
 		machine:Can(target: string): boolean
 		machine:Transition(target: string, ...: any): (boolean, string?)  -- false + reason if refused
-		machine:Update(dt: number)               -- calls the current state's update(dt, machine)
+		machine:Update(dt: number)               -- calls the current state's update(machine, dt)
 		machine:OnChanged(handler: (to: string, from: string) -> ()): () -> ()  -- returns an unsubscribe function
 	DEFINITION
 		{
@@ -30,7 +30,7 @@
 	           false and a reason ("unknown state", "not allowed", "guard refused").
 	LIMITS     No hierarchical states and no timers; drive timeouts from Update.
 	GENRES     party rounds, horror AI, bosses, tower defense waves, UI flows
-	VERIFIED   EXPERIMENTAL: static review only; tests/StateMachine.spec.luau written, not yet executed.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local StateMachine = {}
@@ -60,7 +60,10 @@ export type StateMachine = typeof(setmetatable({} :: Fields, StateMachine))
 
 function StateMachine.new(definition: Definition): StateMachine
 	assert(type(definition) == "table", "StateMachine.new expects a definition table")
-	assert(definition.states[definition.initial] ~= nil, "initial state is not defined: " .. tostring(definition.initial))
+	assert(
+		definition.states[definition.initial] ~= nil,
+		"initial state is not defined: " .. tostring(definition.initial)
+	)
 	if definition.transitions then
 		for from, targets in definition.transitions do
 			assert(from == "*" or definition.states[from] ~= nil, "transitions reference unknown state: " .. from)
@@ -113,11 +116,7 @@ function StateMachine.Can(self: StateMachine, target: string): boolean
 	return ok
 end
 
-function StateMachine.Transition(self: StateMachine, target: string, ...: any): (boolean, string?)
-	if self._busy then
-		table.insert(self._queue, table.pack(target, ...))
-		return true, "queued"
-	end
+local function perform(self: StateMachine, target: string, ...: any): (boolean, string?)
 	local ok, reason = allowed(self, target)
 	if not ok then
 		return false, reason
@@ -127,7 +126,6 @@ function StateMachine.Transition(self: StateMachine, target: string, ...: any): 
 		return false, "guard refused"
 	end
 
-	self._busy = true
 	local from = self._state
 	local fromDef = definition.states[from]
 	if fromDef.exit then
@@ -141,14 +139,35 @@ function StateMachine.Transition(self: StateMachine, target: string, ...: any): 
 	for _, listener in table.clone(self._listeners) do
 		listener(target, from)
 	end
-	self._busy = false
-
-	-- Run transitions requested during callbacks, in order.
-	while #self._queue > 0 do
-		local nextRequest: any = table.remove(self._queue, 1)
-		self:Transition(table.unpack(nextRequest, 1, nextRequest.n))
-	end
 	return true, nil
+end
+
+local function drain(self: StateMachine, target: string, ...: any): (boolean, string?)
+	local accepted, reason = perform(self, target, ...)
+	local remaining = 128
+	while #self._queue > 0 do
+		assert(remaining > 0, "transition cycle")
+		remaining -= 1
+		local request: any = table.remove(self._queue, 1)
+		perform(self, table.unpack(request, 1, request.n))
+	end
+	return accepted, reason
+end
+
+function StateMachine.Transition(self: StateMachine, target: string, ...: any): (boolean, string?)
+	if self._busy then
+		table.insert(self._queue, table.pack(target, ...))
+		return true, "queued"
+	end
+	self._busy = true
+	local ran, accepted, reason = pcall(drain, self, target, ...)
+	self._busy = false
+	table.clear(self._queue)
+	-- enter/listener errors leave the selected state in place. Side effects cannot be undone.
+	if not ran then
+		error(accepted, 0)
+	end
+	return accepted, reason
 end
 
 function StateMachine.Update(self: StateMachine, dt: number)

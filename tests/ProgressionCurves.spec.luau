@@ -34,7 +34,8 @@ return function(t: any)
 			for _, growth in { 1, 1.07, 1.15, 1.5 } do
 				for owned = 0, 30, 6 do
 					for _, money in { 0, 1, 24.99, 25, 100, 1234.5, 98765, 1e7 } do
-						t.expect(Curves.maxAffordable(25, growth, owned, money)).toBe(bruteMax(25, growth, owned, money))
+						t.expect(Curves.maxAffordable(25, growth, owned, money))
+							.toBe(bruteMax(25, growth, owned, money))
 					end
 				end
 			end
@@ -45,8 +46,18 @@ return function(t: any)
 			t.expect(Curves.polynomial(25, 2, 1)).toBe(100)
 			t.expect(Curves.logarithmic(1, 0)).toBe(0)
 			local segments = {
-				{ fromLevel = 0, curve = function(x) return x end },
-				{ fromLevel = 10, curve = function(x) return 100 + x * 10 end },
+				{
+					fromLevel = 0,
+					curve = function(x)
+						return x
+					end,
+				},
+				{
+					fromLevel = 10,
+					curve = function(x)
+						return 100 + x * 10
+					end,
+				},
 			}
 			t.expect(Curves.piecewise(segments, 5)).toBe(5)
 			t.expect(Curves.piecewise(segments, 12)).toBe(120)
@@ -59,9 +70,15 @@ return function(t: any)
 			t.expect(Curves.timeToAfford(100, 40, 0)).toBe(math.huge)
 		end)
 		t.it("rejects invalid arguments", function()
-			t.expect(function() Curves.exponential(25, 0.9, 1) end).toThrow()
-			t.expect(function() Curves.linear(1, 1, -1) end).toThrow()
-			t.expect(function() Curves.geometricTotal(1, 1.1, 0.5, 1) end).toThrow()
+			t.expect(function()
+				Curves.exponential(25, 0.9, 1)
+			end).toThrow()
+			t.expect(function()
+				Curves.linear(1, 1, -1)
+			end).toThrow()
+			t.expect(function()
+				Curves.geometricTotal(1, 1.1, 0.5, 1)
+			end).toThrow()
 		end)
 	end)
 end

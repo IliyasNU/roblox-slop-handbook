@@ -25,7 +25,7 @@
 	ERRORS     Duration must be a finite number >= 0 (raises otherwise).
 	LIMITS     Uses the server clock you pass in. Never trust client timestamps.
 	GENRES     fighting, shooters, RPG abilities, tools in simulators, interaction spam protection
-	VERIFIED   EXPERIMENTAL: static review only; tests/Cooldowns.spec.luau written, not yet executed.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local Cooldowns = {}
@@ -60,8 +60,10 @@ function Cooldowns.Ready(self: Cooldowns, key: any): boolean
 end
 
 function Cooldowns.Trigger(self: Cooldowns, key: any, duration: number): boolean
-	assert(type(duration) == "number" and duration == duration and duration >= 0 and duration ~= math.huge,
-		"duration must be a finite number >= 0")
+	assert(
+		type(duration) == "number" and duration == duration and duration >= 0 and duration ~= math.huge,
+		"duration must be a finite number >= 0"
+	)
 	if not self:Ready(key) then
 		return false
 	end

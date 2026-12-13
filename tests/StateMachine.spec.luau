@@ -5,8 +5,19 @@ local function roundMachine(log: { string })
 	return StateMachine.new({
 		initial = "Lobby",
 		states = {
-			Lobby = { enter = function() table.insert(log, "enter Lobby") end, exit = function() table.insert(log, "exit Lobby") end },
-			Round = { enter = function(_, map) table.insert(log, "enter Round " .. tostring(map)) end },
+			Lobby = {
+				enter = function()
+					table.insert(log, "enter Lobby")
+				end,
+				exit = function()
+					table.insert(log, "exit Lobby")
+				end,
+			},
+			Round = {
+				enter = function(_, map)
+					table.insert(log, "enter Round " .. tostring(map))
+				end,
+			},
 			Results = {},
 		},
 		transitions = { Lobby = { "Round" }, Round = { "Results" }, Results = { "Lobby" } },
@@ -38,7 +49,11 @@ return function(t: any)
 				initial = "A",
 				states = {
 					A = {},
-					B = { enter = function(m) m:Transition("C") end },
+					B = {
+						enter = function(m)
+							m:Transition("C")
+						end,
+					},
 					C = {},
 				},
 			})
@@ -51,9 +66,13 @@ return function(t: any)
 			local machine = StateMachine.new({
 				initial = "Idle",
 				states = { Idle = {}, Chase = {} },
-				guard = function() return allow end,
+				guard = function()
+					return allow
+				end,
 			})
-			machine:OnChanged(function(to, from) table.insert(changes, from .. "->" .. to) end)
+			machine:OnChanged(function(to, from)
+				table.insert(changes, from .. "->" .. to)
+			end)
 			t.expect((machine:Transition("Chase"))).toBe(false)
 			allow = true
 			t.expect((machine:Transition("Chase"))).toBe(true)

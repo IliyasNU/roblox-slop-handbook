@@ -15,14 +15,13 @@
 		local life = Cleanup.new()
 		life:Connect(player.CharacterAdded, onCharacter)
 		life:Add(effectPart)
-		Players.PlayerRemoving:Connect(function(p) if p == player then life:Destroy() end end)
+		life:Connect(Players.PlayerRemoving, function(p) if p == player then life:Destroy() end end)
 	BEHAVIOR   Items are released in reverse order of addition. Errors while releasing one item are
 	           caught (pcall) and reported with warn(), so one bad item never blocks the rest.
 	ERRORS     Add() on a destroyed Cleanup or with an unsupported type raises an error (programmer error).
 	LIMITS     Threads are cancelled with task.cancel when available, otherwise coroutine.close.
 	GENRES     all
-	VERIFIED   EXPERIMENTAL: static review only; tests/Cleanup.spec.luau covers functions, threads and tables
-	           (written, not yet executed). Roblox types need a Studio test.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local Cleanup = {}
@@ -82,6 +81,7 @@ function Cleanup.Add(self: Cleanup, item: any): any
 end
 
 function Cleanup.Connect(self: Cleanup, signal: any, handler: (...any) -> ()): any
+	assert(not self._destroyed, "Cleanup:Connect after Destroy")
 	local connection = signal:Connect(handler)
 	self:Add(connection)
 	return connection
@@ -91,7 +91,10 @@ function Cleanup.Clean(self: Cleanup)
 	local items = self._items
 	self._items = {}
 	for index = #items, 1, -1 do
-		local ok, err = pcall(release, items[index])
+		local ok, err = pcall(function()
+			release(items[index])
+			return true
+		end)
 		if not ok then
 			local report: any = warn or print -- warn is a Roblox global
 			report("[Cleanup] failed to release an item: " .. tostring(err))
@@ -100,8 +103,8 @@ function Cleanup.Clean(self: Cleanup)
 end
 
 function Cleanup.Destroy(self: Cleanup)
-	self:Clean()
 	self._destroyed = true
+	self:Clean()
 end
 
 return Cleanup

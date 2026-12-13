@@ -31,8 +31,7 @@
 	LIMITS     Roll on the server. Paid random items additionally need PolicyService checks
 	           (see monetization/README.md).
 	GENRES     RNG and collection, simulators, tower defense units, loot in RPGs, procedural generation
-	VERIFIED   EXPERIMENTAL: static review only; tests/WeightedRandom.spec.luau (including a seeded
-	           frequency check) written, not yet executed.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local WeightedRandom = {}
@@ -78,9 +77,13 @@ function WeightedRandom.new(entries: { Entry }, options: Options?): WeightedTabl
 		seen[entry.id] = true
 		assert(isFinitePositive(entry.weight), "entry " .. entry.id .. " needs a finite positive weight")
 	end
+	local snapshots: { Entry } = {}
+	for _, e in entries do
+		table.insert(snapshots, table.clone(e))
+	end
 	local opts: Options = options or {}
 	local fields: Fields = {
-		_entries = table.clone(entries),
+		_entries = snapshots,
 		_rng = opts.rng or defaultRng(),
 		_maxLuck = opts.maxLuckMultiplier or 10,
 	}
@@ -104,7 +107,7 @@ local function pick(self: WeightedTable, candidates: { Entry }, luck: Luck?): En
 	for _, entry in candidates do
 		total += effectiveWeight(self, entry, luck)
 	end
-	assert(total > 0, "no positive weight to roll")
+	assert(total > 0 and total < math.huge, "no positive weight to roll")
 	local target = self._rng() * total
 	local cumulative = 0
 	local lastPositive: Entry? = nil
@@ -114,12 +117,12 @@ local function pick(self: WeightedTable, candidates: { Entry }, luck: Luck?): En
 			lastPositive = entry
 			cumulative += weight
 			if target < cumulative then
-				return entry
+				return table.clone(entry)
 			end
 		end
 	end
 	-- Only reachable when rng() returned 1 or float rounding left target at the total.
-	return lastPositive :: Entry
+	return table.clone(lastPositive :: Entry)
 end
 
 function WeightedRandom.Odds(self: WeightedTable, luck: Luck?): { Odd }
@@ -127,6 +130,7 @@ function WeightedRandom.Odds(self: WeightedTable, luck: Luck?): { Odd }
 	for _, entry in self._entries do
 		total += effectiveWeight(self, entry, luck)
 	end
+	assert(total > 0 and total < math.huge, "invalid total weight")
 	local result: { Odd } = {}
 	for _, entry in self._entries do
 		table.insert(result, {
@@ -142,7 +146,12 @@ function WeightedRandom.Roll(self: WeightedTable, luck: Luck?): Entry
 	return pick(self, self._entries, luck)
 end
 
-function WeightedRandom.RollWithPity(self: WeightedTable, state: PityState, rule: PityRule, luck: Luck?): (Entry, boolean)
+function WeightedRandom.RollWithPity(
+	self: WeightedTable,
+	state: PityState,
+	rule: PityRule,
+	luck: Luck?
+): (Entry, boolean)
 	assert(rule.threshold >= 1, "pity threshold must be >= 1")
 	if state.counter >= rule.threshold - 1 then
 		local eligible: { Entry } = {}
@@ -152,8 +161,9 @@ function WeightedRandom.RollWithPity(self: WeightedTable, state: PityState, rule
 			end
 		end
 		assert(#eligible > 0, "pity rule has no eligible entries at minTier " .. rule.minTier)
+		local guaranteed = pick(self, eligible, luck)
 		state.counter = 0
-		return pick(self, eligible, luck), true
+		return guaranteed, true
 	end
 	local entry = pick(self, self._entries, luck)
 	if (entry.tier or 1) >= rule.minTier then

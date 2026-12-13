@@ -26,13 +26,12 @@
 		end)
 	BEHAVIOR   Rejects calls with more arguments than declared. Rejected calls never reach the handler;
 	           onReject (if given) receives the player and the reason for logging. Rate buckets are per
-	           player and per connected remote, and are dropped when the player leaves.
+	           player and per connected remote, and are reclaimed once the Player is unreachable.
 	ERRORS     A spec without args raises at connect time.
 	LIMITS     Validates shape and range, not game rules (ownership, price, distance). Keep those checks
 	           in the handler. Prefer primitive arguments; tables from clients are not supported here.
 	GENRES     every networked game
-	VERIFIED   EXPERIMENTAL: static review only; tests/RemoteGuard.spec.luau covers the pure validators
-	           (written, not yet executed). connect() needs a Studio test.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local RemoteGuard = {}
@@ -51,7 +50,7 @@ end
 local t = {}
 
 function t.number(options: { min: number?, max: number?, integer: boolean? }?): Validator
-	local opts = options or {}
+	local opts: { min: number?, max: number?, integer: boolean? } = options or {}
 	return function(value: any): (boolean, string?)
 		if type(value) ~= "number" then
 			return false, "expected number"
@@ -73,7 +72,7 @@ function t.number(options: { min: number?, max: number?, integer: boolean? }?): 
 end
 
 function t.string(options: { minLength: number?, maxLength: number?, pattern: string? }?): Validator
-	local opts = options or {}
+	local opts: { minLength: number?, maxLength: number?, pattern: string? } = options or {}
 	local maxLength = opts.maxLength or 200
 	return function(value: any): (boolean, string?)
 		if type(value) ~= "string" then
@@ -140,7 +139,7 @@ function t.instanceOf(className: string, ancestor: any?): Validator
 end
 
 function t.vector3(options: { maxMagnitude: number? }?): Validator
-	local opts = options or {}
+	local opts: { maxMagnitude: number? } = options or {}
 	return function(value: any): (boolean, string?)
 		if typeof(value) ~= "Vector3" then
 			return false, "expected Vector3"
@@ -174,8 +173,9 @@ end
 
 function RemoteGuard.connect(remote: any, spec: Spec, handler: (player: any, ...any) -> ()): any
 	assert(type(spec) == "table" and type(spec.args) == "table", "RemoteGuard.connect needs spec.args")
-	local Players = game:GetService("Players")
-	local buckets: { [number]: { tokens: number, updatedAt: number } } = {}
+	-- Weak keys tie buckets to Player lifetime without a second event subscription.
+	local buckets: { [Player]: { tokens: number, updatedAt: number } } = {}
+	setmetatable(buckets, { __mode = "k" })
 	local rate = spec.rate
 
 	local function allow(player: any): boolean
@@ -183,10 +183,10 @@ function RemoteGuard.connect(remote: any, spec: Spec, handler: (player: any, ...
 			return true
 		end
 		local now = os.clock()
-		local bucket = buckets[player.UserId]
+		local bucket = buckets[player]
 		if bucket == nil then
 			bucket = { tokens = rate.capacity, updatedAt = now }
-			buckets[player.UserId] = bucket
+			buckets[player] = bucket
 		end
 		bucket.tokens = math.min(rate.capacity, bucket.tokens + (now - bucket.updatedAt) * rate.refillPerSecond)
 		bucket.updatedAt = now
@@ -202,10 +202,6 @@ function RemoteGuard.connect(remote: any, spec: Spec, handler: (player: any, ...
 			spec.onReject(player, reason)
 		end
 	end
-
-	Players.PlayerRemoving:Connect(function(player)
-		buckets[player.UserId] = nil
-	end)
 
 	return remote.OnServerEvent:Connect(function(player, ...)
 		if not allow(player) then

@@ -5,6 +5,7 @@
 local Runner = require("./TestRunner")
 
 local specs = {
+	require("./Contracts.spec"),
 	require("./Signal.spec"),
 	require("./Cleanup.spec"),
 	require("./StateMachine.spec"),

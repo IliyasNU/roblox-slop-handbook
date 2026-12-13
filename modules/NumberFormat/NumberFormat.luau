@@ -16,15 +16,34 @@
 	ERRORS     none; non-number input raises (programmer error)
 	LIMITS     Short-scale English suffixes. Localize the suffix table if needed.
 	GENRES     simulators, tycoons, incremental, RPG damage numbers
-	VERIFIED   EXPERIMENTAL: static review only; tests/NumberFormat.spec.luau covers boundaries
-	           (written, not yet executed).
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local NumberFormat = {}
 
 NumberFormat.SUFFIXES = {
-	"", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No",
-	"De", "UDe", "DDe", "TDe", "QaDe", "QiDe", "SxDe", "SpDe", "OcDe", "NoDe", "Vg",
+	"",
+	"K",
+	"M",
+	"B",
+	"T",
+	"Qa",
+	"Qi",
+	"Sx",
+	"Sp",
+	"Oc",
+	"No",
+	"De",
+	"UDe",
+	"DDe",
+	"TDe",
+	"QaDe",
+	"QiDe",
+	"SxDe",
+	"SpDe",
+	"OcDe",
+	"NoDe",
+	"Vg",
 }
 
 local function roundTo(value: number, decimals: number): number

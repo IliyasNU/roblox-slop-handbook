@@ -51,7 +51,10 @@ return function(t: any)
 		t.it("applies a transaction id once and trims old ids", function()
 			local ledger, wallet = setup({ maxTransactionIds = 2 })
 			local applied = 0
-			local function grant() applied += 1; return ledger:Credit(1, "Gems", 10, "receipt") end
+			local function grant()
+				applied += 1
+				return ledger:Credit(1, "Gems", 10, "receipt")
+			end
 			t.expect((ledger:ApplyOnce(1, "purchase-1", grant))).toBe(true)
 			local again, note = ledger:ApplyOnce(1, "purchase-1", grant)
 			t.expect(again).toBe(true)

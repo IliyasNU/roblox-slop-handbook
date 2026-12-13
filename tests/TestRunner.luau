@@ -67,7 +67,7 @@ function Runner.expect(actual: any)
 	end
 	function matchers.toBeCloseTo(expected: number, tolerance: number?)
 		local tol = tolerance or 1e-9
-		if type(actual) ~= "number" or math.abs(actual - expected) > tol then
+		if type(actual) ~= "number" or not (tol >= 0 and tol < math.huge and math.abs(actual - expected) <= tol) then
 			error("expected " .. show(expected) .. " +/- " .. tol .. ", got " .. show(actual), 2)
 		end
 	end

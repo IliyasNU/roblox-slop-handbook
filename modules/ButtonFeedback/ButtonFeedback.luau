@@ -23,7 +23,7 @@
 	ERRORS     Attaching twice to one button attaches twice; call the returned detach function first.
 	LIMITS     Touch devices have no hover; press and release still work.
 	GENRES     all UI
-	VERIFIED   EXPERIMENTAL: APIs checked against the engine reference; not yet run in Studio.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local TweenService = game:GetService("TweenService")
@@ -43,11 +43,14 @@ export type Config = {
 function ButtonFeedback.attach(button: GuiButton, config: Config?): () -> ()
 	local cfg: Config = config or {}
 	local uiScale = button:FindFirstChildOfClass("UIScale")
+	local owned = uiScale == nil
 	if uiScale == nil then
-		uiScale = Instance.new("UIScale")
-		uiScale.Parent = button
+		local created = Instance.new("UIScale")
+		created.Parent = button
+		uiScale = created
 	end
 	local scaleObject = uiScale :: UIScale
+	local base = scaleObject.Scale
 	local hovered = false
 	local current: Tween? = nil
 	local connections: { RBXScriptConnection } = {}
@@ -64,10 +67,14 @@ function ButtonFeedback.attach(button: GuiButton, config: Config?): () -> ()
 			current:Cancel()
 		end
 		if reduced() then
-			scaleObject.Scale = 1
+			scaleObject.Scale = base
 			return
 		end
-		local tween = TweenService:Create(scaleObject, TweenInfo.new(duration, style, Enum.EasingDirection.Out), { Scale = scale })
+		local tween = TweenService:Create(
+			scaleObject,
+			TweenInfo.new(duration, style, Enum.EasingDirection.Out),
+			{ Scale = base * scale }
+		)
 		current = tween
 		tween:Play()
 	end
@@ -98,8 +105,10 @@ function ButtonFeedback.attach(button: GuiButton, config: Config?): () -> ()
 		local sound = cfg.sound
 		if sound then
 			local jitter = cfg.pitchJitter or 0.06
-			sound.PlaybackSpeed = 1 + (math.random() * 2 - 1) * jitter
+			local speed = sound.PlaybackSpeed
+			sound.PlaybackSpeed = speed * (1 + (math.random() * 2 - 1) * jitter)
 			SoundService:PlayLocalSound(sound)
+			sound.PlaybackSpeed = speed
 		end
 	end
 
@@ -119,7 +128,11 @@ function ButtonFeedback.attach(button: GuiButton, config: Config?): () -> ()
 		if current then
 			current:Cancel()
 		end
-		scaleObject.Scale = 1
+		if owned then
+			scaleObject:Destroy()
+		else
+			scaleObject.Scale = base
+		end
 	end
 end
 

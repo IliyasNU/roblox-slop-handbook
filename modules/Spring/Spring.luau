@@ -24,8 +24,7 @@
 	ERRORS     Non-finite or negative config values raise. Step with dt <= 0 returns the position unchanged.
 	LIMITS     One number per spring. Use three springs for a Vector3, or two for UDim2 scale.
 	GENRES     UI everywhere, pickups, cameras, reveal animations
-	VERIFIED   EXPERIMENTAL: static review only; tests/Spring.spec.luau checks convergence and the absence
-	           of overshoot at damping 1 (written, not yet executed).
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local Spring = {}
@@ -49,8 +48,8 @@ function Spring.new(initial: number, config: Config?): Spring
 	local cfg: Config = config or {}
 	local frequency = cfg.frequency or 4
 	local damping = cfg.damping or 1
-	assert(frequency > 0 and frequency ~= math.huge, "frequency must be finite and > 0")
-	assert(damping >= 0 and damping ~= math.huge, "damping must be finite and >= 0")
+	assert(frequency > 0 and frequency <= 240, "frequency must be in (0, 240]")
+	assert(damping >= 0 and damping <= 10, "damping must be in [0, 10]")
 	local omega = 2 * math.pi * frequency
 	local fields: Fields = {
 		Position = initial,
@@ -81,8 +80,9 @@ function Spring.Step(self: Spring, dt: number): number
 		return self.Position
 	end
 	local remaining = math.min(dt, MAX_DT)
+	local step = math.min(MAX_SUBSTEP, 0.5 / (math.sqrt(self._stiffness) + self._dampingCoefficient))
 	while remaining > 0 do
-		local h = math.min(remaining, MAX_SUBSTEP)
+		local h = math.min(remaining, step)
 		local acceleration = -self._stiffness * (self.Position - self.Target) - self._dampingCoefficient * self.Velocity
 		self.Velocity += acceleration * h
 		self.Position += self.Velocity * h

@@ -49,7 +49,11 @@ return function(t: any)
 			end
 		end)
 		t.it("pity guarantees a high tier on the threshold-th roll and resets", function()
-			local tbl = WeightedRandom.new(ENTRIES, { rng = function() return 0 end }) -- always the first entry
+			local tbl = WeightedRandom.new(ENTRIES, {
+				rng = function()
+					return 0
+				end,
+			}) -- always the first entry
 			local state = { counter = 0 }
 			local rule = { threshold = 5, minTier = 3 }
 			for _ = 1, 4 do
@@ -66,9 +70,15 @@ return function(t: any)
 			t.expect(WeightedRandom.formatPercent(0.125)).toBe("12.5%")
 			t.expect(WeightedRandom.formatPercent(0.1)).toBe("10%")
 			t.expect(WeightedRandom.formatPercent(1 / 3)).toBe("33.33%")
-			t.expect(function() WeightedRandom.new({}) end).toThrow()
-			t.expect(function() WeightedRandom.new({ { id = "a", weight = 0 } }) end).toThrow()
-			t.expect(function() WeightedRandom.new({ { id = "a", weight = 1 }, { id = "a", weight = 2 } }) end).toThrow()
+			t.expect(function()
+				WeightedRandom.new({})
+			end).toThrow()
+			t.expect(function()
+				WeightedRandom.new({ { id = "a", weight = 0 } })
+			end).toThrow()
+			t.expect(function()
+				WeightedRandom.new({ { id = "a", weight = 1 }, { id = "a", weight = 2 } })
+			end).toThrow()
 		end)
 	end)
 end

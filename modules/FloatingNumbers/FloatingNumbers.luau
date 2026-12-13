@@ -28,7 +28,7 @@
 	ERRORS     Non-finite amounts are ignored.
 	LIMITS     Client-only. Keep counts low on mobile (see engineering/performance-mobile.md).
 	GENRES     simulators, tycoons, RPG, fighting, destruction
-	VERIFIED   EXPERIMENTAL: APIs checked against the engine reference; not yet run in Studio.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local TweenService = game:GetService("TweenService")
@@ -84,6 +84,11 @@ local function defaultFormat(n: number): string
 end
 
 function FloatingNumbers.new(config: Config?): FloatingNumbers
+	local limit = if config then config.maxActive or 12 else 12
+	assert(limit >= 1 and limit % 1 == 0, "invalid popup limit")
+	if config and config.lifetime then
+		assert(config.lifetime > 0 and config.lifetime < math.huge, "invalid lifetime")
+	end
 	local folder = Instance.new("Folder")
 	folder.Name = "FloatingNumbers"
 	folder.Parent = workspace
@@ -111,6 +116,8 @@ local function makePopup(self: FloatingNumbers): Popup
 	gui.Parent = anchor
 
 	local label = Instance.new("TextLabel")
+	label.AnchorPoint = Vector2.new(0.5, 0.5)
+	label.Position = UDim2.fromScale(0.5, 0.5)
 	label.Size = UDim2.fromScale(1, 1)
 	label.BackgroundTransparency = 1
 	label.Font = self._config.font or Enum.Font.FredokaOne
@@ -127,8 +134,16 @@ local function makePopup(self: FloatingNumbers): Popup
 
 	anchor.Parent = self._folder
 	return {
-		anchor = anchor, gui = gui, label = label, stroke = stroke, uiScale = uiScale,
-		amount = 0, mergeKey = nil, spawnedAt = 0, token = 0, tweens = {},
+		anchor = anchor,
+		gui = gui,
+		label = label,
+		stroke = stroke,
+		uiScale = uiScale,
+		amount = 0,
+		mergeKey = nil,
+		spawnedAt = 0,
+		token = 0,
+		tweens = {},
 	}
 end
 
@@ -159,8 +174,8 @@ local function animate(self: FloatingNumbers, popup: Popup)
 	local cfg = self._config
 	local lifetime = cfg.lifetime or 0.9
 	local reduced = if cfg.reducedMotion then cfg.reducedMotion() else GuiService.ReducedMotionEnabled
-	cancelTweens(popup)
 	popup.token += 1
+	cancelTweens(popup)
 	local token = popup.token
 
 	popup.label.TextTransparency = 0
@@ -172,12 +187,23 @@ local function animate(self: FloatingNumbers, popup: Popup)
 		popup.uiScale.Scale = 1
 	else
 		popup.uiScale.Scale = 0.6
-		play(popup, TweenService:Create(popup.uiScale, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }))
-		play(popup, TweenService:Create(popup.gui, TweenInfo.new(lifetime, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-			StudsOffsetWorldSpace = Vector3.new(0, cfg.rise or 3, 0),
-		}))
+		play(
+			popup,
+			TweenService:Create(
+				popup.uiScale,
+				TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{ Scale = 1 }
+			)
+		)
+		play(
+			popup,
+			TweenService:Create(popup.gui, TweenInfo.new(lifetime, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				StudsOffsetWorldSpace = Vector3.new(0, cfg.rise or 3, 0),
+			})
+		)
 	end
-	local fadeInfo = TweenInfo.new(lifetime * 0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, lifetime * 0.6)
+	local fadeInfo =
+		TweenInfo.new(lifetime * 0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, lifetime * 0.6)
 	play(popup, TweenService:Create(popup.label, fadeInfo, { TextTransparency = 1 }))
 	local strokeFade = TweenService:Create(popup.stroke, fadeInfo, { Transparency = 1 })
 	play(popup, strokeFade)
@@ -200,6 +226,9 @@ function FloatingNumbers.Spawn(self: FloatingNumbers, position: Vector3, amount:
 	if st.mergeKey then
 		for _, popup in self._active do
 			if popup.mergeKey == st.mergeKey and now - popup.spawnedAt <= (cfg.mergeWindow or 0.35) then
+				popup.anchor.Position = position
+				popup.gui.Size = UDim2.fromOffset(200 * (st.scale or 1), 60 * (st.scale or 1))
+				popup.label.TextColor3 = st.color or Color3.new(1, 1, 1)
 				popup.amount += amount
 				popup.spawnedAt = now
 				popup.label.Text = (st.prefix or "") .. format(popup.amount)
@@ -212,9 +241,9 @@ function FloatingNumbers.Spawn(self: FloatingNumbers, position: Vector3, amount:
 	local popup = table.remove(self._free)
 	if popup == nil then
 		if #self._active >= (cfg.maxActive or 12) then
-			popup = self._active[1] -- recycle the oldest
-			cancelTweens(popup)
-			table.remove(self._active, 1)
+			local oldest = table.remove(self._active, 1)
+			assert(oldest, "missing active popup")
+			popup = oldest
 		else
 			popup = makePopup(self)
 		end
@@ -223,7 +252,8 @@ function FloatingNumbers.Spawn(self: FloatingNumbers, position: Vector3, amount:
 	chosen.amount = amount
 	chosen.mergeKey = st.mergeKey
 	chosen.spawnedAt = now
-	chosen.anchor.CFrame = CFrame.new(position + Vector3.new((math.random() - 0.5) * 1.2, 0, (math.random() - 0.5) * 1.2))
+	chosen.anchor.CFrame =
+		CFrame.new(position + Vector3.new((math.random() - 0.5) * 1.2, 0, (math.random() - 0.5) * 1.2))
 	chosen.label.Text = (st.prefix or "") .. format(amount)
 	chosen.label.TextColor3 = st.color or Color3.fromRGB(255, 255, 255)
 	chosen.gui.Size = UDim2.fromOffset(200 * (st.scale or 1), 60 * (st.scale or 1))
@@ -233,6 +263,7 @@ end
 
 function FloatingNumbers.Destroy(self: FloatingNumbers)
 	for _, popup in self._active do
+		popup.token += 1
 		cancelTweens(popup)
 	end
 	self._active = {}

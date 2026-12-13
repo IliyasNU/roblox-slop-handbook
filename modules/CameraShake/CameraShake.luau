@@ -36,7 +36,7 @@
 	LIMITS     For Scriptable cameras that do not reset CFrame each frame, do not Start(); call
 	           Update(dt) each frame and multiply the returned CFrame into the CFrame you compute.
 	GENRES     destruction, fighting, shooters, simulators (big rewards), horror (jump scares)
-	VERIFIED   EXPERIMENTAL: APIs checked against the engine reference; not yet run in Studio.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local RunService = game:GetService("RunService")
@@ -92,6 +92,9 @@ function CameraShake.AddTrauma(self: CameraShake, amount: number)
 end
 
 function CameraShake.SetIntensity(self: CameraShake, multiplier: number)
+	if multiplier ~= multiplier then
+		return
+	end
 	self._intensity = math.clamp(multiplier, 0, 1)
 end
 
@@ -105,6 +108,9 @@ end
 
 local function advance(self: CameraShake, dt: number): CFrame
 	local cfg = self._config
+	if not (dt >= 0 and dt < math.huge) then
+		return self._offset
+	end
 	self._time += dt
 	self._trauma = math.max(0, self._trauma - (cfg.decayPerSecond or 1.4) * dt)
 	local amount = (self._trauma ^ (cfg.exponent or 2)) * self._intensity
@@ -144,6 +150,8 @@ function CameraShake.Start(self: CameraShake)
 end
 
 function CameraShake.Stop(self: CameraShake)
+	self._offset = CFrame.identity
+	self._trauma = 0
 	if not self._running then
 		return
 	end

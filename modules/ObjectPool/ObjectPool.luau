@@ -33,7 +33,7 @@
 	ERRORS     Releasing an object that this pool did not create raises an error (programmer error).
 	LIMITS     For Instances, moving parts away (CFrame) is usually cheaper than reparenting.
 	GENRES     destruction, simulators (pickups), shooters (projectiles), any juice effects
-	VERIFIED   EXPERIMENTAL: static review only; tests/ObjectPool.spec.luau written, not yet executed.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local ObjectPool = {}
@@ -72,9 +72,29 @@ local function createOne(self: ObjectPool): any?
 	end
 	local object = self._config.create()
 	assert(object ~= nil, "config.create returned nil")
+	assert(not self._known[object], "factory returned a duplicate object")
 	self._known[object] = true
 	self._count += 1
 	return object
+end
+
+local function prepare(self: ObjectPool, object: any, callback: (any) -> ())
+	local ok, err = pcall(function()
+		callback(object)
+		return true
+	end)
+	if ok then
+		return
+	end
+	self._known[object] = nil
+	self._inUse[object] = nil
+	self._count -= 1
+	if self._config.destroy then
+		self._config.destroy(object)
+	elseif typeof(object) == "Instance" then
+		(object :: any):Destroy()
+	end
+	error(err, 0)
 end
 
 function ObjectPool.Acquire(self: ObjectPool): any?
@@ -87,7 +107,7 @@ function ObjectPool.Acquire(self: ObjectPool): any?
 	end
 	self._inUse[object] = true
 	if self._config.onAcquire then
-		self._config.onAcquire(object)
+		prepare(self, object, self._config.onAcquire)
 	end
 	return object
 end
@@ -99,7 +119,7 @@ function ObjectPool.Release(self: ObjectPool, object: any)
 	end
 	self._inUse[object] = nil
 	if self._config.reset then
-		self._config.reset(object)
+		prepare(self, object, self._config.reset)
 	end
 	table.insert(self._free, object)
 end
@@ -111,7 +131,7 @@ function ObjectPool.Prewarm(self: ObjectPool, count: number)
 			return
 		end
 		if self._config.reset then
-			self._config.reset(object)
+			prepare(self, object, self._config.reset)
 		end
 		table.insert(self._free, object)
 	end

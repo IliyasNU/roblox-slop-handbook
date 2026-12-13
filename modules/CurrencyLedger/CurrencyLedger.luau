@@ -3,7 +3,7 @@
 	CurrencyLedger: the single server-side writer of player balances.
 
 	PURPOSE    All currency changes go through one validated path with a reason. Multi-currency costs
-	           are atomic, and replayed transactions (receipts, trade ids, request nonces) apply once.
+	           commit together. ApplyOnce remembers a bounded window of local request IDs.
 	API
 		CurrencyLedger.new(config: Config): CurrencyLedger
 		ledger:Attach(key: any, wallet: Wallet)            -- wallet lives in the player's save data
@@ -30,12 +30,12 @@
 	BEHAVIOR   Fails closed: unknown currency, unattached key, a non-finite amount, NaN, a non-positive
 	           amount or (with integerOnly) a fractional amount return false with a reason and change nothing.
 	           Spend checks every currency before changing any. ApplyOnce returns true with "duplicate"
-	           if the id was applied before, without calling `apply` again.
+	           if the id is still in the window, without calling `apply` again.
 	ERRORS     Invalid config raises at construction. Runtime problems return (false, reason).
-	LIMITS     Callbacks passed to ApplyOnce must not yield, or atomicity is lost. Persistence is
+	LIMITS     Callbacks must never yield. Validate before writing. No rollback or durable receipts. Persistence is
 	           the save system's job (ProfileStore). The ledger mutates the attached wallet table.
 	GENRES     every game with currency
-	VERIFIED   EXPERIMENTAL: static review only; tests/CurrencyLedger.spec.luau written, not yet executed.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local CurrencyLedger = {}
@@ -57,6 +57,7 @@ type Fields = {
 	_maxIds: number,
 	_onChanged: ((key: any, currency: string, balance: number, delta: number, reason: string) -> ())?,
 	_wallets: { [any]: Wallet },
+	_pending: { [Wallet]: boolean },
 }
 export type CurrencyLedger = typeof(setmetatable({} :: Fields, CurrencyLedger))
 
@@ -68,6 +69,9 @@ function CurrencyLedger.new(config: Config): CurrencyLedger
 	end
 	local maxBalance = config.maxBalance or 1e15
 	assert(maxBalance > 0 and maxBalance ~= math.huge, "maxBalance must be finite and > 0")
+	local window = config.maxTransactionIds or 100
+	assert(window >= 1 and window < math.huge and window % 1 == 0, "invalid transaction window")
+	assert(config.integerOnly == false or (maxBalance % 1 == 0 and maxBalance < 2 ^ 53), "invalid integer cap")
 	local fields: Fields = {
 		_currencies = set,
 		_integerOnly = if config.integerOnly == nil then true else config.integerOnly,
@@ -75,6 +79,7 @@ function CurrencyLedger.new(config: Config): CurrencyLedger
 		_maxIds = config.maxTransactionIds or 100,
 		_onChanged = config.onChanged,
 		_wallets = {},
+		_pending = {},
 	}
 	return setmetatable(fields, CurrencyLedger)
 end
@@ -82,8 +87,29 @@ end
 function CurrencyLedger.Attach(self: CurrencyLedger, key: any, wallet: Wallet)
 	assert(type(wallet) == "table" and type(wallet.balances) == "table", "wallet needs a balances table")
 	for currency in self._currencies do
-		if type(wallet.balances[currency]) ~= "number" or wallet.balances[currency] ~= wallet.balances[currency] then
-			wallet.balances[currency] = 0 -- repair missing or NaN balances on attach
+		local v = wallet.balances[currency]
+		assert(
+			v == nil
+				or (type(v) == "number" and v >= 0 and v <= self._maxBalance and (not self._integerOnly or v % 1 == 0)),
+			"invalid balance for " .. currency
+		)
+	end
+	local history = wallet.transactions
+	if history ~= nil then
+		assert(type(history) == "table", "invalid transaction list")
+		local count = 0
+		for i, id in history do
+			count += 1
+			assert(
+				type(i) == "number" and i % 1 == 0 and i >= 1 and i <= #history and type(id) == "string" and #id > 0,
+				"invalid transaction entry"
+			)
+		end
+		assert(count == #history, "sparse transaction list")
+	end
+	for currency in self._currencies do
+		if wallet.balances[currency] == nil then
+			wallet.balances[currency] = 0
 		end
 	end
 	if wallet.transactions == nil then
@@ -122,7 +148,15 @@ end
 
 local function notify(self: CurrencyLedger, key: any, currency: string, balance: number, delta: number, reason: string)
 	if self._onChanged then
-		self._onChanged(key, currency, balance, delta, reason)
+		local callback = self._onChanged
+		local ok, err = pcall(function()
+			callback(key, currency, balance, delta, reason)
+			return true
+		end)
+		if not ok then
+			local log: any = warn or print
+			log("[CurrencyLedger] observer failed: " .. tostring(err))
+		end
 	end
 end
 
@@ -135,6 +169,9 @@ function CurrencyLedger.Balance(self: CurrencyLedger, key: any, currency: string
 end
 
 function CurrencyLedger.CanAfford(self: CurrencyLedger, key: any, costs: { [string]: number }): boolean
+	if next(costs) == nil then
+		return false
+	end
 	for currency, amount in costs do
 		local found = wallet(self, key, currency)
 		if found == nil or not validAmount(self, amount) or (found.balances[currency] or 0) < amount then
@@ -144,7 +181,13 @@ function CurrencyLedger.CanAfford(self: CurrencyLedger, key: any, costs: { [stri
 	return true
 end
 
-function CurrencyLedger.Credit(self: CurrencyLedger, key: any, currency: string, amount: number, reason: string): (boolean, string?)
+function CurrencyLedger.Credit(
+	self: CurrencyLedger,
+	key: any,
+	currency: string,
+	amount: number,
+	reason: string
+): (boolean, string?)
 	local found, err = wallet(self, key, currency)
 	if found == nil then
 		return false, err
@@ -160,11 +203,22 @@ function CurrencyLedger.Credit(self: CurrencyLedger, key: any, currency: string,
 	return true, nil
 end
 
-function CurrencyLedger.Debit(self: CurrencyLedger, key: any, currency: string, amount: number, reason: string): (boolean, string?)
+function CurrencyLedger.Debit(
+	self: CurrencyLedger,
+	key: any,
+	currency: string,
+	amount: number,
+	reason: string
+): (boolean, string?)
 	return self:Spend(key, { [currency] = amount }, reason)
 end
 
-function CurrencyLedger.Spend(self: CurrencyLedger, key: any, costs: { [string]: number }, reason: string): (boolean, string?)
+function CurrencyLedger.Spend(
+	self: CurrencyLedger,
+	key: any,
+	costs: { [string]: number },
+	reason: string
+): (boolean, string?)
 	-- Validate everything first; change nothing unless every currency is affordable.
 	local hasCost = false
 	for currency, amount in costs do
@@ -188,12 +242,19 @@ function CurrencyLedger.Spend(self: CurrencyLedger, key: any, costs: { [string]:
 	for currency, amount in costs do
 		local after = target.balances[currency] - amount
 		target.balances[currency] = after
-		notify(self, key, currency, after, -amount, reason)
+	end
+	for currency, amount in costs do
+		notify(self, key, currency, target.balances[currency], -amount, reason)
 	end
 	return true, nil
 end
 
-function CurrencyLedger.ApplyOnce(self: CurrencyLedger, key: any, transactionId: string, apply: () -> (boolean, string?)): (boolean, string?)
+function CurrencyLedger.ApplyOnce(
+	self: CurrencyLedger,
+	key: any,
+	transactionId: string,
+	apply: () -> (boolean, string?)
+): (boolean, string?)
 	assert(type(transactionId) == "string" and #transactionId > 0, "transactionId must be a non-empty string")
 	local found = self._wallets[key]
 	if found == nil then
@@ -203,7 +264,15 @@ function CurrencyLedger.ApplyOnce(self: CurrencyLedger, key: any, transactionId:
 	if table.find(ids, transactionId) then
 		return true, "duplicate"
 	end
-	local ok, err = apply()
+	if self._pending[found] then
+		return false, "transaction in progress"
+	end
+	self._pending[found] = true
+	local ran, ok, err = pcall(apply)
+	self._pending[found] = nil
+	if not ran then
+		error(ok, 0)
+	end
 	if not ok then
 		return false, err
 	end

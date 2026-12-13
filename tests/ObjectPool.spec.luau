@@ -6,8 +6,13 @@ return function(t: any)
 		t.it("reuses released objects and resets them", function()
 			local created, resets = 0, 0
 			local pool = ObjectPool.new({
-				create = function() created += 1; return { id = created } end,
-				reset = function() resets += 1 end,
+				create = function()
+					created += 1
+					return { id = created }
+				end,
+				reset = function()
+					resets += 1
+				end,
 			})
 			local a = pool:Acquire()
 			pool:Release(a)
@@ -17,7 +22,12 @@ return function(t: any)
 			t.expect(resets).toBe(1)
 		end)
 		t.it("respects max and ignores double release", function()
-			local pool = ObjectPool.new({ create = function() return {} end, max = 2 })
+			local pool = ObjectPool.new({
+				create = function()
+					return {}
+				end,
+				max = 2,
+			})
 			local a = pool:Acquire()
 			local b = pool:Acquire()
 			t.expect(a ~= nil and b ~= nil).toBe(true)
@@ -28,10 +38,17 @@ return function(t: any)
 			t.expect(pool:CountInUse()).toBe(1)
 		end)
 		t.it("prewarms within max and rejects foreign objects", function()
-			local pool = ObjectPool.new({ create = function() return {} end, max = 3 })
+			local pool = ObjectPool.new({
+				create = function()
+					return {}
+				end,
+				max = 3,
+			})
 			pool:Prewarm(5)
 			t.expect(pool:CountFree()).toBe(3)
-			t.expect(function() pool:Release({}) end).toThrow()
+			t.expect(function()
+				pool:Release({})
+			end).toThrow()
 		end)
 	end)
 end

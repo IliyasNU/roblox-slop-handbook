@@ -27,7 +27,7 @@
 	ERRORS     A missing migration step raises at construction. A migration that does not return a table raises.
 	LIMITS     Defaults must be plain data (no Instances, functions or metatables).
 	GENRES     every game with saves
-	VERIFIED   EXPERIMENTAL: static review only; tests/DataSchema.spec.luau written, not yet executed.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local DataSchema = {}
@@ -68,15 +68,25 @@ local function reconcile(target: { [any]: any }, template: { [any]: any })
 		local current = target[key]
 		if current == nil then
 			target[key] = deepCopy(defaultValue)
-		elseif type(current) == "table" and type(defaultValue) == "table" and not isArray(defaultValue) and not isArray(current) then
+		elseif
+			type(current) == "table"
+			and type(defaultValue) == "table"
+			and not isArray(defaultValue)
+			and not isArray(current)
+		then
 			reconcile(current, defaultValue)
 		end
 	end
 end
 
 function DataSchema.new(definition: Definition): DataSchema
-	assert(type(definition.version) == "number" and definition.version >= 1 and definition.version == math.floor(definition.version),
-		"version must be an integer >= 1")
+	assert(
+		type(definition.version) == "number"
+			and definition.version < math.huge
+			and definition.version >= 1
+			and definition.version == math.floor(definition.version),
+		"version must be an integer >= 1"
+	)
 	assert(type(definition.defaults) == "table", "defaults must be a table")
 	local migrations = definition.migrations or {}
 	for step = 2, definition.version do
@@ -103,9 +113,13 @@ function DataSchema.Migrate(self: DataSchema, data: { [string]: any }?): ({ [str
 		return self:Defaults(), { from = target, to = target, newerThanSchema = false, migrated = false }
 	end
 	local current: { [string]: any } = data
-	local from = if type(current.version) == "number" then current.version else 1
+	local from = if current.version == nil then 1 else current.version
+	assert(type(from) == "number" and from >= 1 and from < math.huge and from % 1 == 0, "invalid saved version")
 	if from > target then
 		return current, { from = from, to = from, newerThanSchema = true, migrated = false }
+	end
+	if from < target then
+		current = deepCopy(current)
 	end
 	local migrations = self._definition.migrations or {}
 	for step = from + 1, target do

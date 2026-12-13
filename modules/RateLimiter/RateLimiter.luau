@@ -24,7 +24,7 @@
 	           A cost that is not a finite positive number is refused (returns false).
 	LIMITS     In-memory per server. Remember to Forget keys of players who left.
 	GENRES     all networked games
-	VERIFIED   EXPERIMENTAL: static review only; tests/RateLimiter.spec.luau written, not yet executed.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local RateLimiter = {}
@@ -72,7 +72,7 @@ local function refill(self: RateLimiter, key: any): Bucket
 	end
 	local elapsed = math.max(0, now - bucket.updatedAt)
 	bucket.tokens = math.min(self._capacity, bucket.tokens + elapsed * self._refill)
-	bucket.updatedAt = now
+	bucket.updatedAt = math.max(now, bucket.updatedAt)
 	return bucket
 end
 

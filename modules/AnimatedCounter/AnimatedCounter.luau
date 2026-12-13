@@ -25,7 +25,7 @@
 	ERRORS     Non-finite values are ignored.
 	LIMITS     Display only: the server value is the truth. Formatter output length can change the label size.
 	GENRES     simulators, tycoons, incremental, any game with currency
-	VERIFIED   EXPERIMENTAL: APIs checked against the engine reference; not yet run in Studio.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local RunService = game:GetService("RunService")
@@ -51,6 +51,8 @@ type Fields = {
 	_to: number,
 	_elapsed: number,
 	_connection: RBXScriptConnection?,
+	_base: number,
+	_owned: boolean,
 	_uiScale: UIScale,
 	_popTween: Tween?,
 }
@@ -65,9 +67,11 @@ end
 
 function AnimatedCounter.new(label: TextLabel, config: Config?): AnimatedCounter
 	local uiScale = label:FindFirstChildOfClass("UIScale")
+	local owned = uiScale == nil
 	if uiScale == nil then
-		uiScale = Instance.new("UIScale")
-		uiScale.Parent = label
+		local created = Instance.new("UIScale")
+		created.Parent = label
+		uiScale = created
 	end
 	local fields: Fields = {
 		_label = label,
@@ -77,6 +81,8 @@ function AnimatedCounter.new(label: TextLabel, config: Config?): AnimatedCounter
 		_to = 0,
 		_elapsed = 0,
 		_connection = nil,
+		_base = (uiScale :: UIScale).Scale,
+		_owned = owned,
 		_uiScale = uiScale :: UIScale,
 		_popTween = nil,
 	}
@@ -106,8 +112,12 @@ local function pop(self: AnimatedCounter)
 	if self._popTween then
 		self._popTween:Cancel()
 	end
-	self._uiScale.Scale = scale
-	local tween = TweenService:Create(self._uiScale, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 })
+	self._uiScale.Scale = self._base * scale
+	local tween = TweenService:Create(
+		self._uiScale,
+		TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+		{ Scale = self._base }
+	)
 	self._popTween = tween
 	tween:Play()
 end
@@ -117,7 +127,11 @@ function AnimatedCounter.Set(self: AnimatedCounter, value: number, instant: bool
 		return
 	end
 	local increased = value > self._to
-	if instant then
+	if instant or reduced(self) or (self._config.duration or 0.45) <= 0 then
+		if self._popTween then
+			self._popTween:Cancel()
+		end
+		self._uiScale.Scale = self._base
 		if self._connection then
 			self._connection:Disconnect()
 			self._connection = nil
@@ -140,7 +154,8 @@ function AnimatedCounter.Set(self: AnimatedCounter, value: number, instant: bool
 	self._connection = RunService.RenderStepped:Connect(function(dt: number)
 		local duration = self._config.duration or 0.45
 		if reduced(self) then
-			duration = math.min(duration, 0.15)
+			self:Set(self._to, true)
+			return
 		end
 		self._elapsed += dt
 		local alpha = math.clamp(self._elapsed / duration, 0, 1)
@@ -169,6 +184,11 @@ function AnimatedCounter.Destroy(self: AnimatedCounter)
 	end
 	if self._popTween then
 		self._popTween:Cancel()
+	end
+	if self._owned then
+		self._uiScale:Destroy()
+	else
+		self._uiScale.Scale = self._base
 	end
 end
 

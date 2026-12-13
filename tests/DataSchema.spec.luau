@@ -60,7 +60,11 @@ return function(t: any)
 		end)
 		t.it("requires every migration step", function()
 			t.expect(function()
-				DataSchema.new({ version = 3, defaults = {}, migrations = { [3] = function(d) return d end } })
+				DataSchema.new({ version = 3, defaults = {}, migrations = {
+					[3] = function(d)
+						return d
+					end,
+				} })
 			end).toThrow()
 		end)
 	end)

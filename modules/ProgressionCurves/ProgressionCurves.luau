@@ -23,16 +23,16 @@
 	LIMITS     Plain Luau numbers: exact integers up to 2^53, overflow to inf near 1.8e308.
 	           See genres/incremental for big-number strategy.
 	GENRES     simulators, tycoons, incremental, RPG leveling
-	VERIFIED   EXPERIMENTAL: static review only; tests/ProgressionCurves.spec.luau compares closed forms
-	           with brute-force loops (written, not yet executed). The Python simulator in economy/ uses
-	           the same formulas and was run on 2026-12-13.
+	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
 ]]
 
 local ProgressionCurves = {}
 
 local function finite(value: number, name: string)
-	assert(type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge,
-		name .. " must be a finite number")
+	assert(
+		type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge,
+		name .. " must be a finite number"
+	)
 end
 
 local function level(value: number, name: string)
@@ -109,22 +109,26 @@ function ProgressionCurves.maxAffordable(base: number, growth: number, owned: nu
 	if money <= 0 then
 		return 0
 	end
-	local count: number
-	if growth == 1 then
-		count = math.floor(money / base)
-	else
-		local first = base * growth ^ owned
-		count = math.floor(math.log(money * (growth - 1) / first + 1) / math.log(growth))
-		count = math.max(0, count)
+	-- Bound both the number of probes and the precision of the resulting level.
+	local limit = 2 ^ 53 - 1 - owned
+	assert(limit >= 0, "owned exceeds safe integer range")
+	local function affordable(n: number): boolean
+		return ProgressionCurves.geometricTotal(base, growth, owned, n) <= money
 	end
-	-- Correct floating-point drift in either direction.
-	while count > 0 and ProgressionCurves.geometricTotal(base, growth, owned, count) > money do
-		count -= 1
+	local low, high = 0, math.min(1, limit)
+	while high < limit and affordable(high) do
+		low = high
+		high = math.min(limit, high * 2)
 	end
-	while ProgressionCurves.geometricTotal(base, growth, owned, count + 1) <= money do
-		count += 1
+	while low < high do
+		local mid = low + math.ceil((high - low) / 2)
+		if affordable(mid) then
+			low = mid
+		else
+			high = mid - 1
+		end
 	end
-	return count
+	return low
 end
 
 function ProgressionCurves.prestigeSqrt(lifetimeEarnings: number, k: number): number
