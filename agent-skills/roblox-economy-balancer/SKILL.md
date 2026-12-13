@@ -41,4 +41,4 @@ No wall longer than the phase target in the simulation. Formulas unit-tested (bu
 
 ## Done when
 
-The simulation and the funnel agree within reason, and every wall has a designed way through it.
+Record the configuration, horizon, largest wait and target threshold. Without cohort data label the result a simulation. Do not claim agreement with an absent funnel.

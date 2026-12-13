@@ -13,8 +13,8 @@ security, plus reusable Luau modules and agent skills.
 The name is a joke. The standards are not. Every claim carries a verification label and
 a source, and code says whether anyone has run it ([STANDARDS.md](STANDARDS.md)).
 
-> **Iteration 1, 2026-12-13.** This is the foundation release. The research and docs are
-> real, but no module has been run in Roblox Studio yet (see [Verification status](#verification-status)).
+> **Local audit, 2026-12-13.** Start with [the verification matrix](AUDIT.md#module-verification-matrix)
+> or [build the Studio lab](playground/README.md). Check your integration before release.
 
 ## Who it is for
 
@@ -51,8 +51,8 @@ a source, and code says whether anyone has run it ([STANDARDS.md](STANDARDS.md))
 | Platform facts (limits, APIs, policy) | `DOCUMENTED` | Checked against Roblox/creator-docs at commit `f1ece7c` (2026-12-12) |
 | Market snapshot | `RESEARCHED` | Third-party trackers and Roblox's Q3 2026 results via press coverage. Every number is dated. |
 | Design guidance | `RESEARCHED` / `EXPERIMENTAL` | Labeled per claim |
-| Luau modules | `EXPERIMENTAL` | Written with static review only. The Luau toolchain could not be run in the authoring environment, so tests are written but not yet executed. See [modules/README.md](modules/README.md). |
-| Roblox Studio tests | none yet | Nothing is labeled `TESTED` |
+| Luau modules | `EXPERIMENTAL` | Strict analysis on 17 modules. 71 tests in Luau CLI, Lune and an isolated Studio server. See [scope](AUDIT.md). |
+| Studio visuals | Single client | [Desktop and emulated phone captures](playground/README.md#captured-evidence). Physical hardware and multiplayer remain open. |
 
 ## Quick start
 
@@ -63,7 +63,7 @@ python3 scripts/check.py
 # Regenerate SOURCES.md after editing research/sources.toml
 python3 scripts/build_sources.py
 
-# Luau checks (needs the toolchain from rokit.toml: luau, stylua, selene)
+# Luau checks (needs the toolchain from rokit.toml: Lune, StyLua, Selene, luau-lsp)
 ./scripts/check-luau.sh
 ```
 

@@ -11,7 +11,7 @@ from handbook_lib import SOURCES_MD, collect_citations, load_registry, render_so
 def main() -> int:
     sources = load_registry()
     content = render_sources_md(sources, collect_citations())
-    SOURCES_MD.write_text(content, encoding="utf-8")
+    SOURCES_MD.write_text(content, encoding="utf-8", newline="\n")
     print(f"Wrote {SOURCES_MD.name} with {len(sources)} sources.")
     return 0
 

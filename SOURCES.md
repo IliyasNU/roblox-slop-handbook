@@ -92,7 +92,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** read | **Status:** `RESEARCHED`
 - **License:** Custom free license: use and modify freely, no resale, link back when sharing. Some files adapt MIT and Apache-2.0 material (see THIRD_PARTY_NOTICES.txt).
 - **Relevant sections:** README.md; skills/*/SKILL.md (descriptions); skills/roblox-code/references/traps.md; skills/roblox-code/references/roblox-official-skills.md; skills/roblox-market-research/scripts (endpoints only, not executed); THIRD_PARTY_NOTICES.txt
-- **Cited in:** [agent-skills/README.md](agent-skills/README.md), [ai-workflows/README.md](ai-workflows/README.md), [assets/README.md](assets/README.md), [blender/README.md](blender/README.md), [engineering/architecture.md](engineering/architecture.md), [engineering/luau.md](engineering/luau.md), [engineering/networking-security.md](engineering/networking-security.md), [engineering/testing.md](engineering/testing.md), [market-analysis/README.md](market-analysis/README.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [agent-skills/README.md](agent-skills/README.md), [ai-workflows/README.md](ai-workflows/README.md), [assets/README.md](assets/README.md), [blender/README.md](blender/README.md), [engineering/architecture.md](engineering/architecture.md), [engineering/luau.md](engineering/luau.md), [engineering/networking-security.md](engineering/networking-security.md), [engineering/testing.md](engineering/testing.md), [market-analysis/README.md](market-analysis/README.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
 **Extracted knowledge.** Inspected at commit cf6891a (2026-12-10), 7 commits since 2026-10-07. Skills cover idea, feasibility, market research, code (Rojo + Knit scaffold with no-Studio gates: build, tests, types, lint), UI from JSON specs, headless Blender models and animation, VFX via a browser simulator, SFX from the Creator Store, liveops and game health. Notable transferable knowledge: (1) the Studio MCP serves Roblox-authored rbx-* skills (15 listed on 2026-12-02), such as rbx-docs-search, rbx-perf-profiling, rbx-process-receipt-misuse and rbx-device-simulator-lua; (2) a "traps" list of silent multiplayer bugs: a remote payload has three ends (sender, relay, receiver), remotes must be created eagerly at server start, a RemoteEvent fired before any listener queues for the first listener only, join paths need a guard set before the first yield, and weak tables keyed by Instances drop live entries; (3) market scans use public endpoints (games.roblox.com/v1/games, apis.roblox.com/explore-api/v1/get-sorts, apis.roblox.com/search-api/omni-search). Note: Knit is archived upstream (see gh-ishsharm0-roblox-gamesmith). Scripts were read, not executed.
 
@@ -105,7 +105,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** read | **Status:** `RESEARCHED`
 - **License:** No license file: all rights reserved. Cited only; nothing copied. (Its CREDITS.md lists CC BY 4.0 and MIT inputs.)
 - **Relevant sections:** README.md; CREDITS.md; references/INDEX.md (file list); references/market-scan-2026-11.md (leads only); references/knowledge-base.md (source list only)
-- **Cited in:** [agent-skills/README.md](agent-skills/README.md), [ai-workflows/README.md](ai-workflows/README.md), [genres/brainrot/README.md](genres/brainrot/README.md), [genres/destruction/README.md](genres/destruction/README.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [agent-skills/README.md](agent-skills/README.md), [ai-workflows/README.md](ai-workflows/README.md), [genres/brainrot/README.md](genres/brainrot/README.md), [genres/destruction/README.md](genres/destruction/README.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
 **Extracted knowledge.** Follow-up at 5c3d8e6 found a specific JoCoding MIT notice under scripts/ui. It grants no general repository license. Originally inspected at commit a5f58ef (2026-11-27), 96 commits from 2026-11-08. The README installs it from jestermaxdelta/roblox-game-dev-claude-skill, a different repository name from the URL we were given. It splits one large skill into 14 small skills so the agent loads only the guide it needs, which is the same token-saving idea as our AGENTS.md routing. References cover genres (16 playbooks), UI recipes, VFX timing charts, Blender craft, monetization and policy, and a dated November 2026 market scan. Facts are tagged by provenance ([official], [community], [lihfolk], [jocoding]). We used its market scan only as leads and checked the numbers against independent trackers (rolearn-market-2026-11, bloxodes-report-2026-11). It points to further sources: LihFolk Vault V2 (CC BY 4.0), JoCoding-Inc/roblox-skills (MIT), and a knowledge base compiled from 31 open-source repositories.
 
@@ -118,7 +118,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** read | **Status:** `EXPERIMENTAL`
 - **License:** MIT
 - **Relevant sections:** README.md; CLAUDE.md; docs/03_GAME_GENRES.md; file tree
-- **Cited in:** [engineering/luau.md](engineering/luau.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md), [genres/tycoons/README.md](genres/tycoons/README.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [engineering/luau.md](engineering/luau.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md), [genres/tycoons/README.md](genres/tycoons/README.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
 **Extracted knowledge.** Inspected at commit d1b82b7 (2026-09-11), 42 commits from 2026-05-03. Despite the name, this is a specific game project (a sci-fi tycoon x wave defense x PvP raid game) with general docs attached. Useful patterns: an always-loaded CLAUDE.md with a short read order and "hardcoded, don't ask" rules (server authority, pcall + UpdateAsync + retry + save on PlayerRemoving and BindToClose, versioned save schema, task library); Rojo + Wally + Selene + StyLua toolchain; CI that builds with Rojo and publishes through the Open Cloud place-publishing API. Cautions: its genre guide gives revenue ceilings and difficulty scores without sources (treat as opinion), it uses Aftman (superseded by Rokit) and TestEZ (superseded by jest-roblox).
 
@@ -131,7 +131,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** read | **Status:** `RESEARCHED`
 - **License:** MIT (NOTICE lists CC-BY-4.0 and MIT inputs)
 - **Relevant sections:** README.md; SKILL.md; NOTICE; references/open-modules.md; tools/ (names only)
-- **Cited in:** [LICENSING.md](LICENSING.md), [ai-workflows/README.md](ai-workflows/README.md), [assets/README.md](assets/README.md), [blender/README.md](blender/README.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md), [engineering/testing.md](engineering/testing.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [LICENSING.md](LICENSING.md), [ai-workflows/README.md](ai-workflows/README.md), [assets/README.md](assets/README.md), [blender/README.md](blender/README.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md), [engineering/testing.md](engineering/testing.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
 **Extracted knowledge.** Inspected at commit 8a1412a (2026-11-17), 44 commits from 2026-11-04. macOS-only tooling that drives Studio through the built-in MCP server, keeps the world in .rbxm files built by Rojo, and caches the official docs offline. Notable practices: bots that play like a precise player and like an error-prone player find difficulty walls and luck-based hazards before humans do; UI tours capture every screen on desktop and a simulated phone; every handoff lists what was not tested; a concept gate rejects unoriginal ideas before any files exist. Its open-modules review (checked 2026-11-14) says: adopt Trove (MIT), ProfileStore (Apache-2.0) and TopbarPlus (MPL-2.0 plus credit); Knit is archived; Roblox/studio-rust-mcp-server is archived and superseded by the built-in Studio MCP; many unlicensed "Roblox MCP server" repositories with SEO titles are a bait pattern and must not be run.
 
@@ -144,7 +144,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** metadata-only | **Status:** `EXPERIMENTAL`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** YouTube public metadata and description
-- **Cited in:** [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
 **Extracted knowledge.** No playback or usable transcript. The page mentions Higgsfield. The title is an author claim. No income or timing evidence.
 
@@ -157,7 +157,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** metadata-only | **Status:** `EXPERIMENTAL`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** YouTube public metadata and description
-- **Cited in:** [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
 **Extracted knowledge.** No playback or usable transcript. The listed chapters suggest repeated playtests. Their contents, tools and outcomes are unverified.
 
@@ -170,7 +170,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** metadata-only | **Status:** `EXPERIMENTAL`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** YouTube public metadata and description
-- **Cited in:** [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [research/audits/2026-12-initial-source-audit.md](research/audits/2026-12-initial-source-audit.md)
 
 **Extracted knowledge.** No playback or usable transcript. No independent evidence of earnings or concurrency. Do not use for forecasting.
 
@@ -846,7 +846,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** ProcessReceipt
-- **Cited in:** [engineering/data-persistence.md](engineering/data-persistence.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [engineering/data-persistence.md](engineering/data-persistence.md)
 
 **Extracted knowledge.** The developer-product callback returns ProductPurchaseDecision. Check the actual product API before choosing an enum.
 
@@ -859,7 +859,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** Item odds disclosures
-- **Cited in:** [genres/rng-collection/README.md](genres/rng-collection/README.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [genres/rng-collection/README.md](genres/rng-collection/README.md)
 
 **Extracted knowledge.** Review the currently attainable outcomes and actual odds before a paid roll, including modifiers.
 
@@ -872,7 +872,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** Workspace prerequisites
-- **Cited in:** [engineering/networking-security.md](engineering/networking-security.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [engineering/networking-security.md](engineering/networking-security.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md)
 
 **Extracted knowledge.** Verify replication, input handling, deferred signals and fixed simulation when enabling prediction.
 
@@ -898,7 +898,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** Profile.LastSavedData
-- **Cited in:** [engineering/data-persistence.md](engineering/data-persistence.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [engineering/data-persistence.md](engineering/data-persistence.md)
 
 **Extracted knowledge.** Use the persisted snapshot to check save confirmation. A local mutation alone is insufficient.
 
@@ -911,7 +911,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** Rollout date
-- **Cited in:** [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md)
 
 **Extracted knowledge.** The announced R15 rollout targets February 18, 2027. Recheck before shipping custom rigs.
 
@@ -924,7 +924,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** Starting HUD
-- **Cited in:** [ui-ux/README.md](ui-ux/README.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [ui-ux/README.md](ui-ux/README.md)
 
 **Extracted knowledge.** The guide identifies three destination shortcuts and a lower-left balance. No retention evidence.
 
@@ -937,7 +937,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** HUD image caption
-- **Cited in:** [ui-ux/README.md](ui-ux/README.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [ui-ux/README.md](ui-ux/README.md)
 
 **Extracted knowledge.** The guide identifies separate Shop and Index controls. Secondary observation only.
 
@@ -950,7 +950,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** What went wrong / Design
-- **Cited in:** [ui-ux/README.md](ui-ux/README.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [ui-ux/README.md](ui-ux/README.md)
 
 **Extracted knowledge.** Precision taps caused unintended failures. Use as a mobile test prompt, not a Roblox benchmark.
 
@@ -963,7 +963,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** Unwrap
-- **Cited in:** [blender/README.md](blender/README.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [blender/README.md](blender/README.md)
 
 **Extracted knowledge.** Review seams and preserve an existing UV set before unwrapping.
 
@@ -976,7 +976,7 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** Overview
-- **Cited in:** [engineering/performance-mobile.md](engineering/performance-mobile.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [engineering/performance-mobile.md](engineering/performance-mobile.md)
 
 **Extracted knowledge.** Frame presentation consistency matters. This native Android library is outside the Luau runtime.
 
@@ -989,6 +989,6 @@ extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).
 - **Access:** partial | **Status:** `RESEARCHED`
 - **License:** Rights retained by source. Link only. No redistribution assumed.
 - **Relevant sections:** Discussion excerpts
-- **Cited in:** [ui-ux/README.md](ui-ux/README.md)
+- **Cited in:** [AUDIT.md](AUDIT.md), [ui-ux/README.md](ui-ux/README.md)
 
 **Extracted knowledge.** Developers discuss optional feedback entry points. Anecdotal only. No efficacy data.

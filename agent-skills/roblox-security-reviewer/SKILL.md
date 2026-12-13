@@ -25,7 +25,7 @@ The game's source (repository or MCP access), and its list of remotes and produc
 5. Trading (if any): the server state machine, atomic swap, re-validation at commit, policy checks, logs.
 6. Text: server-side filtering of player-visible text, at most one submission per minute.
 7. Third-party code: no `loadstring` and no `require(<number>)`; models audited and sandboxed.
-8. Run a spam test from a test client against each remote at 10 times the normal rate.
+8. Use deterministic local tests for invalid arguments and exhausted rate buckets.
 
 ## Deliverable
 
@@ -39,8 +39,8 @@ The release security checklist in `engineering/networking-security.md` is fully 
 
 - Range checks without NaN checks.
 - Validating on the client only.
-- Granting a product before the save is confirmed.
+- Acknowledging a product receipt before the grant and ID are persisted.
 
 ## Done when
 
-No remote can change state without passing server validation, and the spam test gains nothing.
+In an authorized local fixture, compare expected and actual state for a valid action, invalid arguments and a repeated transaction. Record coverage by handler. Leave unobserved paths open.

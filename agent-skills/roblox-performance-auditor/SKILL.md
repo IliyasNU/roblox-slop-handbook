@@ -44,4 +44,4 @@ The low-end device checklist in `engineering/performance-mobile.md` passes on a 
 
 ## Done when
 
-The busiest scene meets the frame and memory targets on the weakest supported device.
+Report scene, device, sample window and frame-time distribution against the target. Mark hardware validation pending if only Studio was available.

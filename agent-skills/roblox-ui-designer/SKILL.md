@@ -42,4 +42,4 @@ The ui-ux accessibility list, and the testing UI section in `engineering/testing
 
 ## Done when
 
-Every screen works with touch only and with a gamepad only, and it looks like it belongs to this game's style.
+See `playground/README.md` for a rotation fixture. Record safe bounds, before and after states and the result of a real press. A missing touch or gamepad session stays unverified.

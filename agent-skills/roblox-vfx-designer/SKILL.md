@@ -13,8 +13,8 @@ The list of player actions and rewards, ranked by importance, and the game's sty
 
 ## Load
 
-`game-juice/README.md` (all of it), `engineering/performance-mobile.md#quality-tiers`. Copy modules:
-CameraShake, FloatingNumbers, AnimatedCounter, ButtonFeedback, ObjectPool, Spring.
+Start with `game-juice/README.md#build-one-confirmed-reward` and `playground/README.md`.
+Open `engineering/performance-mobile.md#quality-tiers` for tier changes. Select only modules required by this cue.
 
 ## Workflow
 
@@ -42,4 +42,4 @@ Reduced motion removes shake and FOV kicks. The low tier visibly reduces particl
 
 ## Done when
 
-The core action feels good with the sound muted and with the visuals off. Both channels carry it.
+Use `playground/README.md` as a visual fixture. Compare one confirmed action with motion full and low, then mute audio. Record the visible result and separate untested audio or hardware checks.

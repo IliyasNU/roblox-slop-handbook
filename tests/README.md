@@ -21,11 +21,8 @@ python3 tests/algorithm_ports.py   # independent Python cross-check of four algo
 | [run.luau](run.luau) | Runs every spec; raises an error (non-zero exit) on failure |
 | `*.spec.luau` | One per module with pure logic (13 specs) |
 | [algorithm_ports.py](algorithm_ports.py) | Python ports of Spring, WeightedRandom selection, NumberFormat.abbreviate, ProgressionCurves.maxAffordable |
+| [Contracts.spec.luau](Contracts.spec.luau) | 17 regressions across module boundaries and the runner |
 
-**Status (2026-12-13):** the Luau specs are written but have **not been executed**, because the authoring
-environment could not run the Luau toolchain. The Python cross-check **was run** and passed: the Spring peak
-was 0.9999999999999994 at critical damping (no overshoot), WeightedRandom frequencies were within 0.0004 of the
-displayed odds over 200,000 seeded rolls, and NumberFormat and maxAffordable matched every expected value.
-
-Roblox-dependent modules (CameraShake, FloatingNumbers, AnimatedCounter, ButtonFeedback, `RemoteGuard.connect`)
-need Studio tests. Use the MCP integration loop in [engineering/testing.md](../engineering/testing.md).
+**2026-12-13.** All 71 cases passed in Luau CLI, Lune and a local Studio server. The Python
+ports are separate numeric comparisons. They use different algorithms for some cases and do not
+exercise Luau runtime behavior. See [Studio steps](../playground/README.md) and [audit](../AUDIT.md).

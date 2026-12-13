@@ -168,7 +168,46 @@ def check_page(page, registry_ids: set[str], anchors_cache: dict[Path, set[str]]
     check_links(page, anchors_cache)
 
 
+def check_routes_and_specs() -> None:
+    """Check root-relative skill imports and prevent silently skipped spec files."""
+    skills = sorted((ROOT / "agent-skills").glob("*/SKILL.md"))
+    references = 0
+    for path in skills:
+        body = path.read_text(encoding="utf-8")
+        for heading in ("Inputs", "Load", "Workflow", "Deliverable", "Validation", "Done when"):
+            if f"## {heading}\n" not in body:
+                error(path.name, f"{path.parent.name} lacks {heading}")
+        # Workflow and deliverable sections may name output files in another project.
+        dependencies = body.partition("## Load\n")[2].split("\n## ", 1)[0]
+        for name, anchor in re.findall(r"`([\w./-]+\.(?:md|toml|luau))(?:#([\w-]+))?`", dependencies):
+            target = (ROOT / name).resolve()
+            references += 1
+            if not target.is_relative_to(ROOT) or not target.is_file():
+                error(path.parent.name, f"missing skill dependency {name}")
+            elif anchor and anchor not in heading_anchors(target.read_text(encoding="utf-8")):
+                error(path.parent.name, f"missing heading {name}#{anchor}")
+    runner = (ROOT / "tests/run.luau").read_text(encoding="utf-8")
+    specs = sorted(p.stem for p in (ROOT / "tests").glob("*.spec.luau"))
+    imports = sorted(re.findall(r'^\s*require\("\./([\w.-]+\.spec)"\)', runner, re.MULTILINE))
+    if imports != specs:
+        error("tests/run.luau", "register each spec exactly once using a relative require")
+    routes = (ROOT / "AGENTS.md").read_text(encoding="utf-8").partition("## Fast routes")[2].split("\n## ", 1)[0]
+    rows = [line for line in routes.splitlines() if "agent-skills/" in line]
+    for task, dependency in {
+        "Weather collection": "genres/simulators/",
+        "Cooperative horror": "genres/README.md#horror",
+        "Procedural destruction sandbox": "genres/destruction/",
+        "Multiplayer arena": "genres/README.md#shooters",
+        "Factory tycoon": "genres/tycoons/",
+        "Existing simulator HUD and VFX": "playground/README.md",
+    }.items():
+        if not any(line.startswith("| " + task + " |") and dependency in line for line in rows):
+            error("AGENTS.md", f"missing route for {task} to {dependency}")
+    print(f"Checked {len(rows)} routes, {len(skills)} skills, {references} skill paths and {len(specs)} spec registrations.")
+
+
 def main() -> int:
+    check_routes_and_specs()
     sources = load_registry()
     registry_ids = check_registry(sources)
     anchors_cache: dict[Path, set[str]] = {}

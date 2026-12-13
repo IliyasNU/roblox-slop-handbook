@@ -37,6 +37,21 @@ below are designed so that a typical task needs 3 to 6 files.
 10. **Stay defensive and fictional.** Security content protects games. Combat content describes
     game mechanics only ([STANDARDS.md](STANDARDS.md#8-safety-scope)).
 
+## Fast routes for a concrete task
+
+Choose one row. Load the skill plus the named pages first. Open only the module headers needed for the next change.
+Use [module evidence](AUDIT.md#module-verification-matrix) before trusting a dependency. Paths start at the handbook root.
+If a tool is missing, return the unverified gate and a reproduction step. Keep simulation, emulation and human evidence distinct.
+
+| Task | Skill and focused reading | First acceptance check |
+|---|---|---|
+| Weather collection | [Builder](agent-skills/roblox-simulator-builder/SKILL.md), [simulators](genres/simulators/README.md), [sample](genres/simulators/example-config.luau) | First catch credits once, capped bag blocks the next catch, sale frees space |
+| Cooperative horror | [Designer](agent-skills/roblox-game-designer/SKILL.md), [horror](genres/README.md#horror), [world](world-generation/README.md), [testing](engineering/testing.md) | Two clients see the same exit and survive one player leaving mid-room |
+| Procedural destruction sandbox | [Performance](agent-skills/roblox-performance-auditor/SKILL.md), [destruction](genres/destruction/README.md), [world](world-generation/README.md) | Regenerate one seed. Exhausting debris capacity must preserve structural state |
+| Multiplayer arena | [Playtest](agent-skills/roblox-playtester/SKILL.md), [shooters](genres/README.md#shooters), [architecture](engineering/architecture.md) | A late join sees the correct round phase and scoreboard after a reset |
+| Factory tycoon | [Builder](agent-skills/roblox-simulator-builder/SKILL.md), [tycoon](genres/tycoons/README.md), [persistence](engineering/data-persistence.md) | Two claimants, one plot owner. Reload keeps upgrades without double income |
+| Existing simulator HUD and VFX | [UI](agent-skills/roblox-ui-designer/SKILL.md), [VFX](agent-skills/roblox-vfx-designer/SKILL.md), [lab](playground/README.md) | Capture the same action in both orientations and motion modes. Match the confirmed balance |
+
 ## Route a task
 
 | If the task is about... | Read, in this order |

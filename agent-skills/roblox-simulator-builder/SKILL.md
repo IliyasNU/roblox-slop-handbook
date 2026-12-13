@@ -13,9 +13,10 @@ All paths are relative to the roblox-slop-handbook repository.
 
 ## Load
 
-`genres/simulators/README.md` (and `tycoons`, `incremental` or `rng-collection` if relevant),
-`engineering/architecture.md`, `engineering/networking-security.md`, `engineering/data-persistence.md`,
-`game-juice/README.md`, `ui-ux/README.md`. Copy modules from `modules/`.
+Choose one loop from `genres/simulators/README.md`, `genres/tycoons/README.md`,
+`genres/incremental/README.md` or `genres/rng-collection/README.md`. Read `engineering/architecture.md`.
+When implementing shared state, load `engineering/networking-security.md`. For saves, load
+`engineering/data-persistence.md`. Select visual modules only after the first server acceptance check.
 
 ## Workflow
 
@@ -45,4 +46,4 @@ The genre handbook's development and testing checklists, ticked with evidence.
 
 ## Done when
 
-The checklists for the chosen scope pass, and the owner has played it.
+Run one earn, spend and rejoin trace with expected balances. Use a disposable wallet. Record owner play separately and leave it pending if no human played.

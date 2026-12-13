@@ -11,23 +11,21 @@ Priorities follow market evidence ([market-analysis](market-analysis/README.md))
 
 ## Status by phase
 
-| Phase | Done in iteration 1 | Missing or unverified |
+| Phase | Current scope | Missing or unverified |
 |---|---|---|
-| 1. Foundation | Standards, source registry (58 sources), source audit, agent navigation, genre taxonomy, checks and CI | Video sources unread (3 of 3); CI never run |
-| 2. Rapid production | Handbooks: simulators, tycoons, incremental, RNG/collection, brainrot, destruction. Game juice, UI/UX, assets, Blender, economy (with a working simulator), AI workflows | No Studio-tested examples, GIFs or screenshots; third-party AI asset tools not evaluated |
+| 1. Foundation | Standards, source registry (70 sources), source audit, agent navigation, genre taxonomy, checks and CI | Video metadata only. Hosted CI pending |
+| 2. Rapid production | Handbooks: simulators, tycoons, incremental, RNG/collection, brainrot, destruction. Game juice, UI/UX, assets, Blender, economy (with a working simulator), AI workflows | [Studio scenes](playground/README.md) need real-device profiling; third-party AI asset tools not evaluated |
 | 3. Broader genres | Taxonomy entries for 19 more genres and formats | Full handbooks: survival (next; 13.5% of players), horror, tower defense, obby, fighting, shooters, RPG, sandbox, racing |
-| 4. Infrastructure | 17 modules, 13 specs, 12 skills, templates | **Luau toolchain never run** (format, lint, type check, unit tests); no Studio tests |
+| 4. Infrastructure | 17 modules, 14 specs, 12 skills, templates | [Local checks and Studio](AUDIT.md) need hosted CI and two-client coverage |
 | 5. Commercial | Market snapshot, monetization policy and patterns, analytics and experiment guidance | Our own analytics; thumbnail experiments; the first case study |
 
 ## Next iteration, in priority order
 
-1. **Run the Luau checks** (`rokit install`, then `./scripts/check-luau.sh`). Fix every failure. Record the results in
-   [modules/README.md](modules/README.md). Remove `continue-on-error` from CI after the first green run.
-2. **Studio test pass** for CameraShake, FloatingNumbers, AnimatedCounter, ButtonFeedback and `RemoteGuard.connect`, with
-   GIF captures for [game-juice](game-juice/README.md). Promote modules to `TESTED` only with a written test.
+1. Check the first hosted Linux CI run. Preserve the failing logs if tool setup differs.
+2. Add two-client isolation and real phone input, frame pacing and audio tests to [Star Lab](playground/README.md).
 3. **Read the three starting videos** (transcripts from a signed-in browser) and re-audit them
    ([research/queue.md](research/queue.md)).
-4. **Survival and crafting handbook.** It is the second-largest genre by players.
+4. **Survival and crafting handbook.** Treat the dated tracker rank as a lead and recheck the target cohort.
 5. **Catch a Storm! case study**, started from the [template](templates/case-study.md) as soon as a build is playable.
 6. **Modules:** Inventory, QuestTracker, AudioManager (Audio API), PerformanceSettings (quality tiers), AnalyticsEvents
    (consistent event names), GridLayoutGenerator (seeded rooms with reachability checks), DestructionGrid (chunk

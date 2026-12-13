@@ -1,0 +1,51 @@
+---
+title: Star Lab visual and runtime checks
+status: EXPERIMENTAL
+updated: 2026-12-13
+sources: [rbx-comfort]
+---
+
+# Star Lab
+
+Build a disposable place from this checkout. Use Python 3.12 and Rojo 7.7.1 on PATH.
+Run `python scripts/build_playground.py` from the root, open `build/HandbookLab.rbxlx` in Studio and press Play.
+The build replaces that local output. Keep edits in the source files. Never sync this DataModel into an experience.
+No HTTP, DataStore, published ID, player character or uploaded assets are needed. The lab intentionally replicates
+its library for test convenience. Keep the ledger, authorization and profile code server-side in a game.
+
+[Server fixture](Audit.server.luau) · [Client scene](Lab.client.luau) · [Evidence and limitations](../AUDIT.md)
+
+## Reproduce the checks
+
+1. Check the server output for `71 passed, 0 failed`. Two observer warnings and one cleanup warning are deliberate.
+   The [builder](../scripts/build_playground.py) maps the CLI imports into temporary Studio copies.
+   Inspect `workspace:GetAttribute("SpecsPassed")` and `LocalPlayer.PlayerGui.LabHUD:GetAttribute("ChecksPassed")`
+   in their respective contexts. Both must be true. The client probes scale ownership, instant reduced updates,
+   a 12-spawn burst into two slots, teardown, and disabled shake.
+2. Select Collect once. Expect 0 → 25. Let the spring settle. The next three spaced presses reach 100.
+   The fifth earns 30. Inspect `Balance` on LabHUD and wait for Total to converge. Look for a single pop per
+   confirmation, a short radial burst and a legible delta. If a capture omits BillboardGui, inspect the Studio viewport.
+3. Switch to low motion, collect again and observe the committed value immediately. No new travel, roll, spring
+   impulse or burst should start. Wait for previous fades to finish. System reduced motion wins [S:rbx-comfort].
+   Restart Play to reset the transient wallet. This fixture provides no durable purchases.
+4. Rotate the phone emulator both ways. Read the balance and confirm the action still works, including after rotation.
+   Check the attribute after pressing. A tool acknowledgement alone missed a portrait tap in this audit.
+5. Repeat on actual hardware with a moving character before shipping. Measure frame times and live instance
+   counts over repeated bursts and after idle. Compare with effects disabled. The lab has no movement controls,
+   audio mix, server contention or production map.
+
+## Captured evidence
+
+All images are original Studio captures. The desktop frames show separate runs of the action with different balances.
+
+![Desktop reward during count-up and spark expansion](screens/pop.jpg)
+
+[Reduced motion after settling](screens/low.jpg) · [Portrait after rotation](screens/tall.jpg)
+
+The first landscape layout left 5.91 layout pixels between the controls, before strokes and hover animation.
+
+![Original cramped layout](screens/landscape.jpg)
+
+The revised layout separates the buttons horizontally and leaves the object visible.
+
+![Revised wide phone layout](screens/wide.jpg)

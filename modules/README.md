@@ -18,12 +18,13 @@ limitations, genres and verification status) is the header comment at the top of
 | Engine API names used by the Roblox-facing modules | Checked against the engine reference in Roblox/creator-docs (commit `f1ece7c`) [S:rbx-creator-docs] |
 | Static review | Done by the author |
 | Algorithm cross-check | Python ports of Spring, WeightedRandom selection, NumberFormat.abbreviate and ProgressionCurves.maxAffordable were run on 2026-12-13 and matched every spec expectation ([tests/algorithm_ports.py](../tests/algorithm_ports.py)). This checks the maths, not the Luau code |
-| Formatting (StyLua), lint (Selene), type check (luau-lsp with Roblox definitions) | **Not run.** The authoring environment could not run the Luau toolchain |
-| Unit tests (`tests/*.spec.luau`, 13 specs) | **Written, not yet executed** |
-| Roblox Studio tests | **None.** Nothing here is `TESTED` |
+| Formatting and lint | StyLua and Selene passed locally |
+| Static types | luau-lsp with pinned Roblox definitions passed for 17 modules |
+| Unit tests | 13 logic specs plus Contracts, 71 cases passed in Luau CLI, Lune and Studio |
+| Integration | [Star Lab](../playground/README.md) ran in one Studio client and server |
 
-All modules are `EXPERIMENTAL` until `./scripts/check-luau.sh` passes and a Studio test is recorded. First
-task for the next session with a Luau toolchain: run the checks and fix what they find.
+See [the evidence matrix](../AUDIT.md#module-verification-matrix). Modules retain `EXPERIMENTAL` status.
+Check migration errors, callback contracts, network ownership and mobile budgets in the consuming game.
 
 ## Index
 
@@ -40,7 +41,7 @@ task for the next session with a Luau toolchain: run the checks and fix what the
 | [ProgressionCurves](ProgressionCurves/ProgressionCurves.luau) | both | Cost curves, bulk buy, prestige, time to afford | yes | simulators, tycoons, incremental |
 | [Spring](Spring/Spring.luau) | client | Damped spring for bounce and smooth follow | yes | all UI and juice |
 | [DataSchema](DataSchema/DataSchema.luau) | server | Versioned saves: defaults, migrations, reconcile | yes | all with saves |
-| [CurrencyLedger](CurrencyLedger/CurrencyLedger.luau) | server | Single writer of balances, atomic spends, idempotent transactions | yes | all with currency |
+| [CurrencyLedger](CurrencyLedger/CurrencyLedger.luau) | server | Single writer of balances, coordinated debits, bounded local duplicate detection | yes | all with currency |
 | [RemoteGuard](RemoteGuard/RemoteGuard.luau) | server | Declarative remote validation (NaN-safe) and rate limiting | validators only | all networked |
 | [CameraShake](CameraShake/CameraShake.luau) | client | Trauma-based screen shake with reduced-motion support [S:gdc-2016-eiserloh-cameras] | no (Roblox APIs) | destruction, fighting, shooters |
 | [FloatingNumbers](FloatingNumbers/FloatingNumbers.luau) | client | Pooled, merging world-space number popups | no (Roblox APIs) | simulators, RPG, destruction |
@@ -59,12 +60,12 @@ Copy the `.luau` file into your game:
 - **Script Sync:** put it in a synced `ReplicatedStorage` folder on disk.
 - **Studio only:** create a ModuleScript with the same name and paste the contents.
 
-Then `require` it: `local CurrencyLedger = require(ReplicatedStorage.Shared.Vendor.CurrencyLedger)`.
+Then `require` it: `local CurrencyLedger = require(game:GetService("ServerScriptService").Vendor.CurrencyLedger)`.
 Keep the header comment. It is the documentation and records the verification status.
 
 ## Conventions
 
-- Constructors are `Module.new(config)`. Methods use PascalCase (`ledger:Spend`). Pure helper modules use
+- Read the header for each signature, including `Spring.new(initial, config)` and `ButtonFeedback.attach(button, config)`. Methods use PascalCase (`ledger:Spend`). Pure helper modules use
   lowercase functions (`NumberFormat.abbreviate`).
 - **Programmer errors raise** (bad configuration). **Player-caused problems return `(false, reason)`** and
   never throw. Hostile input must not be able to crash a server thread [S:rbx-docs-security].

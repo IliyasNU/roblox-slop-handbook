@@ -41,4 +41,4 @@ Every finding has captured evidence. Judgments about fun are labeled as opinion 
 
 ## Done when
 
-The owner knows what works, what breaks and what feels slow, with evidence for each.
+Log the action, expected state and observed state with a screenshot or attribute. Confirm a button changed state after rotation. Follow `playground/README.md` for the isolated example.
