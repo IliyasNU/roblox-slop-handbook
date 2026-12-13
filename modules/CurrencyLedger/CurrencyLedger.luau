@@ -31,7 +31,7 @@
 	           amount or (with integerOnly) a fractional amount return false with a reason and change nothing.
 	           Spend checks every currency before changing any. ApplyOnce returns true with "duplicate"
 	           if the id is still in the window, without calling `apply` again.
-	ERRORS     Invalid config raises at construction. Runtime problems return (false, reason).
+	ERRORS     Invalid config raises at construction. Malformed wallets raise on Attach. Transaction callback errors propagate.
 	LIMITS     Callbacks must never yield. Validate before writing. No rollback or durable receipts. Persistence is
 	           the save system's job (ProfileStore). The ledger mutates the attached wallet table.
 	GENRES     every game with currency

@@ -27,8 +27,15 @@ need selene && run "selene (lint)" selene modules tests genres playground
 if need luau-lsp; then
 	DEFS="build/globalTypes.d.luau"
 	HASH="2857efa8245485f8c25c19c018ee1ef9b46afab4efd2ea70fc3257cd3faf7080"
+    verify_hash() {
+        if command -v sha256sum >/dev/null; then
+            sha256sum --check --status
+        else
+            shasum -a 256 --check --status
+        fi
+    }
     valid() {
-        [ -f "$1" ] && echo "$HASH  $1" | sha256sum --check --status
+        [ -f "$1" ] && echo "$HASH  $1" | verify_hash
     }
     if ! valid "$DEFS"; then
         mkdir -p build
@@ -38,7 +45,7 @@ if need luau-lsp; then
             valid "$tmp" && mv "$tmp" "$DEFS"
     fi
     if valid "$DEFS"; then
-        mapfile -t MODULE_FILES < <(find modules -name '*.luau' | sort)
+        MODULE_FILES=(modules/*/*.luau)
 		run "luau-lsp analyze (strict, Roblox definitions)" \
 			luau-lsp analyze --platform roblox --definitions "@roblox=$DEFS" "${MODULE_FILES[@]}"
 	else

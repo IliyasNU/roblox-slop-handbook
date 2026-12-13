@@ -17,9 +17,9 @@
 	USAGE
 		local cost = ProgressionCurves.exponential(25, 1.15, level)
 		local n = ProgressionCurves.maxAffordable(25, 1.15, owned, coins)  -- the "Buy Max" button
-	BEHAVIOR   growth == 1 is handled as a flat price. maxAffordable corrects floating-point error by
-	           checking its answer against geometricTotal.
-	ERRORS     Invalid arguments (negative levels, growth < 1, non-finite numbers) raise.
+	BEHAVIOR   maxAffordable brackets then binary-searches geometricTotal. It caps the resulting
+               level at 2^53 - 1. Use the same rounding policy for quotes and debits.
+    ERRORS     Invalid arguments (negative levels, growth < 1, non-finite numbers) raise.
 	LIMITS     Plain Luau numbers: exact integers up to 2^53, overflow to inf near 1.8e308.
 	           See genres/incremental for big-number strategy.
 	GENRES     simulators, tycoons, incremental, RPG leveling

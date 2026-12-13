@@ -21,7 +21,7 @@
 		RunService.RenderStepped:Connect(function(dt) uiScale.Scale = spring:Step(dt) end)
 	BEHAVIOR   Semi-implicit Euler integration with substeps of at most 1/240 s, which stays stable for
 	           frame-rate spikes. dt is clamped to 0.1 s so a long pause does not explode the spring.
-	ERRORS     Non-finite or negative config values raise. Step with dt <= 0 returns the position unchanged.
+	ERRORS     Frequency must be in (0, 240], damping in [0, 10]. Step with dt <= 0 returns the position unchanged.
 	LIMITS     One number per spring. Use three springs for a Vector3, or two for UDim2 scale.
 	GENRES     UI everywhere, pickups, cameras, reveal animations
 	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.

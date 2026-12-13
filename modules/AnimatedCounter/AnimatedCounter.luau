@@ -13,11 +13,12 @@
 		formatter: ((n: number) -> string)?   -- default: rounded integer with thousands separators
 		prefix: string?                       -- e.g. "$"
 		popScale: number?                     -- scale on gain (default 1.12; 1 disables)
-		reducedMotion: (() -> boolean)?       -- default GuiService.ReducedMotionEnabled (no pop, shorter roll)
+		reducedMotion: (() -> boolean)?       -- default GuiService.ReducedMotionEnabled (no pop, immediate value)
 	USAGE (LocalScript)
 		local counter = AnimatedCounter.new(hud.Coins.Amount, { formatter = NumberFormat.abbreviate })
 		player:GetAttributeChangedSignal("Coins"):Connect(function()
-			counter:Set(player:GetAttribute("Coins"))
+			local value = player:GetAttribute("Coins")
+			if type(value) == "number" then counter:Set(value) end
 		end)
 	BEHAVIOR   Uses ease-out-cubic interpolation from the currently displayed value, so retargeting
 	           mid-roll stays smooth. One RenderStepped connection exists only while rolling. The pop uses a
