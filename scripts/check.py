@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
-"""Documentation and registry checks for roblox-slop-handbook (stdlib only, Python 3.11+).
+"""Documentation, registry, verification, and structure checks for roblox-slop-handbook (stdlib only, Python 3.11+).
 
 Checks:
-  registry   required fields, unique ids and urls, allowed values, date formats
-  metadata   front matter on every page, allowed status labels, ISO dates
-  skills     SKILL.md front matter (name matches folder, description present, no rbx- prefix)
-  citations  every [S:id] exists in the registry
-  labels     "Status:" labels are valid; `TESTED` only appears with a described test
-  links      relative links and #anchors resolve
-  markdown   one H1 per page, closed code fences, every fence declares a language
-  sources    SOURCES.md is up to date with the registry
+  registry      required fields, unique ids and urls, allowed values, date formats
+  metadata      front matter on every page, allowed status labels, ISO dates
+  skills        SKILL.md front matter (name matches folder, description present, no rbx- prefix)
+  citations     every [S:id] exists in the registry
+  labels        "Status:" labels are valid; `TESTED` only appears with a described test
+  links         relative Markdown links, #anchors, and HTML img/source src/srcset paths resolve
+  markdown      one H1 per page, closed code fences, every fence declares a language
+  readme        Genre catalogue exists and is the final major (##) section of README.md
+  verification  research/verification.toml covers every module and example with valid statuses/paths
+  examples      Rojo default.project.json files parse cleanly and every $path exists
+  sources       research/SOURCES.md is up to date with research/sources.toml
 Exit code 1 if any error is found. Warnings do not fail the run.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 from handbook_lib import (
@@ -35,7 +40,9 @@ TESTED_MENTION_ALLOWED = {
     "docs/contributing/templates/case-study.md", "docs/engineering/testing.md",
 }
 LINK_RE = re.compile(r"!?\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+HTML_MEDIA_RE = re.compile(r"""(?:src|srcset)=["']([^"']+)["']""")
 STATUS_LINE_RE = re.compile(r"Status:\**\s*`([A-Za-z_-]+)`")
+VERIFICATION_STATUSES = {"DOCUMENTED", "EXPERIMENTAL", "TESTED", "OUTDATED"}
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -131,6 +138,14 @@ def check_links(page, anchors_cache: dict[Path, set[str]]) -> None:
             if anchor not in anchors_cache[resolved]:
                 error(page.rel, f"broken anchor '{target}'")
 
+    for match in HTML_MEDIA_RE.finditer(text):
+        raw_target = match.group(1).strip().split()[0]
+        if re.match(r"^[a-z]+:", raw_target) or raw_target.startswith("//"):
+            continue
+        resolved = (page.path.parent / raw_target).resolve()
+        if not resolved.exists():
+            error(page.rel, f"broken media asset '{raw_target}'")
+
 
 def check_page(page, registry_ids: set[str], anchors_cache: dict[Path, set[str]]) -> None:
     rel = page.rel
@@ -171,6 +186,73 @@ def check_page(page, registry_ids: set[str], anchors_cache: dict[Path, set[str]]
     offset = page.text.count("\n") - page.body.count("\n")
     check_markdown_structure(rel, page.body, offset)
     check_links(page, anchors_cache)
+
+
+def check_readme_catalogue() -> None:
+    """Verify README.md has Genre catalogue as its final major (##) section."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    body = strip_fences(readme)
+    h2s = re.findall(r"^##\s+(.+?)\s*$", body, re.MULTILINE)
+    if not h2s:
+        error("README.md", "no H2 sections found")
+        return
+    if h2s[-1].strip().lower() != "genre catalogue":
+        error("README.md", f"final H2 section must be 'Genre catalogue', found '{h2s[-1]}'")
+
+
+def check_verification_record() -> None:
+    """Validate research/verification.toml covers every module and valid paths/statuses."""
+    record_path = ROOT / "research" / "verification.toml"
+    if not record_path.is_file():
+        error("research/verification.toml", "missing canonical verification record")
+        return
+    with record_path.open("rb") as handle:
+        data = tomllib.load(handle)
+    items = data.get("item", [])
+    seen_ids: set[str] = set()
+    recorded_modules: set[str] = set()
+    for item in items:
+        item_id = item.get("id", "<missing>")
+        where = f"research/verification.toml#{item_id}"
+        if item_id in seen_ids:
+            error(where, f"duplicate verification id '{item_id}'")
+        seen_ids.add(item_id)
+        status = item.get("status", "")
+        if status not in VERIFICATION_STATUSES:
+            error(where, f"invalid status '{status}' (allowed: {sorted(VERIFICATION_STATUSES)})")
+        rel_path = item.get("path", "")
+        target = (ROOT / rel_path).resolve()
+        if not rel_path or not target.is_relative_to(ROOT) or not target.exists():
+            error(where, f"missing path '{rel_path}'")
+        if status == "TESTED" and not DATE_RE.search(str(item.get("studio_single_client", ""))):
+            error(where, "TESTED status requires a dated Studio verification record")
+        if item.get("kind") == "module":
+            recorded_modules.add(rel_path)
+
+    actual_modules = {p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "modules").glob("*/*.luau"))}
+    for missing in sorted(actual_modules - recorded_modules):
+        error("research/verification.toml", f"module '{missing}' is missing from verification.toml")
+
+
+def check_example_projects() -> None:
+    """Validate Rojo default.project.json files under examples/."""
+    def walk_tree(node: object, base_dir: Path, rel_file: str) -> None:
+        if isinstance(node, dict):
+            if "$path" in node and isinstance(node["$path"], str):
+                target = (base_dir / node["$path"]).resolve()
+                if not target.is_relative_to(ROOT) or not target.exists():
+                    error(rel_file, f"missing Rojo $path '{node['$path']}'")
+            for value in node.values():
+                walk_tree(value, base_dir, rel_file)
+
+    for proj in sorted((ROOT / "examples").rglob("*.project.json")):
+        rel_file = proj.relative_to(ROOT).as_posix()
+        try:
+            parsed = json.loads(proj.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            error(rel_file, f"invalid JSON: {exc}")
+            continue
+        walk_tree(parsed.get("tree", {}), proj.parent, rel_file)
 
 
 def check_routes_and_specs() -> None:
@@ -227,6 +309,9 @@ def check_routes_and_specs() -> None:
 
 def main() -> int:
     check_routes_and_specs()
+    check_readme_catalogue()
+    check_verification_record()
+    check_example_projects()
     sources = load_registry()
     registry_ids = check_registry(sources)
     anchors_cache: dict[Path, set[str]] = {}

@@ -45,7 +45,7 @@ if need luau-lsp; then
             valid "$tmp" && mv "$tmp" "$DEFS"
     fi
     if valid "$DEFS"; then
-        ANALYZE_FILES=(modules/*/*.luau tests/*.luau docs/genres/*/*.luau)
+        ANALYZE_FILES=(modules/*/*.luau tests/*.luau docs/genres/*/*.luau examples/beginner-coin-loop/src/*/*.luau)
 		run "luau-lsp analyze (strict, Roblox definitions)" \
 			luau-lsp analyze --platform roblox --definitions "@roblox=$DEFS" "${ANALYZE_FILES[@]}"
 	else

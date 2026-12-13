@@ -6,6 +6,28 @@ updated: 2026-12-13
 
 # Changelog
 
+## 0.4.0: 2026-12-13 (human-first repository redesign)
+
+### Changed
+
+- **Repository structure**: reorganized 16 top-level educational/internal directories and root meta files into a clean root (`docs/`, `examples/`, `modules/`, `research/`, `agent-skills/`, `scripts/`, `tests/`, `.github/`, plus required tool configs). Moved `AUDIT.md` and `SOURCES.md` under `research/`, standards/licensing/roadmap under `docs/reference/`, templates under `docs/contributing/templates/`, `playground/` to `examples/star-lab/`, and the progression simulator to `examples/economy-simulator/`.
+- **Main README**: redesigned as a human-first front door with a light/dark typographic banner, clear entry points by experience level, real Star Lab Studio screenshot, honest verification table, contributor onboarding, and a complete grouped **Genre catalogue** as the final major section.
+- **Studio-first beginner onboarding and learning paths**: added `docs/getting-started/` (Studio basics, first Luau script, client vs. server), `docs/learning-paths/` (First Roblox game, First small multiplayer game, Simulator from prototype to publish), `docs/reference/glossary.md`, and `examples/beginner-coin-loop/`.
+- **Editorial rewrite**: rewrote and polished all 27 existing educational guides into approachable, plain-English teaching prose, defined unexplained jargon, replaced clipped audit-style sections with clear explanations, fixed stale path strings, and aligned rebirth timing across economy and genre guides while preserving all `[S:id]` citations.
+- **Contributor onboarding and AI policy**: moved `CONTRIBUTING.md` into `.github/`, added `.github/CODE_OF_CONDUCT.md`, `.github/PULL_REQUEST_TEMPLATE.md`, structured issue forms (`bug.yml`, `docs.yml`, `guide-proposal.yml`, `beginner-question.yml`), and `docs/contributing/` (`first-contribution.md`, `local-setup.md`, `style-guide.md`). Updated `AGENTS.md` and `CLAUDE.md` to enforce human-first writing and honest AI disclosure.
+- **Validation and verification**: added canonical `research/verification.toml` and `docs/reference/verification.md`, extended `scripts/check.py` to validate HTML image paths, `README.md` genre catalogue placement, `research/verification.toml` coverage, and example Rojo `default.project.json` paths, and added lightweight Vale prose rules (`.vale.ini`, `.vale/`).
+
+### Verification performed
+
+- `python scripts/build_sources.py` — regenerated `research/SOURCES.md` (71 sources).
+- `python scripts/check.py` — passed with 0 errors, 0 warnings across all pages, routes, skills, specs, HTML media paths, `research/verification.toml`, and example Rojo configs.
+- `python tests/algorithm_ports.py` — all assertions passed.
+- `python examples/economy-simulator/simulate_progression.py examples/economy-simulator/sim-config.example.json --hours 2` — passed.
+
+### Not verified in this pass
+
+- Luau toolchain (`stylua`, `selene`, `luau-lsp`, `lune`, `rojo`), `vale`, and Roblox Studio runtime were not installed in the local execution environment; `./scripts/check-luau.sh`, `scripts/build_playground.py`, and Studio Play verification of `examples/beginner-coin-loop/` remain to be run in CI or on a machine with Rokit + Studio.
+
 ## PR 1 follow-up (2026-12-13)
 
 - Added adaptive single percentages and balanced full-table labels in WeightedRandom.

@@ -8,10 +8,12 @@ updated: 2026-12-13
 
 | File | Purpose |
 |---|---|
-| [sources.toml](sources.toml) | The source registry. One entry per source we actually opened, including ones we could not read. |
-| [../SOURCES.md](SOURCES.md) | Human-readable registry, generated. Shows where each source is cited. |
-| [queue.md](queue.md) | Sources discovered but not yet investigated, with a priority. |
-| [audits/2026-12-initial-source-audit.md](audits/2026-12-initial-source-audit.md) | Audit of the seven sources the project started from. |
+| [sources.toml](sources.toml) | Canonical source registry. One entry per source actually opened, including inaccessible ones. |
+| [SOURCES.md](SOURCES.md) | Generated human-readable view of `sources.toml` showing where each source is cited. |
+| [verification.toml](verification.toml) | Canonical machine-readable verification record for reusable modules and runnable examples. |
+| [queue.md](queue.md) | Sources discovered but not yet investigated, with priority. |
+| [audits/2026-12-initial-source-audit.md](audits/2026-12-initial-source-audit.md) | Historical audit of the project's initial seven sources. |
+| [audits/2026-12-13-independent-audit.md](audits/2026-12-13-independent-audit.md) | Historical technical audit (`ec801b1`) and PR 1 follow-up verification (`0cd7e94`). |
 
 ## Ingesting a new source
 

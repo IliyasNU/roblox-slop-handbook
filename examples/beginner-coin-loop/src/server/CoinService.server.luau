@@ -33,7 +33,7 @@ if not coinObject:IsA("BasePart") then
 	return
 end
 
-local coin: BasePart = coinObject
+local coin = coinObject :: BasePart
 local isAvailable = true
 
 coin.Touched:Connect(function(hit: BasePart)

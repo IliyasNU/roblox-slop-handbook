@@ -8,6 +8,9 @@
 local Players = game:GetService("Players")
 
 local localPlayer = Players.LocalPlayer
+if not localPlayer then
+	return
+end
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 
 local screenGui = Instance.new("ScreenGui")
@@ -39,7 +42,7 @@ if not coinsObject:IsA("IntValue") then
 	return
 end
 
-local coinsValue: IntValue = coinsObject
+local coinsValue = coinsObject :: IntValue
 
 local function updateLabel(newAmount: number)
 	badge.Text = string.format("Coins: %d", newAmount)
