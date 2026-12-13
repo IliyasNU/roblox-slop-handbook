@@ -2,14 +2,14 @@
 title: Platform changes agents must know (2025-2026)
 status: DOCUMENTED
 updated: 2026-12-13
-sources: [rbx-prediction, aju-rollout, rbx-docs-feature-guidance, rbx-docs-studio-mcp, rbx-docs-coding-harness, rbx-docs-require, rbx-docs-luau-intro, rbx-docs-configs, rbx-docs-monetization-2026, rbx-docs-highlight, rbx-docs-security, rbx-docs-luau-runtime, gh-ishsharm0-roblox-gamesmith, gh-blissdirective-roblox-game-design]
+sources: [rbx-prediction, aju-rollout, rbx-docs-feature-guidance, rbx-docs-raycast-params, rbx-docs-studio-mcp, rbx-docs-coding-harness, rbx-docs-require, rbx-docs-luau-intro, rbx-docs-configs, rbx-docs-monetization-2026, rbx-docs-highlight, rbx-docs-security, rbx-docs-luau-runtime, gh-ishsharm0-roblox-gamesmith, gh-blissdirective-roblox-game-design]
 ---
 
 # Platform changes agents must know (2025-2026)
 
 Model training data lags the platform. This page lists changes that make older advice wrong. It was checked
 against Roblox's own agent-oriented feature list (updated 2026-12-10) [S:rbx-docs-feature-guidance] and the
-engine reference on 2026-12-12. **Re-check monthly.**
+engine reference on 2026-12-13. **Re-check monthly.**
 
 ## New or replaced engine features
 
@@ -17,6 +17,7 @@ engine reference on 2026-12-12. **Re-check monthly.**
 |---|---|---|---|
 | Characters | **Avatar Joint Upgrade:** R15 joints become `AnimationConstraint`s. **Scheduled for 2027-02-18 across R15 experiences.** [S:aju-rollout] Code that finds Motor6Ds, writes `C0`/`C1` or moves rig attachments breaks. Pose via `joint.Transform` in a client `PreSimulation` handler; use `IKControl` for look-at; ragdoll deaths via `CharacterBreakJointsOnDeath = false` | Motor6D edits, Motor6D-to-BallSocket ragdolls | stable, 2026-12-01 |
 | Movement | **Character Controller Library** (Luau, on `ControllerManager`), recommended for new games; custom abilities plug in | `WalkSpeed`/`JumpPower` hacks, `ChangeState` tricks, custom sprint scripts | stable, 2026-04-08 |
+| Raycasting | **`RaycastParams.ExcludeInstances` and `IncludeInstances`** allow simultaneous mixed filtering (exclusions override inclusions; `IncludeInstances = nil` includes everything while `{}` includes nothing) [S:rbx-docs-raycast-params] | `FilterDescendantsInstances`, `FilterType`, `AddToFilter` | stable, 2026-04-07 |
 | Networking | For predicted simulation, review Workspace `AuthorityMode`, `NextGenerationReplication`, `PlayerScriptsUseInputActionSystem`, deferred `SignalBehavior` and `UseFixedSimulation` together [S:rbx-prediction]. Keep purchases and irreversible grants outside replayable code. | Assuming that a physics setting validates gameplay requests | Check the current Studio build |
 | Input | **Input Action System** (`InputContext`, `InputAction`, `InputBinding`). Default player scripts use it, and `ContextActionService` is being sunset | `ContextActionService:BindAction`, raw `InputBegan` for gameplay, per-device code | stable, 2026-06-11 |
 | Input | **`UserInputService.PreferredInput`** (keyboard and mouse, gamepad, touch), which updates when the player switches | `TouchEnabled` and `LastInputType` checks | stable, 2025-10-14 |
@@ -32,7 +33,7 @@ engine reference on 2026-12-12. **Re-check monthly.**
 | Safety | **Non-chat text** (signs, pet names) is filtered with `TextService` on the server, **at most one submission per player per minute** | unfiltered player text; `Chat:FilterStringForBroadcast` | stable, 2026-11-19 |
 | Monetization | **Paid random items** need a `PolicyService` check and percentage odds before purchase | rarity tiers without odds; hard-coded country lists | stable, 2026-05-26 |
 
-All rows: [S:rbx-docs-feature-guidance].
+All rows: [S:rbx-docs-feature-guidance] unless cited otherwise.
 
 ## Tooling and workflow changes
 
@@ -54,7 +55,8 @@ All rows: [S:rbx-docs-feature-guidance].
 | Old advice | Status | Instead |
 |---|---|---|
 | `wait()`, `spawn()`, `delay()` | `OUTDATED` | `task.wait`, `task.spawn`, `task.defer`, `task.delay` |
-| "Highlights are limited to 31" | `OUTDATED` | The engine reference states 255 displayed at once [S:rbx-docs-highlight] |
+| "Highlights are limited to 31" | `OUTDATED` | The engine reference states 255 slots per client (disabled `Highlight` instances still consume a slot) [S:rbx-docs-highlight] |
+| `RaycastParams.FilterDescendantsInstances` / `AddToFilter` for new code | `OUTDATED` | `ExcludeInstances` and `IncludeInstances` [S:rbx-docs-raycast-params] |
 | Knit as the default framework | `OUTDATED` | Knit is archived (reported 2026-11 [S:gh-ishsharm0-roblox-gamesmith]). Use plain modules ([architecture](architecture.md)) |
 | Aftman as the toolchain manager | `OUTDATED` | Rokit (`rokit.toml`); Aftman projects still work [S:gh-blissdirective-roblox-game-design] |
 | `Roblox/studio-rust-mcp-server` | `OUTDATED` | The built-in Studio MCP (the repository is reported archived [S:gh-ishsharm0-roblox-gamesmith]) |

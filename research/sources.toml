@@ -463,7 +463,9 @@ status = "DOCUMENTED"
 sections = ["Limitations"]
 timestamps = []
 knowledge = """
-Only 255 Highlight instances display at once on a client. Extra ones are silently ignored.
+Only 255 Highlight instances can be active per client. Extra ones are silently ignored. A Highlight with
+Enabled = false does not display, but still occupies one of the 255 available slots; destroy permanently
+disabled Highlight instances instead of leaving them disabled.
 """
 
 [[source]]
@@ -1195,13 +1197,13 @@ deprecated APIs to their modern replacements. Read via a stored copy from 2026-1
 id = "rbx-receipts"
 title = "MarketplaceService"
 url = "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService"
-author = "Roblox"
+author = "Roblox Corporation"
 type = "official-docs"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
-status = "RESEARCHED"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
 sections = ["ProcessReceipt"]
 timestamps = []
 knowledge = "The developer-product callback returns ProductPurchaseDecision. Check the actual product API before choosing an enum."
@@ -1210,28 +1212,28 @@ knowledge = "The developer-product callback returns ProductPurchaseDecision. Che
 id = "rbx-effective-odds"
 title = "Paid random items"
 url = "https://create.roblox.com/docs/production/monetization/paid-random-items"
-author = "Roblox"
+author = "Roblox Corporation"
 type = "official-docs"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
-status = "RESEARCHED"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
 sections = ["Item odds disclosures"]
 timestamps = []
-knowledge = "Review the currently attainable outcomes and actual odds before a paid roll, including modifiers."
+knowledge = "Review the currently attainable outcomes and actual odds before a paid roll, including modifiers. Positive probabilities must not be rounded down to 0%."
 
 [[source]]
 id = "rbx-prediction"
 title = "Server authority"
 url = "https://create.roblox.com/docs/projects/server-authority"
-author = "Roblox"
+author = "Roblox Corporation"
 type = "official-docs"
-published = "unknown"
+published = "2026-07-09"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
-status = "RESEARCHED"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
 sections = ["Workspace prerequisites"]
 timestamps = []
 knowledge = "Verify replication, input handling, deferred signals and fixed simulation when enabling prediction."
@@ -1240,27 +1242,46 @@ knowledge = "Verify replication, input handling, deferred signals and fixed simu
 id = "rbx-comfort"
 title = "Accessibility"
 url = "https://create.roblox.com/docs/production/publishing/accessibility"
-author = "Roblox"
+author = "Roblox Corporation"
 type = "official-docs"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
-status = "RESEARCHED"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
 sections = ["Reduced motion"]
 timestamps = []
 knowledge = "Respect the platform preference when selecting animation behavior."
 
 [[source]]
+id = "rbx-docs-raycast-params"
+title = "RaycastParams engine reference (ExcludeInstances and IncludeInstances)"
+url = "https://create.roblox.com/docs/reference/engine/datatypes/RaycastParams"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "2026-04-07"
+accessed = "2026-12-13"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["ExcludeInstances", "IncludeInstances", "FilterDescendantsInstances"]
+timestamps = []
+knowledge = """
+ExcludeInstances and IncludeInstances supersede FilterDescendantsInstances and AddToFilter for new raycast code.
+They can be combined for mixed filtering, with exclusions taking priority over inclusions. IncludeInstances = nil
+includes everything (most permissive), whereas IncludeInstances = {} includes nothing (most restrictive).
+"""
+
+[[source]]
 id = "profile-api"
 title = "ProfileStore API"
 url = "https://madstudioroblox.github.io/ProfileStore/api/"
-author = "MadStudioRoblox"
-type = "official-docs"
+author = "loleris (MadStudioRoblox)"
+type = "repo"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
+license = "Apache-2.0"
 status = "RESEARCHED"
 sections = ["Profile.LastSavedData"]
 timestamps = []
@@ -1270,13 +1291,13 @@ knowledge = "Use the persisted snapshot to check save confirmation. A local muta
 id = "aju-rollout"
 title = "Avatar Joint Upgrade on February 18"
 url = "https://devforum.roblox.com/t/action-required-avatar-joint-upgrade-on-february-18/5011479"
-author = "Roblox"
+author = "Roblox Corporation"
 type = "official-news"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
-status = "RESEARCHED"
+license = "Copyrighted forum post; facts only"
+status = "DOCUMENTED"
 sections = ["Rollout date"]
 timestamps = []
 knowledge = "The announced R15 rollout targets February 18, 2027. Recheck before shipping custom rigs."
@@ -1290,11 +1311,11 @@ type = "article"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
+license = "Copyrighted article; facts only"
 status = "RESEARCHED"
 sections = ["Starting HUD"]
 timestamps = []
-knowledge = "The guide identifies three destination shortcuts and a lower-left balance. No retention evidence."
+knowledge = "Secondary walkthrough article identifying three destination shortcuts and a lower-left balance. Low authority; no retention evidence."
 
 [[source]]
 id = "egg-ui"
@@ -1305,11 +1326,11 @@ type = "article"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
+license = "Copyrighted article; facts only"
 status = "RESEARCHED"
 sections = ["HUD image caption"]
 timestamps = []
-knowledge = "The guide identifies separate Shop and Index controls. Secondary observation only."
+knowledge = "Secondary walkthrough article identifying separate Shop and Index controls. Low authority; secondary observation only."
 
 [[source]]
 id = "cube-up"
@@ -1320,7 +1341,7 @@ type = "article"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
+license = "Copyrighted article; facts only"
 status = "RESEARCHED"
 sections = ["What went wrong / Design"]
 timestamps = []
@@ -1335,8 +1356,8 @@ type = "official-docs"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
-status = "RESEARCHED"
+license = "CC BY-SA 4.0"
+status = "DOCUMENTED"
 sections = ["Unwrap"]
 timestamps = []
 knowledge = "Review seams and preserve an existing UV set before unwrapping."
@@ -1350,11 +1371,11 @@ type = "official-docs"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
+license = "Rights retained by source; facts only"
 status = "RESEARCHED"
 sections = ["Overview"]
 timestamps = []
-knowledge = "Frame presentation consistency matters. This native Android library is outside the Luau runtime."
+knowledge = "Frame presentation consistency matters. General mobile principle only; this native Android library is outside the Luau runtime."
 
 [[source]]
 id = "feedback-thread"
@@ -1365,7 +1386,7 @@ type = "article"
 published = "unknown"
 accessed = "2026-12-13"
 access = "partial"
-license = "Rights retained by source. Link only. No redistribution assumed."
+license = "User-generated forum post; facts only"
 status = "RESEARCHED"
 sections = ["Discussion excerpts"]
 timestamps = []

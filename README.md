@@ -51,8 +51,8 @@ a source, and code says whether anyone has run it ([STANDARDS.md](STANDARDS.md))
 | Platform facts (limits, APIs, policy) | `DOCUMENTED` | Checked against Roblox/creator-docs at commit `f1ece7c` (2026-12-12) |
 | Market snapshot | `RESEARCHED` | Third-party trackers and Roblox's Q3 2026 results via press coverage. Every number is dated. |
 | Design guidance | `RESEARCHED` / `EXPERIMENTAL` | Labeled per claim |
-| Luau modules | `EXPERIMENTAL` | Strict analysis on 17 modules. 71 tests in Luau CLI, Lune and an isolated Studio server. See [scope](AUDIT.md). |
-| Studio visuals | Single client | [Desktop and emulated phone captures](playground/README.md#captured-evidence). Physical hardware and multiplayer remain open. |
+| Luau modules | `EXPERIMENTAL` | Strict `luau-lsp` analysis across `modules/`, `tests/` and `genres/`. 84 tests in Lune (prior 71-case baseline also ran in Luau CLI and Studio). See [scope](AUDIT.md). |
+| Studio visuals | Single client (`ec801b1`) | [Desktop and emulated phone captures](playground/README.md#captured-evidence). Post-refactor client modules, physical hardware and multiplayer remain open. |
 
 ## Quick start
 

@@ -81,8 +81,10 @@ format it yourself. Save size is rarely a problem (a value can hold 4,194,304 ch
 -- illustrative: server side, on profile load
 local now = os.time()
 local away = math.clamp(now - (data.lastOnline or now), 0, MAX_OFFLINE_SECONDS)
-local earned = incomePerSecond(data) * away * OFFLINE_EFFICIENCY
-ledger:credit(player, earned, "offline")
+local earned = math.floor(incomePerSecond(data) * away * OFFLINE_EFFICIENCY)
+if earned > 0 then
+	ledger:Credit(player, "Coins", earned, "offline")
+end
 ```
 
 Compute offline income on the server from saved state. Cap it. Show it in a "welcome back" panel with a

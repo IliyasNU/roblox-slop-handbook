@@ -17,11 +17,11 @@ limitations, genres and verification status) is the header comment at the top of
 |---|---|
 | Engine API names used by the Roblox-facing modules | Checked against the engine reference in Roblox/creator-docs (commit `f1ece7c`) [S:rbx-creator-docs] |
 | Static review | Done by the author |
-| Algorithm cross-check | Python ports of Spring, WeightedRandom selection, NumberFormat.abbreviate and ProgressionCurves.maxAffordable were run on 2026-12-13 and matched every spec expectation ([tests/algorithm_ports.py](../tests/algorithm_ports.py)). This checks the maths, not the Luau code |
-| Formatting and lint | StyLua and Selene passed locally |
-| Static types | luau-lsp with pinned Roblox definitions passed for 17 modules |
-| Unit tests | 13 logic specs plus Contracts, 71 cases passed in Luau CLI, Lune and Studio |
-| Integration | [Star Lab](../playground/README.md) ran in one Studio client and server |
+| Algorithm cross-check | Python ports of analytical Spring, WeightedRandom selection, NumberFormat.abbreviate and ProgressionCurves.maxAffordable assert every expectation and fail non-zero on drift ([tests/algorithm_ports.py](../tests/algorithm_ports.py)). This checks the maths, not the Luau code |
+| Formatting and lint | StyLua and Selene passed locally and in CI |
+| Static types | luau-lsp with pinned Roblox definitions passed for 17 modules, 14 test specs + runner, and genre config (`modules/`, `tests/`, `genres/`) |
+| Unit tests | 13 logic specs plus Contracts, 84 cases passed in Lune (including `RemoteGuard.connect` tests); prior 71-case baseline also ran in Luau CLI and Studio |
+| Integration | [Star Lab](../playground/README.md) ran in Studio at commit `ec801b1`; post-refactor client modules (`FloatingNumbers`, `ButtonFeedback`, `AnimatedCounter`, `CameraShake`) are pending Studio re-verification |
 
 See [the evidence matrix](../AUDIT.md#module-verification-matrix). Modules retain `EXPERIMENTAL` status.
 Check migration errors, callback contracts, network ownership and mobile budgets in the consuming game.
@@ -39,14 +39,14 @@ Check migration errors, callback contracts, network ownership and mobile budgets
 | [WeightedRandom](WeightedRandom/WeightedRandom.luau) | server | Drop tables, displayable odds, capped luck, pity | yes | RNG, simulators, procedural generation |
 | [NumberFormat](NumberFormat/NumberFormat.luau) | both | 1.23M, 1,234,567, 1h 02m | yes | simulators, incremental |
 | [ProgressionCurves](ProgressionCurves/ProgressionCurves.luau) | both | Cost curves, bulk buy, prestige, time to afford | yes | simulators, tycoons, incremental |
-| [Spring](Spring/Spring.luau) | client | Damped spring for bounce and smooth follow | yes | all UI and juice |
+| [Spring](Spring/Spring.luau) | client | Analytical O(1) damped spring for bounce and smooth follow | yes | all UI and juice |
 | [DataSchema](DataSchema/DataSchema.luau) | server | Versioned saves: defaults, migrations, reconcile | yes | all with saves |
 | [CurrencyLedger](CurrencyLedger/CurrencyLedger.luau) | server | Single writer of balances, coordinated debits, bounded local duplicate detection | yes | all with currency |
-| [RemoteGuard](RemoteGuard/RemoteGuard.luau) | server | Declarative remote validation (NaN-safe) and rate limiting | validators only | all networked |
+| [RemoteGuard](RemoteGuard/RemoteGuard.luau) | server | Declarative remote validation (NaN-safe, finite Vector3) and UserId-keyed rate limiting | yes (validators + connect) | all networked |
 | [CameraShake](CameraShake/CameraShake.luau) | client | Trauma-based screen shake with reduced-motion support [S:gdc-2016-eiserloh-cameras] | no (Roblox APIs) | destruction, fighting, shooters |
-| [FloatingNumbers](FloatingNumbers/FloatingNumbers.luau) | client | Pooled, merging world-space number popups | no (Roblox APIs) | simulators, RPG, destruction |
+| [FloatingNumbers](FloatingNumbers/FloatingNumbers.luau) | client | Pooled, merging world-space number popups (zero per-hit Instances) | no (Roblox APIs) | simulators, RPG, destruction |
 | [AnimatedCounter](AnimatedCounter/AnimatedCounter.luau) | client | Rolling, popping currency labels | no (Roblox APIs) | simulators, tycoons |
-| [ButtonFeedback](ButtonFeedback/ButtonFeedback.luau) | client | Hover, press, release and click sound for buttons | no (Roblox APIs) | all UI |
+| [ButtonFeedback](ButtonFeedback/ButtonFeedback.luau) | client | Hover, press, release (mouse, touch, gamepad) and click sound for buttons | no (Roblox APIs) | all UI |
 
 Not provided on purpose: **session-locked saving**. Use ProfileStore (Apache-2.0) [S:gh-profilestore] with
 DataSchema for migrations ([data-persistence](../engineering/data-persistence.md)).

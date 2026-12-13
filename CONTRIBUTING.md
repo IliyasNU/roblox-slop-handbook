@@ -27,7 +27,7 @@ Humans and agents follow the same rules.
 ```bash
 python3 scripts/check.py          # links, anchors, metadata, labels, citations, registry
 python3 scripts/build_sources.py  # regenerate SOURCES.md (check.py fails if it is stale)
-./scripts/check-luau.sh           # stylua, selene, luau-analyze, unit tests (toolchain needed)
+./scripts/check-luau.sh           # stylua, selene, luau-lsp analyze, unit tests (toolchain needed)
 ```
 
 The Luau toolchain versions are pinned in [`rokit.toml`](rokit.toml). Install

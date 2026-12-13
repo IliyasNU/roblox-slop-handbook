@@ -37,7 +37,7 @@ Measure on your own devices and replace these numbers. Record the measurements i
   [S:rbx-docs-performance]. Prefer `Emit` bursts on pre-configured emitters.
 - Keep meshes under 20,000 triangles each [S:rbx-docs-mesh-specs], and much lower for repeated props.
 - Turn off `CastShadow` on small props, and turn off `CanTouch` and `CanQuery` on decoration.
-- `Highlight`: at most 255 display per client [S:rbx-docs-highlight]. Each one has a cost, so use them for focus only.
+- `Highlight`: at most 255 slots per client, and instances with `Enabled = false` still consume a slot [S:rbx-docs-highlight]. Destroy unused highlights instead of permanently disabling them, and reserve them for focus only.
 - Check with **Render Stats** (Shift+F2) for draw calls, and the MicroProfiler for frame time [S:rbx-docs-performance].
 
 ## Streaming and large maps

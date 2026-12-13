@@ -126,8 +126,9 @@ A few frames of freeze on impact sell weight. Roblox cannot pause the shared wor
 
 - `BloomEffect` (`Intensity`, `Size`, `Threshold`) plus Neon material gives glow. Keep bloom subtle so UI text
   and the whole screen do not wash out.
-- `Highlight` gives outlines and fills for selection or rarity. At most 255 display at once per client, and extra
-  ones are silently ignored [S:rbx-docs-highlight]. Use them for focus, not for every item on the map.
+- `Highlight` gives outlines and fills for selection or rarity. At most 255 slots exist per client, extra ones
+  are silently ignored, and `Enabled = false` still consumes a slot [S:rbx-docs-highlight]. Destroy permanently
+  disabled highlights and reserve them for focus, not for every item on the map.
 
 ### Floating numbers and reward animations
 
