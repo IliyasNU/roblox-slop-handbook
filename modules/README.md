@@ -20,8 +20,8 @@ limitations, genres and verification status) is the header comment at the top of
 | Algorithm cross-check | Python ports of analytical Spring, WeightedRandom selection, NumberFormat.abbreviate and ProgressionCurves.maxAffordable assert every expectation and fail non-zero on drift ([tests/algorithm_ports.py](../tests/algorithm_ports.py)). This checks the maths, not the Luau code |
 | Formatting and lint | StyLua and Selene passed locally and in CI |
 | Static types | luau-lsp with pinned Roblox definitions passed for 17 modules, 14 test specs + runner, and genre config (`modules/`, `tests/`, `genres/`) |
-| Unit tests | 13 logic specs plus Contracts, 84 cases passed in Lune (including `RemoteGuard.connect` tests); prior 71-case baseline also ran in Luau CLI and Studio |
-| Integration | [Star Lab](../playground/README.md) ran in Studio at commit `ec801b1`; post-refactor client modules (`FloatingNumbers`, `ButtonFeedback`, `AnimatedCounter`, `CameraShake`) are pending Studio re-verification |
+| Unit tests | 13 logic specs plus Contracts, 89 cases passed in Lune, Luau CLI and Studio |
+| Integration | [Star Lab](../playground/README.md) ran in Studio after the refactor, including motion controls and emulated phone rotation |
 
 See [the evidence matrix](../AUDIT.md#module-verification-matrix). Modules retain `EXPERIMENTAL` status.
 Check migration errors, callback contracts, network ownership and mobile budgets in the consuming game.

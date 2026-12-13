@@ -12,6 +12,7 @@
 		tbl:RollWithPity(state: PityState, rule: PityRule, luck: Luck?): (Entry, boolean)
 		                                     -- the boolean is true when pity forced the result
 		WeightedRandom.formatPercent(probability: number, decimals: number?): string  -- "12.5%"
+		WeightedRandom.formatOdds(odds: { Odd }): { string } -- same order, rounded as a group
 	TYPES
 		Entry    = { id: string, weight: number, tier: number? }   -- tier: 1 = common ... higher = rarer
 		Luck     = { multiplier: number, minTier: number }         -- multiplies weights of tier >= minTier
@@ -23,8 +24,10 @@
 	USAGE (server)
 		local eggs = WeightedRandom.new(Config.EggTables.basic)
 		local state = profile.Data.pity.basic      -- { counter = 0 }
-		local entry, forced = eggs:RollWithPity(state, { threshold = 50, minTier = 4 })
-		-- show odds before any purchase: eggs:OddsWithPity(state, rule, currentLuck)
+		local rule = { threshold = 50, minTier = 4 }
+        local labels = WeightedRandom.formatOdds(eggs:OddsWithPity(state, rule, currentLuck))
+        -- Show the labels and rounding notice. Recheck offer state before committing.
+        local entry, forced = eggs:RollWithPity(state, rule, currentLuck)
 	BEHAVIOR   Odds covers ordinary rolls. OddsWithPity returns eligible rows for the next roll.
 	           Luck multipliers are clamped to maxLuckMultiplier (default 10).
 	ERRORS     Invalid entries (empty list, duplicate ids, non-positive or non-finite weights) raise at
@@ -214,8 +217,18 @@ function WeightedRandom.RollWithPity(
 	return entry, forced
 end
 
+local function percentText(percent: number, places: number): string
+	local text = string.format("%." .. places .. "f", percent)
+	if places > 0 then
+		text = string.gsub(text, "0+$", "")
+		text = string.gsub(text, "%.$", "")
+	end
+	return text .. "%"
+end
+
+-- Compact single labels. Increase precision when rounding would imply certainty.
 function WeightedRandom.formatPercent(probability: number, decimals: number?): string
-	assert(isFinite(probability) and probability >= 0, "probability must be finite and non-negative")
+	assert(isFinite(probability) and probability >= 0 and probability <= 1, "expected probability in [0, 1]")
 	local places = if decimals == nil then 2 else decimals
 	assert(
 		isFinite(places) and places >= 0 and places <= 10 and places % 1 == 0,
@@ -224,20 +237,65 @@ function WeightedRandom.formatPercent(probability: number, decimals: number?): s
 	if probability == 0 then
 		return "0%"
 	end
-	local text = string.format("%." .. places .. "f", probability * 100)
-	-- Never display a positive drop chance as "0%" (required for Paid Random Items disclosure).
-	if tonumber(text) == 0 then
-		if places == 0 then
-			return "<1%"
+	if probability == 1 then
+		return "100%"
+	end
+	for digits = places, 10 do
+		local label = percentText(probability * 100, digits)
+		if label ~= "0%" and label ~= "100%" then
+			return label
 		end
-		return "<0." .. string.rep("0", places - 1) .. "1%"
 	end
-	-- Trim trailing zeros but keep at least one digit: 12.50 -> 12.5, 10.00 -> 10
-	if string.find(text, "%.") then
-		text = string.gsub(text, "0+$", "")
-		text = string.gsub(text, "%.$", "")
+	return if probability < 0.5 then "<0.0000000001%" else ">99.9999999999%"
+end
+
+-- Format a normalized offer once when it changes. Allocate whole decimal units
+-- by largest remainder. Ties follow source order and input rows remain untouched.
+function WeightedRandom.formatOdds(odds: { Odd }): { string }
+	local total = 0
+	local places = 4
+	for _, row in odds do
+		local p = row.probability
+		assert(isFinite(p) and p >= 0 and p <= 1, "invalid probability")
+		total += p
+		-- Keep four decimal places beyond the first significant percentage digit.
+		if p > 0 then
+			while places < 10 and p * 100 * 10 ^ (places - 4) < 1 do
+				places += 1
+			end
+			assert(p * 100 * 10 ^ (places - 4) >= 1, "odds need more than ten decimal places")
+		end
 	end
-	return text .. "%"
+	assert(math.abs(total - 1) < 1e-12, "expected a complete probability distribution")
+	local factor = 10 ^ places
+	local remaining = 100 * factor
+	local units: { number } = {}
+	local order: { number } = {}
+	local fractions: { number } = {}
+	for i, row in ipairs(odds) do
+		local value = row.probability / total * (100 * factor)
+		units[i] = math.floor(value)
+		remaining -= units[i]
+		fractions[i] = value - units[i]
+		if fractions[i] > 0 then
+			table.insert(order, i)
+		end
+	end
+	assert(remaining >= 0 and remaining <= #order, "cannot reconcile percentage precision")
+	table.sort(order, function(a: number, b: number)
+		if fractions[a] == fractions[b] then
+			return a < b
+		end
+		return fractions[a] > fractions[b]
+	end)
+	for i = 1, remaining do
+		units[order[i]] += 1
+	end
+	local labels: { string } = {}
+	for i, value in ipairs(units) do
+		labels[i] = percentText(value / factor, places)
+	end
+	return labels
 end
 
 return WeightedRandom

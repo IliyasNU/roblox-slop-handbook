@@ -140,13 +140,16 @@ local function layout()
 	-- Note: Audit.server.luau disables CharacterAutoLoads, so those touch overlays do not render in this fixture.
 	local wide = hud.AbsoluteSize.Y < 450 and hud.AbsoluteSize.X > hud.AbsoluteSize.Y * 1.42
 	if wide then
-		total.Position = UDim2.fromScale(0.5, 0.14)
+		-- Leave space for the full counter pulse and simultaneous button hover.
+		total.Position = UDim2.fromScale(0.40, 0.14)
+		total.Size = UDim2.new(0.46, 0, 0, 48)
 		collect.Position = UDim2.fromScale(0.5, 0.80)
 		collect.Size = UDim2.new(0.28, 0, 0, 50)
 		motion.Position = UDim2.fromScale(0.84, 0.14)
 		motion.Size = UDim2.new(0.24, 0, 0, 44)
 	else
 		total.Position = UDim2.fromScale(0.5, 0.12)
+		total.Size = UDim2.new(0.58, 0, 0, 48)
 		collect.Position = UDim2.fromScale(0.5, 0.74)
 		collect.Size = UDim2.new(0.6, 0, 0, 54)
 		motion.Position = UDim2.fromScale(0.5, 0.91)
@@ -157,6 +160,18 @@ layout()
 life:Connect(hud:GetPropertyChangedSignal("AbsoluteSize"), layout)
 local counter =
 	life:Add(require(m.AnimatedCounter.AnimatedCounter).new(total, { prefix = "STARS   ", reducedMotion = reduced }))
+-- Compare actual bounds at peak pulse and hover, including both border strokes.
+if hud.AbsoluteSize.Y < 450 and hud.AbsoluteSize.X > hud.AbsoluteSize.Y * 1.42 then
+	local counterScale = total:FindFirstChildOfClass("UIScale")
+	local motionScale = motion:FindFirstChildOfClass("UIScale")
+	counterScale.Scale = 1.12
+	motionScale.Scale = 1.06
+	run.RenderStepped:Wait()
+	local gap = motion.AbsolutePosition.X - total.AbsolutePosition.X - total.AbsoluteSize.X
+	counterScale.Scale = 1
+	motionScale.Scale = 1
+	assert(gap >= 8, "counter overlaps motion control during pulse")
+end
 local function redraw()
 	motion.Text = if reduced() then "Motion: low" else "Motion: full"
 	if reduced() then

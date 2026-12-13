@@ -6,8 +6,8 @@
 	           repeated effects cheap and give a hard cap on how many exist.
 	API
 		ObjectPool.new(config: Config): ObjectPool
-		pool:Acquire(): any?            -- nil only when `max` objects are already in use
-		pool:Release(object: any)       -- returns an object to the pool (double release is ignored)
+		pool:Acquire(): any?            -- nil at capacity or if a callback destroys the pool
+		pool:Release(object: any)       -- returns an object to the pool (duplicate and post-destroy returns are ignored)
 		pool:Prewarm(count: number)     -- create objects ahead of time (respects `max`)
 		pool:CountFree(): number
 		pool:CountInUse(): number
@@ -103,6 +103,10 @@ local function createOne(self: ObjectPool): any?
 	end
 	local object = self._config.create()
 	assert(object ~= nil, "config.create returned nil")
+	if self._destroyed then
+		destroyItem(self, object)
+		return nil
+	end
 	assert(not self._known[object], "factory returned a duplicate object")
 	self._known[object] = true
 	self._count += 1
@@ -116,6 +120,10 @@ local function prepare(self: ObjectPool, object: any, callback: (any) -> ())
 	end)
 	if ok then
 		return
+	end
+	-- Destroy already detached and disposed every known item, even if reset raised.
+	if self._destroyed then
+		error(err, 0)
 	end
 	self._known[object] = nil
 	self._inUse[object] = nil
@@ -136,12 +144,18 @@ function ObjectPool.Acquire(self: ObjectPool): any?
 	self._inUse[object] = true
 	if self._config.onAcquire then
 		prepare(self, object, self._config.onAcquire)
+		if self._destroyed or not self._inUse[object] then
+			return nil
+		end
 	end
 	return object
 end
 
 function ObjectPool.Release(self: ObjectPool, object: any)
-	assert(not self._destroyed, "ObjectPool:Release called after Destroy")
+	-- Delayed effect returns can outlive the owning scene.
+	if self._destroyed then
+		return
+	end
 	assert(self._known[object], "ObjectPool:Release got an object this pool did not create")
 	if not self._inUse[object] then
 		return -- already free: ignore double release
@@ -149,6 +163,9 @@ function ObjectPool.Release(self: ObjectPool, object: any)
 	self._inUse[object] = nil
 	if self._config.reset then
 		prepare(self, object, self._config.reset)
+		if self._destroyed then
+			return
+		end
 	end
 	table.insert(self._free, object)
 end
@@ -163,6 +180,9 @@ function ObjectPool.Prewarm(self: ObjectPool, count: number)
 		end
 		if self._config.reset then
 			prepare(self, object, self._config.reset)
+			if self._destroyed then
+				return
+			end
 		end
 		table.insert(self._free, object)
 	end

@@ -17,7 +17,7 @@ its library for test convenience. Keep the ledger, authorization and profile cod
 
 ## Reproduce the checks
 
-1. Check the server output for `84 passed, 0 failed`. Two observer warnings, one cleanup warning and one pool
+1. Check the server output for `89 passed, 0 failed`. Two observer warnings, one cleanup warning and one pool
    destroy warning are deliberate. The [builder](../scripts/build_playground.py) maps the CLI imports into
    temporary Studio copies. Inspect `workspace:GetAttribute("SpecsPassed")` and
    `LocalPlayer.PlayerGui.LabHUD:GetAttribute("ChecksPassed")` in their respective contexts. Both must be true.
@@ -39,8 +39,13 @@ its library for test convenience. Keep the ledger, authorization and profile cod
 
 ## Captured evidence
 
-All images are original Studio captures taken at commit `ec801b1` (prior to the subsequent `FloatingNumbers`
-refactor and wide-phone touch-zone layout adjustment; re-capture in Studio after rebuilding `HandbookLab.rbxlx`).
+On a 750 × 323 landscape HUD, the counter and Motion button now have 85 pixels between them
+at rest and a minimum observed gap of 66.4 during a reward. Start Play in landscape to exercise
+the client check for simultaneous pulse and hover. Rotate to portrait, then back to landscape.
+
+![Updated landscape HUD after one reward](screens/wide-pulse-safe.jpg)
+
+The older images below were captured at `ec801b1`.
 The desktop frames show separate runs of the action with different balances.
 
 ![Desktop reward during count-up and spark expansion](screens/pop.jpg)

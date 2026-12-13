@@ -6,6 +6,13 @@ updated: 2026-12-13
 
 # Changelog
 
+## PR 1 follow-up (2026-12-13)
+
+- Added adaptive single percentages and balanced full-table labels in WeightedRandom.
+- Kept pool counters at zero during callback teardown and ignored late releases.
+- Reserved room for the animated total on wide phones and added a Studio layout probe.
+- Verified 89 cases in Luau CLI, Lune and Studio. See [the follow-up](AUDIT.md#pr-1-follow-up-verification).
+
 ## 0.3.0: 2026-12-13 (iteration 3, peer-review engineering hardening)
 
 ### Fixed
@@ -53,8 +60,7 @@ updated: 2026-12-13
 
 ### Not verified
 
-- Roblox Studio runtime tests and updated Star Lab screenshots were **not** re-run after these changes; Studio evidence
-  in [AUDIT.md](AUDIT.md) and `playground/screens/` reflects commit `ec801b1`.
+- Studio verification was pending at `e4e469e` and completed in the follow-up above.
 - Multi-client tests, physical mobile hardware profiling, gamepad hardware, and audio playback remain unverified.
 
 ## 0.2.0: 2026-12-13 (iteration 2, audit, Studio lab and CI gating)
