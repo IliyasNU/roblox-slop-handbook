@@ -56,17 +56,35 @@ type Fields = {
 	_owned: boolean,
 	_uiScale: UIScale,
 	_popTween: Tween?,
+	_destroyed: boolean,
 }
 export type AnimatedCounter = typeof(setmetatable({} :: Fields, AnimatedCounter))
 
+local MAX_STEP_DT = 0.1
+
+local function isFinite(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
 local function defaultFormat(n: number): string
-	local digits = string.format("%.0f", math.floor(math.abs(n) + 0.5))
+	local rounded = math.floor(math.abs(n) + 0.5)
+	if rounded == 0 then
+		return "0"
+	end
+	local digits = string.format("%.0f", rounded)
 	local formatted = string.reverse((string.gsub(string.reverse(digits), "(%d%d%d)", "%1,")))
 	formatted = string.gsub(formatted, "^,", "")
 	return (if n < 0 then "-" else "") .. formatted
 end
 
 function AnimatedCounter.new(label: TextLabel, config: Config?): AnimatedCounter
+	local cfg: Config = config or {}
+	if cfg.duration ~= nil then
+		assert(isFinite(cfg.duration) and cfg.duration >= 0, "duration must be finite and >= 0")
+	end
+	if cfg.popScale ~= nil then
+		assert(isFinite(cfg.popScale) and cfg.popScale > 0, "popScale must be finite and > 0")
+	end
 	local uiScale = label:FindFirstChildOfClass("UIScale")
 	local owned = uiScale == nil
 	if uiScale == nil then
@@ -76,7 +94,7 @@ function AnimatedCounter.new(label: TextLabel, config: Config?): AnimatedCounter
 	end
 	local fields: Fields = {
 		_label = label,
-		_config = config or {},
+		_config = cfg,
 		_displayed = 0,
 		_from = 0,
 		_to = 0,
@@ -86,6 +104,7 @@ function AnimatedCounter.new(label: TextLabel, config: Config?): AnimatedCounter
 		_owned = owned,
 		_uiScale = uiScale :: UIScale,
 		_popTween = nil,
+		_destroyed = false,
 	}
 	local self = setmetatable(fields, AnimatedCounter)
 	self:Set(0, true)
@@ -106,7 +125,7 @@ local function reduced(self: AnimatedCounter): boolean
 end
 
 local function pop(self: AnimatedCounter)
-	local scale = self._config.popScale or 1.12
+	local scale = if self._config.popScale == nil then 1.12 else self._config.popScale
 	if scale == 1 or reduced(self) then
 		return
 	end
@@ -124,13 +143,15 @@ local function pop(self: AnimatedCounter)
 end
 
 function AnimatedCounter.Set(self: AnimatedCounter, value: number, instant: boolean?)
-	if value ~= value or value == math.huge or value == -math.huge then
+	if self._destroyed or not isFinite(value) then
 		return
 	end
+	local duration = if self._config.duration == nil then 0.45 else self._config.duration
 	local increased = value > self._to
-	if instant or reduced(self) or (self._config.duration or 0.45) <= 0 then
+	if instant or reduced(self) or duration <= 0 then
 		if self._popTween then
 			self._popTween:Cancel()
+			self._popTween = nil
 		end
 		self._uiScale.Scale = self._base
 		if self._connection then
@@ -143,6 +164,9 @@ function AnimatedCounter.Set(self: AnimatedCounter, value: number, instant: bool
 		render(self)
 		return
 	end
+	if self._connection == nil and value == self._displayed and value == self._to then
+		return
+	end
 	self._from = self._displayed
 	self._to = value
 	self._elapsed = 0
@@ -153,13 +177,17 @@ function AnimatedCounter.Set(self: AnimatedCounter, value: number, instant: bool
 		return
 	end
 	self._connection = RunService.RenderStepped:Connect(function(dt: number)
-		local duration = self._config.duration or 0.45
-		if reduced(self) then
+		if self._destroyed then
+			return
+		end
+		local activeDuration = if self._config.duration == nil then 0.45 else self._config.duration
+		if reduced(self) or activeDuration <= 0 then
 			self:Set(self._to, true)
 			return
 		end
-		self._elapsed += dt
-		local alpha = math.clamp(self._elapsed / duration, 0, 1)
+		local step = if dt == dt and dt > 0 then math.min(dt, MAX_STEP_DT) else 0
+		self._elapsed += step
+		local alpha = math.clamp(self._elapsed / activeDuration, 0, 1)
 		local eased = 1 - (1 - alpha) ^ 3
 		self._displayed = self._from + (self._to - self._from) * eased
 		if alpha >= 1 then
@@ -179,12 +207,17 @@ function AnimatedCounter.GetDisplayed(self: AnimatedCounter): number
 end
 
 function AnimatedCounter.Destroy(self: AnimatedCounter)
+	if self._destroyed then
+		return
+	end
+	self._destroyed = true
 	if self._connection then
 		self._connection:Disconnect()
 		self._connection = nil
 	end
 	if self._popTween then
 		self._popTween:Cancel()
+		self._popTween = nil
 	end
 	if self._owned then
 		self._uiScale:Destroy()

@@ -53,15 +53,46 @@ type Fields = {
 	_inUse: { [any]: boolean },
 	_known: { [any]: boolean },
 	_count: number,
+	_destroyed: boolean,
 }
 export type ObjectPool = typeof(setmetatable({} :: Fields, ObjectPool))
+
+local function isFinite(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local function destroyItem(self: ObjectPool, object: any)
+	local destroy = self._config.destroy
+	local ok, err = pcall(function()
+		if destroy then
+			destroy(object)
+		elseif typeof(object) == "Instance" then
+			(object :: any):Destroy()
+		end
+		return true
+	end)
+	if not ok then
+		local report: any = warn or print -- warn is a Roblox global
+		report("[ObjectPool] failed to destroy an item: " .. tostring(err))
+	end
+end
 
 function ObjectPool.new(config: Config): ObjectPool
 	assert(type(config) == "table" and type(config.create) == "function", "ObjectPool.new needs config.create")
 	if config.max ~= nil then
-		assert(config.max >= 1 and config.max == math.floor(config.max), "config.max must be a positive integer")
+		assert(
+			isFinite(config.max) and config.max >= 1 and config.max == math.floor(config.max),
+			"config.max must be a finite positive integer"
+		)
 	end
-	local fields: Fields = { _config = config, _free = {}, _inUse = {}, _known = {}, _count = 0 }
+	local fields: Fields = {
+		_config = config,
+		_free = {},
+		_inUse = {},
+		_known = {},
+		_count = 0,
+		_destroyed = false,
+	}
 	return setmetatable(fields, ObjectPool)
 end
 
@@ -89,15 +120,12 @@ local function prepare(self: ObjectPool, object: any, callback: (any) -> ())
 	self._known[object] = nil
 	self._inUse[object] = nil
 	self._count -= 1
-	if self._config.destroy then
-		self._config.destroy(object)
-	elseif typeof(object) == "Instance" then
-		(object :: any):Destroy()
-	end
+	destroyItem(self, object)
 	error(err, 0)
 end
 
 function ObjectPool.Acquire(self: ObjectPool): any?
+	assert(not self._destroyed, "ObjectPool:Acquire called after Destroy")
 	local object = table.remove(self._free)
 	if object == nil then
 		object = createOne(self)
@@ -113,6 +141,7 @@ function ObjectPool.Acquire(self: ObjectPool): any?
 end
 
 function ObjectPool.Release(self: ObjectPool, object: any)
+	assert(not self._destroyed, "ObjectPool:Release called after Destroy")
 	assert(self._known[object], "ObjectPool:Release got an object this pool did not create")
 	if not self._inUse[object] then
 		return -- already free: ignore double release
@@ -125,6 +154,8 @@ function ObjectPool.Release(self: ObjectPool, object: any)
 end
 
 function ObjectPool.Prewarm(self: ObjectPool, count: number)
+	assert(not self._destroyed, "ObjectPool:Prewarm called after Destroy")
+	assert(isFinite(count) and count >= 0 and count == math.floor(count), "Prewarm count must be a finite integer >= 0")
 	for _ = 1, count do
 		local object = createOne(self)
 		if object == nil then
@@ -146,18 +177,18 @@ function ObjectPool.CountInUse(self: ObjectPool): number
 end
 
 function ObjectPool.Destroy(self: ObjectPool)
-	local destroy = self._config.destroy
-	for object in self._known do
-		if destroy then
-			destroy(object)
-		elseif typeof(object) == "Instance" then
-			(object :: any):Destroy()
-		end
+	if self._destroyed then
+		return
 	end
+	self._destroyed = true
+	local known = self._known
 	self._free = {}
 	self._inUse = {}
 	self._known = {}
 	self._count = 0
+	for object in known do
+		destroyItem(self, object)
+	end
 end
 
 return ObjectPool

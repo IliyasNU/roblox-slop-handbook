@@ -57,10 +57,17 @@ end
 
 local function isArray(value: { [any]: any }): boolean
 	local count = 0
-	for _ in value do
+	local maxIndex = 0
+	for key in value do
+		if type(key) ~= "number" or key < 1 or key % 1 ~= 0 then
+			return false
+		end
 		count += 1
+		if key > maxIndex then
+			maxIndex = key
+		end
 	end
-	return count > 0 and #value == count
+	return count > 0 and maxIndex == count
 end
 
 local function reconcile(target: { [any]: any }, template: { [any]: any })
@@ -80,8 +87,10 @@ local function reconcile(target: { [any]: any }, template: { [any]: any })
 end
 
 function DataSchema.new(definition: Definition): DataSchema
+	assert(type(definition) == "table", "definition must be a table")
 	assert(
 		type(definition.version) == "number"
+			and definition.version == definition.version
 			and definition.version < math.huge
 			and definition.version >= 1
 			and definition.version == math.floor(definition.version),
@@ -103,6 +112,7 @@ function DataSchema.Defaults(self: DataSchema): { [string]: any }
 end
 
 function DataSchema.Reconcile(self: DataSchema, data: { [string]: any }): { [string]: any }
+	assert(type(data) == "table", "Reconcile expects a table")
 	reconcile(data, self._definition.defaults)
 	return data
 end
@@ -112,15 +122,17 @@ function DataSchema.Migrate(self: DataSchema, data: { [string]: any }?): ({ [str
 	if data == nil then
 		return self:Defaults(), { from = target, to = target, newerThanSchema = false, migrated = false }
 	end
-	local current: { [string]: any } = data
-	local from = if current.version == nil then 1 else current.version
-	assert(type(from) == "number" and from >= 1 and from < math.huge and from % 1 == 0, "invalid saved version")
+	assert(type(data) == "table", "Migrate expects a table or nil")
+	local from = if data.version == nil then 1 else data.version
+	assert(
+		type(from) == "number" and from == from and from >= 1 and from < math.huge and from % 1 == 0,
+		"invalid saved version"
+	)
 	if from > target then
-		return current, { from = from, to = from, newerThanSchema = true, migrated = false }
+		return data, { from = from, to = from, newerThanSchema = true, migrated = false }
 	end
-	if from < target then
-		current = deepCopy(current)
-	end
+	-- Always deep-copy before migrating or reconciling so Migrate never mutates the caller's table.
+	local current: { [string]: any } = deepCopy(data)
 	local migrations = self._definition.migrations or {}
 	for step = from + 1, target do
 		local result = migrations[step](current)
