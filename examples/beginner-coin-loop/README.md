@@ -59,6 +59,27 @@ rojo serve examples/beginner-coin-loop/default.project.json
 
 `TESTED` — Test: December 14, 2026, Studio 0.750.0.7502041 on Windows, one desktop client. In the standalone Rojo build we moved the character through the coin twice, stepping away each time. The HUD and replicated value advanced from 0 to 1 to 2. The coin hid and reappeared both times. The server reported 2 at the end.
 
-This is a shared pickup with one cooldown for the whole server. Balances reset on leaving. We did not test simultaneous players, physical phones, manual script installation or live Rojo plugin sync. The example teaches one interaction. A production economy also needs server-side validation and persistence.
+### Two players, one coin
+
+In Studio’s **Server & Clients** mode, choose two clients and press Play. Start both avatars a few steps from the same coin. Move them through it together, walk away, then let the player who missed it collect the next one.
+
+| Checkpoint | Server balances A / B | Coin on both clients |
+|---|---|---|
+| Join | 0 / 0 | Visible |
+| Both approach together | 0 / 1 | Hidden |
+| Three seconds later | 0 / 1 | Visible |
+| A collects alone | 1 / 1 | Hidden |
+| Next respawn | 1 / 1 | Visible |
+
+Test: December 14, 2026, Windows Studio 0.750.0.7502041. A temporary test script started both walks in the same server step. Both local counters matched their respective server values at each checkpoint. Either player can win. Check that the combined balance rises by exactly one per pickup. We did not measure the precise ordering of physics contacts.
+
+### Phone emulator
+
+<img src="screens/a06-landscape.jpg" width="72%" alt="Galaxy A06 landscape at spawn with the counter above the coin and both touch controls visible">
+<img src="screens/iphone-portrait.jpg" width="22%" alt="iPhone 17 Pro portrait after the second pickup with the coin visible again">
+
+Test: December 14, 2026, same Studio version, one client. Start with **Samsung Galaxy A06** in landscape. Collect once, switch to **iPhone 17 Pro** in portrait, then collect again. The badge advanced from 0 to 1 to 2 and stayed clear of the menu, thumbstick and jump button. The camera can move the coin near the edge on rotation. Turn toward the path if you lose sight of it.
+
+We used scripted character movement. Thumbstick handling, physical phones, manual script installation and live Rojo plugin sync remain unverified. The coin has a shared cooldown and balances reset on leaving.
 
 [Watch the client and server exercise](../../docs/videos.md#who-owns-the-coin-count) · [Next multiplayer lesson](../../docs/learning-paths/first-multiplayer-game.md)

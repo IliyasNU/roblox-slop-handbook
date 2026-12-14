@@ -4,12 +4,15 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Documentation, links, citations and source registry
@@ -22,7 +25,7 @@ jobs:
   luau:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Rokit
         run: |
           cd "$RUNNER_TEMP"
@@ -38,7 +41,7 @@ jobs:
         run: ./scripts/check-luau.sh
       - name: Build local validation place
         run: python3 scripts/build_playground.py
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Build both beginner projects
@@ -47,7 +50,7 @@ jobs:
           rojo build examples/beginner-coin-loop/play.project.json -o build/BeginnerCoinLoop.rbxlx
           python3 scripts/check_coin_build.py
       - name: Share playable Studio examples
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: studio-examples
           if-no-files-found: error

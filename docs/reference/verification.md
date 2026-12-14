@@ -33,7 +33,7 @@ A single badge hides too much. For every reusable module (`modules/`) and runnab
 - **Static types:** strict `luau-lsp analyze` against pinned Roblox engine definitions
 - **Unit tests:** Lune / Luau CLI pure-logic specs (`tests/run.luau`)
 - **Roblox Studio runtime:** single-client Play test in a disposable Studio place (`examples/star-lab/`)
-- **Multiplayer testing:** two or more live clients (currently **not verified** across modules)
+- **Multiplayer testing:** two or more clients sharing a Studio server. The two runnable places have focused checks. Module-wide coverage remains open.
 - **Physical mobile / gamepad / audio:** real device testing (currently **not verified**; Star Lab captures used Studio's phone emulator)
 
 ## Current repository snapshot (2026-12-14)
@@ -43,8 +43,8 @@ A single badge hides too much. For every reusable module (`modules/`) and runnab
 | Platform APIs & limits | `DOCUMENTED` | Checked against Roblox/creator-docs (`f1ece7c`, 2026-12-12) | Monthly Roblox releases require ongoing re-checks |
 | Market snapshot | `RESEARCHED` | Dated Nov–Dec 2026 third-party trackers & press coverage | Needs fresh cohort snapshot before choosing a commercial project |
 | Reusable Luau modules (17) | `EXPERIMENTAL` | StyLua, Selene, strict `luau-lsp`, 89 unit tests (Lune, Luau CLI, Studio server), single-client Star Lab probes | Multi-client contention, live DataStore/ProfileStore failure drills, physical phones, audio, gamepads |
-| Star Lab (`examples/star-lab/`) | `EXPERIMENTAL` | Single-client Studio Play + iPhone 17 Pro emulator captures (`2026-12-13`) | Physical hardware, live character touch controls, multiplayer |
-| Beginner Coin Loop (`examples/beginner-coin-loop/`) | `TESTED` | Test: [two pickups and two respawns](../../examples/beginner-coin-loop/README.md#what-we-verified) on one Windows Studio client, 2026-12-14. Server and HUD ended at 2. | Multiplayer, physical phones, manual paste, plugin sync |
+| Star Lab (`examples/star-lab/`) | `EXPERIMENTAL` | [Two-client wallet check](../../examples/star-lab/README.md#two-client-check), Galaxy A06 and iPhone 17 Pro touch input | Physical hardware, live character controls, reconnects |
+| Beginner Coin Loop (`examples/beginner-coin-loop/`) | `TESTED` | Test: [two clients sharing a coin](../../examples/beginner-coin-loop/README.md#two-players-one-coin) and separate Galaxy A06 and iPhone 17 Pro emulator checks, 2026-12-14 | Physical phones, thumbstick input, manual paste, plugin sync |
 
 ## Recording a Studio result
 
