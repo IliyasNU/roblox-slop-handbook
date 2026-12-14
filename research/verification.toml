@@ -276,8 +276,9 @@ linted = true
 typechecked = false
 unit_tests = "runs all 89 server specs inside Studio"
 studio_single_client = "2026-12-13 (desktop + iPhone 17 Pro emulator captures)"
-multiplayer = "unverified"
+multiplayer = "2026-12-14 Studio server and two clients. A, both, B collections produced separate settled balances of 25/0, 50/25 and 50/50."
 physical_mobile = "unverified"
+studio_emulator = "2026-12-14 Galaxy A06 landscape, iPhone 17 Pro portrait and landscape. Collect reached 25, 50 and 75. Low motion persisted across rotation."
 notes = "Disposable local place only; disables CharacterAutoLoads so live touch thumbstick/jump controls are not shown."
 
 [[item]]
@@ -306,6 +307,7 @@ linted = true
 typechecked = true
 unit_tests = "Rojo XML smoke checks only. No isolated gameplay unit tests."
 studio_single_client = "2026-12-14 Windows Studio 0.750.0.7502041, standalone Rojo build. Two physical contacts separated by a cooldown. HUD 0 to 1 to 2, two hides and respawns, final server balance 2."
-multiplayer = "unverified"
+multiplayer = "2026-12-14 Studio server and two clients. Overlapping pickup attempts yielded one point, then the other player collected after respawn. Both HUDs matched."
 physical_mobile = "unverified"
-notes = "See examples/beginner-coin-loop/screens/. Manual paste and plugin sync not exercised."
+studio_emulator = "2026-12-14 Galaxy A06 landscape to iPhone 17 Pro portrait. Scripted walks, counter 0 to 1 to 2, default touch controls visible."
+notes = "See examples/beginner-coin-loop/screens/. Manual paste, thumbstick input and plugin sync not exercised."

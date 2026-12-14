@@ -6,6 +6,11 @@ updated: 2026-12-14
 
 # Changelog
 
+## 2026-12-14 · Studio multiplayer and mobile checks
+
+- Updated checkout, Python setup and artifact upload to releases using Node.js 24. Pinned their commits and limited the workflow token to read access.
+- Recorded separate two-client tests for [shared coins](examples/beginner-coin-loop/README.md#two-players-one-coin) and [independent wallets](examples/star-lab/README.md#two-client-check), plus [phone emulator captures](examples/star-lab/README.md#touch-and-rotation).
+
 ## 2026-12-14 · Playable examples and video workshops
 
 - Fixed repeat pickups and updated the [first script](docs/getting-started/first-script.md). Verified the [standalone place](examples/beginner-coin-loop/README.md#what-we-verified) in Studio.

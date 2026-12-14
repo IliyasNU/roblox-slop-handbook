@@ -85,14 +85,14 @@ Agents should start at [`AGENTS.md`](AGENTS.md) (or [`CLAUDE.md`](CLAUDE.md) for
 Runnable projects live in [`examples/`](examples/README.md) so you can open, tweak, and break working code without untangling the rest of the repository:
 
 - **[Beginner Coin Loop](examples/beginner-coin-loop/README.md)** — walk through a coin twice and compare the server balance with the HUD. [See the Studio test](examples/beginner-coin-loop/README.md#what-we-verified).
-- **[Star Lab](examples/star-lab/README.md)** — disposable Studio place that runs all 89 module unit specs plus an interactive reward HUD and feedback scene (`EXPERIMENTAL`, single-client Studio + phone emulator captures).
+- **[Star Lab](examples/star-lab/README.md)** — disposable Studio place that runs all 89 module unit specs plus an interactive reward HUD and feedback scene (`EXPERIMENTAL`, two-client balance check and phone emulator captures).
 - **[Economy Simulator](examples/economy-simulator/README.md)** — zero-dependency Python CLI that simulates upgrade progression and flags dead walls (`EXPERIMENTAL`, CLI smoke-tested).
 
 Below is a real Roblox Studio phone-emulator capture from **Star Lab** (`examples/star-lab/`) showing the reward HUD after a server-confirmed collection with safe spacing between the counter and motion toggle:
 
 ![Star Lab running in Roblox Studio on an emulated landscape phone showing the Stars counter, Collect button, Motion toggle, and reward burst](examples/star-lab/screens/wide-pulse-safe.jpg)
 
-See all six captured desktop, portrait, landscape, and reduced-motion screenshots in [`examples/star-lab/README.md`](examples/star-lab/README.md#captured-evidence).
+See the desktop, portrait, landscape, and reduced-motion screenshots in [`examples/star-lab/README.md`](examples/star-lab/README.md#captured-evidence).
 
 ---
 
@@ -137,8 +137,8 @@ This handbook is actively developed and tries never to hide uncertainty. Passing
 | Platform APIs and limits | `DOCUMENTED` | Checked against `Roblox/creator-docs` (`f1ece7c`, 2026-12-12) | Ongoing monthly Roblox changes |
 | Market snapshot | `RESEARCHED` | Dated Nov–Dec 2026 tracker and press reports | Needs refresh before new commercial bets |
 | 17 Luau modules | `EXPERIMENTAL` | StyLua, Selene, strict `luau-lsp`, 89 unit tests (Lune, Luau CLI, Studio server), single-client Star Lab probes | Multiplayer contention, live DataStore failure drills, physical phones, audio, gamepads |
-| Star Lab (`examples/star-lab/`) | `EXPERIMENTAL` | Single-client Studio Play + desktop & phone emulator screenshots | Physical devices, live character touch controls, multiplayer |
-| Beginner Coin Loop | `TESTED` | Test: [two pickups](examples/beginner-coin-loop/README.md#what-we-verified), one Studio client, 2026-12-14 | Multiplayer, phones, live sync |
+| Star Lab (`examples/star-lab/`) | `EXPERIMENTAL` | [Two wallets](examples/star-lab/README.md#two-client-check), phone rotation and low motion | Physical devices, character controls, reconnects |
+| Beginner Coin Loop | `TESTED` | Test: [shared pickup](examples/beginner-coin-loop/README.md#two-players-one-coin) with two Studio clients and a separate phone emulator run, 2026-12-14 | Physical phones, manual setup, live sync |
 
 Read the full policy in [Verification and evidence](docs/reference/verification.md), inspect the canonical record in [`research/verification.toml`](research/verification.toml), or read the historical technical audit in [`research/audits/2026-12-13-independent-audit.md`](research/audits/2026-12-13-independent-audit.md).
 
