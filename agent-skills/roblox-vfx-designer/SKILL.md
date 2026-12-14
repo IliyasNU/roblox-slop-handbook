@@ -13,8 +13,8 @@ The list of player actions and rewards, ranked by importance, and the game's sty
 
 ## Load
 
-Start with `game-juice/README.md#build-one-confirmed-reward` and `playground/README.md`.
-Open `engineering/performance-mobile.md#quality-tiers` for tier changes. Select only modules required by this cue.
+Start with `docs/game-feel/README.md#build-one-confirmed-reward` and `examples/star-lab/README.md`.
+Open `docs/engineering/performance-mobile.md#quality-tiers` for tier changes. Select only modules required by this cue.
 
 ## Workflow
 
@@ -42,4 +42,4 @@ Reduced motion removes shake and FOV kicks. The low tier visibly reduces particl
 
 ## Done when
 
-Use `playground/README.md` as a visual fixture. Compare one confirmed action with motion full and low, then mute audio. Record the visible result and separate untested audio or hardware checks.
+Use `examples/star-lab/README.md` as a visual fixture. Compare one confirmed action with motion full and low, then mute audio. Record the visible result and separate untested audio or hardware checks.

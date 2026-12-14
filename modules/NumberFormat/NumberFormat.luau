@@ -16,7 +16,7 @@
 	ERRORS     none; non-number input raises (programmer error)
 	LIMITS     Short-scale English suffixes. Localize the suffix table if needed.
 	GENRES     simulators, tycoons, incremental, RPG damage numbers
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local NumberFormat = {}

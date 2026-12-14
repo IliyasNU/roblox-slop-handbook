@@ -25,7 +25,7 @@
 	           must be finite. Step with NaN or dt <= 0 returns the position unchanged.
 	LIMITS     One number per spring. Use three springs for a Vector3, or two for UDim2 scale.
 	GENRES     UI everywhere, pickups, cameras, reveal animations
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local Spring = {}

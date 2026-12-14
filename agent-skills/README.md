@@ -30,12 +30,12 @@ Status `EXPERIMENTAL`: the skills have not yet been exercised on a real build.
 | [roblox-release-reviewer](roblox-release-reviewer/SKILL.md) | Go or no-go before publishing (it never publishes) |
 | [roblox-handbook-researcher](roblox-handbook-researcher/SKILL.md) | Adding new sources and knowledge to this handbook |
 
-Planned (see [ROADMAP.md](../ROADMAP.md)): genre builders for horror, shooters, RPG and sandbox; a world builder,
+Planned (see [Roadmap](../docs/reference/roadmap.md)): genre builders for horror, shooters, RPG and sandbox; a world builder,
 Blender artist and thumbnail designer.
 
 ## Install
 
-Skills reference handbook files by repository-relative path (for example `engineering/testing.md`). The
+Skills reference handbook files by repository-relative path (for example `docs/engineering/testing.md`). The
 agent needs this repository available, as a checkout next to the game or as a git submodule.
 
 | Agent | How |
@@ -46,7 +46,7 @@ agent needs this repository available, as a checkout next to the game or as a gi
 
 ## Writing a new skill
 
-Use [templates/skill.md](../templates/skill.md). Rules:
+Use [the skill template](../docs/contributing/templates/skill.md). Rules:
 
 - The description says **what** the skill does and **when** to use it, in one or two sentences. Agents load
   skills by matching it.

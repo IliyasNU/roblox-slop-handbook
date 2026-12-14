@@ -29,9 +29,9 @@
 	           (disconnected automatically when idle) without allocating Tween or Part instances per hit.
 	           Anchors are local Attachments parented to workspace.Terrain.
 	ERRORS     Invalid config raises at construction. Non-finite amounts and calls after Destroy are ignored.
-	LIMITS     Client-only. Keep counts low on mobile (see engineering/performance-mobile.md).
+	LIMITS     Client-only. Keep counts low on mobile (see docs/engineering/performance-mobile.md).
 	GENRES     simulators, tycoons, RPG, fighting, destruction
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local RunService = game:GetService("RunService")

@@ -36,7 +36,7 @@
 	LIMITS     For Scriptable cameras that do not reset CFrame each frame, do not Start(); call
 	           Update(dt) each frame and multiply the returned CFrame into the CFrame you compute.
 	GENRES     destruction, fighting, shooters, simulators (big rewards), horror (jump scares)
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local RunService = game:GetService("RunService")

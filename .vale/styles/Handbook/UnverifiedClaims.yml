@@ -1,0 +1,10 @@
+extends: existence
+message: "Avoid unverified claim '%s'; describe the exact test scope instead."
+level: warning
+ignorecase: true
+tokens:
+  - production-ready
+  - battle-tested
+  - enterprise-grade
+  - best-in-class
+  - cutting-edge

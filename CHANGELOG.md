@@ -1,17 +1,45 @@
 ---
 title: Changelog
 status: NAVIGATION
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Changelog
+
+## 2026-12-14 · Playable examples and video workshops
+
+- Fixed repeat pickups and updated the [first script](docs/getting-started/first-script.md). Verified the [standalone place](examples/beginner-coin-loop/README.md#what-we-verified) in Studio.
+- Added a diagram of the server and HUD, two Studio captures and [eight caption-linked video exercises](docs/videos.md).
+- Added build checks for both coin projects and a downloadable Studio bundle in CI. See the [current verification record](docs/reference/verification.md) for coverage since the redesign.
+
+## 0.4.0: 2026-12-13 (human-first repository redesign)
+
+### Changed
+
+- **Repository structure**: reorganized 16 top-level educational/internal directories and root meta files into a clean root (`docs/`, `examples/`, `modules/`, `research/`, `agent-skills/`, `scripts/`, `tests/`, `.github/`, plus required tool configs). Moved `AUDIT.md` and `SOURCES.md` under `research/`, standards/licensing/roadmap under `docs/reference/`, templates under `docs/contributing/templates/`, `playground/` to `examples/star-lab/`, and the progression simulator to `examples/economy-simulator/`.
+- **Main README**: redesigned as a human-first front door with a light/dark typographic banner, clear entry points by experience level, real Star Lab Studio screenshot, honest verification table, contributor onboarding, and a complete grouped **Genre catalogue** as the final major section.
+- **Studio-first beginner onboarding and learning paths**: added `docs/getting-started/` (Studio basics, first Luau script, client vs. server), `docs/learning-paths/` (First Roblox game, First small multiplayer game, Simulator from prototype to publish), `docs/reference/glossary.md`, and `examples/beginner-coin-loop/`.
+- **Editorial rewrite**: rewrote and polished all 27 existing educational guides into approachable, plain-English teaching prose, defined unexplained jargon, replaced clipped audit-style sections with clear explanations, fixed stale path strings, and aligned rebirth timing across economy and genre guides while preserving all `[S:id]` citations.
+- **Contributor onboarding and AI policy**: moved `CONTRIBUTING.md` into `.github/`, added `.github/CODE_OF_CONDUCT.md`, `.github/PULL_REQUEST_TEMPLATE.md`, structured issue forms (`bug.yml`, `docs.yml`, `guide-proposal.yml`, `beginner-question.yml`), and `docs/contributing/` (`first-contribution.md`, `local-setup.md`, `style-guide.md`). Updated `AGENTS.md` and `CLAUDE.md` to enforce human-first writing and honest AI disclosure.
+- **Validation and verification**: added canonical `research/verification.toml` and `docs/reference/verification.md`, extended `scripts/check.py` to validate HTML image paths, `README.md` genre catalogue placement, `research/verification.toml` coverage, and example Rojo `default.project.json` paths, and added lightweight Vale prose rules (`.vale.ini`, `.vale/`).
+
+### Verification performed
+
+- `python scripts/build_sources.py` — regenerated `research/SOURCES.md` (71 sources).
+- `python scripts/check.py` — passed with 0 errors, 0 warnings across all pages, routes, skills, specs, HTML media paths, `research/verification.toml`, and example Rojo configs.
+- `python tests/algorithm_ports.py` — all assertions passed.
+- `python examples/economy-simulator/simulate_progression.py examples/economy-simulator/sim-config.example.json --hours 2` — passed.
+
+### Not verified in this pass
+
+- Luau toolchain (`stylua`, `selene`, `luau-lsp`, `lune`, `rojo`), `vale`, and Roblox Studio runtime were not installed in the local execution environment; `./scripts/check-luau.sh`, `scripts/build_playground.py`, and Studio Play verification of `examples/beginner-coin-loop/` remain to be run in CI or on a machine with Rokit + Studio.
 
 ## PR 1 follow-up (2026-12-13)
 
 - Added adaptive single percentages and balanced full-table labels in WeightedRandom.
 - Kept pool counters at zero during callback teardown and ignored late releases.
 - Reserved room for the animated total on wide phones and added a Studio layout probe.
-- Verified 89 cases in Luau CLI, Lune and Studio. See [the follow-up](AUDIT.md#pr-1-follow-up-verification).
+- Verified 89 cases in Luau CLI, Lune and Studio. See [the follow-up](research/audits/2026-12-13-independent-audit.md#pr-1-follow-up-verification).
 
 ## 0.3.0: 2026-12-13 (iteration 3, peer-review engineering hardening)
 
@@ -42,12 +70,12 @@ updated: 2026-12-13
 - **Tests, playground and CI**: added 13 regression tests (84 total in Lune, including `RemoteGuard.connect` end-to-end
   coverage), synced `tests/algorithm_ports.py` with real assertions, expanded `luau-lsp analyze` in
   `scripts/check-luau.sh` to cover `tests/` and `genres/`, replaced hardcoded route names in `scripts/check.py` with
-  structural table validation, and updated `playground/Lab.client.luau` + `Audit.server.luau` to use public APIs,
+  structural table validation, and updated `examples/star-lab/Lab.client.luau` + `Audit.server.luau` to use public APIs,
   exercise `CameraShake:Start()/Stop()` and `Vector3` overflow checks, and avoid mobile touch-control zones.
-- **Documentation and sources**: fixed broken `ledger:credit` call in [genres/incremental/README.md](genres/incremental/README.md),
-  added `RaycastParams.ExcludeInstances`/`IncludeInstances` to [engineering/platform-changes-2026.md](engineering/platform-changes-2026.md),
+- **Documentation and sources**: fixed broken `ledger:credit` call in [genres/incremental/README.md](docs/genres/incremental/README.md),
+  added `RaycastParams.ExcludeInstances`/`IncludeInstances` to [engineering/platform-changes-2026.md](docs/engineering/platform-changes-2026.md),
   documented `Highlight.Enabled = false` slot consumption, updated `luau-analyze` to `luau-lsp analyze` in
-  [CONTRIBUTING.md](CONTRIBUTING.md), and corrected license/type metadata in [research/sources.toml](research/sources.toml).
+  [CONTRIBUTING.md](.github/CONTRIBUTING.md), and corrected license/type metadata in [research/sources.toml](research/sources.toml).
 
 ### Verification performed
 
@@ -67,8 +95,8 @@ updated: 2026-12-13
 
 ### Added and fixed
 
-- Published [AUDIT.md](AUDIT.md) and built [Star Lab](playground/README.md) (`scripts/build_playground.py`,
-  `playground/Audit.server.luau`, `playground/Lab.client.luau`, and Studio captures under `playground/screens/`).
+- Published [AUDIT.md](research/audits/2026-12-13-independent-audit.md) and built [Star Lab](examples/star-lab/README.md) (`scripts/build_playground.py`,
+  `examples/star-lab/Audit.server.luau`, `examples/star-lab/Lab.client.luau`, and Studio captures under `playground/screens/`).
 - Fixed strict Luau diagnostics, added `tests/Contracts.spec.luau` (expanding unit tests from 54 to 71),
   added `WeightedRandom:OddsWithPity`, and gated CI Luau checks with pinned Rokit tools and Roblox definitions.
 - Expanded `scripts/check.py` to check skill `Load` paths and spec registrations; expanded `research/sources.toml`
@@ -78,21 +106,21 @@ updated: 2026-12-13
 
 ### Added
 
-- Knowledge standards, verification labels, citation format and evidence classes ([STANDARDS.md](STANDARDS.md)).
-- Source registry with generated [SOURCES.md](SOURCES.md), [research workflow](research/README.md),
+- Knowledge standards, verification labels, citation format and evidence classes ([STANDARDS.md](docs/reference/standards.md)).
+- Source registry with generated [SOURCES.md](research/SOURCES.md), [research workflow](research/README.md),
   [research queue](research/queue.md) and the [initial source audit](research/audits/2026-12-initial-source-audit.md).
 - Agent navigation ([AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md)) with task and genre routing.
-- Dated [market snapshot](market-analysis/README.md) for November and December 2026.
-- [Genre taxonomy](genres/README.md) (five-axis classification, 25 entries) and the
-  [comparison and decision framework](genre-comparison/README.md).
-- Handbooks: [simulators](genres/simulators/README.md), [tycoons](genres/tycoons/README.md),
-  [incremental](genres/incremental/README.md), [RNG and collection](genres/rng-collection/README.md),
-  [brainrot](genres/brainrot/README.md), [destruction](genres/destruction/README.md).
-- Craft guides: [game juice](game-juice/README.md), [UI/UX](ui-ux/README.md), [assets](assets/README.md),
-  [Blender](blender/README.md), [world generation](world-generation/README.md), [economy](economy/README.md)
-  (with a working progression simulator), [monetization and analytics](monetization/README.md),
-  [gameplay patterns](gameplay-patterns/README.md), [AI workflows](ai-workflows/README.md).
-- Engineering guides, including [platform changes 2025-2026](engineering/platform-changes-2026.md).
+- Dated [market snapshot](docs/publishing/market-snapshot.md) for November and December 2026.
+- [Genre taxonomy](docs/genres/README.md) (five-axis classification, 25 entries) and the
+  [comparison and decision framework](docs/game-design/choosing-a-genre.md).
+- Handbooks: [simulators](docs/genres/simulators/README.md), [tycoons](docs/genres/tycoons/README.md),
+  [incremental](docs/genres/incremental/README.md), [RNG and collection](docs/genres/rng-collection/README.md),
+  [brainrot](docs/genres/brainrot/README.md), [destruction](docs/genres/destruction/README.md).
+- Craft guides: [game juice](docs/game-feel/README.md), [UI/UX](docs/ui-ux/README.md), [assets](docs/art/assets.md),
+  [Blender](docs/art/blender.md), [world generation](docs/art/world-building.md), [economy](docs/game-design/economy.md)
+  (with a working progression simulator), [monetization and analytics](docs/publishing/monetization.md),
+  [gameplay patterns](docs/game-design/gameplay-patterns.md), [AI workflows](docs/engineering/ai-workflows.md).
+- Engineering guides, including [platform changes 2025-2026](docs/engineering/platform-changes-2026.md).
 - 17 Luau modules, 13 unit specs, and a Python algorithm cross-check ([modules](modules/README.md), [tests](tests/README.md)).
 - 12 agent skills ([agent-skills](agent-skills/README.md)) and templates.
 - Checks: `scripts/check.py` (links, anchors, metadata, labels, citations, registry), `scripts/check-luau.sh`,
@@ -101,7 +129,7 @@ updated: 2026-12-13
 ### Verification performed
 
 - `scripts/check.py`: passes (see the commit that adds this entry).
-- Economy simulator run on the example config (output recorded in [economy](economy/README.md#simulate-before-you-ship)).
+- Economy simulator run on the example config (output recorded in [economy](docs/game-design/economy.md#simulate-before-you-ship)).
 - Python ports of four module algorithms: all expectations matched.
 - Engine API names used by the modules checked against Roblox/creator-docs at commit `f1ece7c`.
 

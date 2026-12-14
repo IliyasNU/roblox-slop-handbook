@@ -13,19 +13,19 @@ All paths are relative to the roblox-slop-handbook repository.
 
 ## Load
 
-Choose one loop from `genres/simulators/README.md`, `genres/tycoons/README.md`,
-`genres/incremental/README.md` or `genres/rng-collection/README.md`. Read `engineering/architecture.md`.
-When implementing shared state, load `engineering/networking-security.md`. For saves, load
-`engineering/data-persistence.md`. Select visual modules only after the first server acceptance check.
+Choose one loop from `docs/genres/simulators/README.md`, `docs/genres/tycoons/README.md`,
+`docs/genres/incremental/README.md` or `docs/genres/rng-collection/README.md`. Read `docs/engineering/architecture.md`.
+When implementing shared state, load `docs/engineering/networking-security.md`. For saves, load
+`docs/engineering/data-persistence.md`. Select visual modules only after the first server acceptance check.
 
 ## Workflow
 
-1. Set up the starter layout (`engineering/architecture.md#starter-layout`) and `Remotes.luau` (every remote created at start).
-2. Put all content in config modules. Use `genres/simulators/example-config.luau` as the shape.
+1. Set up the starter layout (`docs/engineering/architecture.md#starter-layout`) and `Remotes.luau` (every remote created at start).
+2. Put all content in config modules. Use `docs/genres/simulators/example-config.luau` as the shape.
 3. Server: CurrencyLedger (single writer) + DataSchema + ProfileStore; RemoteGuard on every remote;
    rewards computed on the server from validated intents.
 4. Client: input → predicted juice (sound, particles) → request → server result → FloatingNumbers and AnimatedCounter.
-5. Run the economy simulator on the config (`economy/README.md#simulate-before-you-ship`). Fix walls.
+5. Run the economy simulator on the config (`docs/game-design/economy.md#simulate-before-you-ship`). Fix walls.
 6. Add analytics: an onboarding funnel, and economy sources and sinks.
 7. Test: MCP integration tests, a spam test, and a save and rejoin test, then screenshots on desktop and a phone view.
 

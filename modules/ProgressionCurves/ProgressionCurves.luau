@@ -21,9 +21,9 @@
                level at 2^53 - 1. Use the same rounding policy for quotes and debits.
     ERRORS     Invalid arguments (negative levels, growth < 1, non-finite numbers) raise.
 	LIMITS     Plain Luau numbers: exact integers up to 2^53, overflow to inf near 1.8e308.
-	           See genres/incremental for big-number strategy.
+	           See docs/genres/incremental for big-number strategy.
 	GENRES     simulators, tycoons, incremental, RPG leveling
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local ProgressionCurves = {}

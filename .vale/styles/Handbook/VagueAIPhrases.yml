@@ -1,0 +1,12 @@
+extends: substitution
+message: "Consider simpler wording: use '%s' instead of '%s'."
+level: suggestion
+ignorecase: true
+swap:
+  utilize: use
+  facilitate: help
+  seamlessly integrates: works cleanly with
+  by leveraging: by using
+  it is important to note that: ""
+  in today's rapidly evolving landscape: ""
+  unlock the full potential: ""

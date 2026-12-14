@@ -21,7 +21,7 @@
 	ERRORS     Add() on a destroyed Cleanup or with an unsupported type raises an error (programmer error).
 	LIMITS     Threads are cancelled with task.cancel when available, otherwise coroutine.close.
 	GENRES     all
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local Cleanup = {}

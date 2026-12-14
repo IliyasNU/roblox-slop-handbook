@@ -14,28 +14,28 @@ All paths are relative to the roblox-slop-handbook repository.
 
 ## Load
 
-`AGENTS.md`, `engineering/platform-changes-2026.md`, then the docs for the systems you find (data, security,
-performance, UI). Load a genre handbook from `genres/` if the game's genre has one.
+`AGENTS.md`, `docs/engineering/platform-changes-2026.md`, then the docs for the systems you find (data, security,
+performance, UI). Load a genre handbook from `docs/genres/` if the game's genre has one.
 
 ## Workflow
 
 1. **Inventory.** Use the file tree, plus MCP `search_game_tree`, `script_search` and `script_grep`. List the entry scripts,
    services, remotes, data stores, products and third-party modules (with licenses).
-2. **Classify** the game on the five axes (`genres/README.md#how-to-classify-a-game`).
+2. **Classify** the game on the five axes (`docs/genres/README.md#how-to-classify-a-game`).
 3. **Risk scan,** in this order:
-   - Data: session locking, `UpdateAsync`, `BindToClose`, receipts (`engineering/data-persistence.md`).
-   - Security: the remote validation table and the release checklist (`engineering/networking-security.md`).
+   - Data: session locking, `UpdateAsync`, `BindToClose`, receipts (`docs/engineering/data-persistence.md`).
+   - Security: the remote validation table and the release checklist (`docs/engineering/networking-security.md`).
      Grep for `FireServer` amounts, client-computed rewards, `loadstring`, and `require(<number>)`.
-   - Outdated APIs: compare against `engineering/platform-changes-2026.md`.
+   - Outdated APIs: compare against `docs/engineering/platform-changes-2026.md`.
    - Performance: part counts, unpooled effects, per-frame allocations, leaked `PlayerRemoving` connections.
    - Policy: paid random items without PolicyService or odds, unfiltered player text.
 4. **Play it.** Start a playtest, capture the first 60 seconds on desktop and a phone-sized view, and note
-   friction against the discovery signals (`market-analysis/README.md#5-how-discovery-works-official`).
+   friction against the discovery signals (`docs/publishing/market-snapshot.md#5-how-discovery-works-official`).
 5. **Rank findings** by severity (data loss, exploit, crash, policy) and then by player impact.
 
 ## Deliverable
 
-An `AUDIT.md` in the game repository with: inventory, classification, findings table (severity, evidence,
+An `AUDIT.md` (or dated audit report) in the game repository with: inventory, classification, findings table (severity, evidence,
 file and line, fix, effort), the top 5 quick wins, and the "verified / not verified / assumptions" lists.
 
 ## Validation

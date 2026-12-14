@@ -14,8 +14,8 @@ The idea (or a theme), the team's capacity and time budget, and any constraints 
 
 ## Load
 
-`genre-comparison/README.md`, `market-analysis/README.md`, `genres/README.md`, the matching genre handbook,
-`gameplay-patterns/README.md`. Load `economy/README.md` if the loop has numbers.
+`docs/game-design/choosing-a-genre.md`, `docs/publishing/market-snapshot.md`, `docs/genres/README.md`, the matching genre handbook,
+`docs/game-design/gameplay-patterns.md`. Load `docs/game-design/economy.md` if the loop has numbers.
 
 ## Workflow
 
@@ -29,7 +29,7 @@ The idea (or a theme), the team's capacity and time budget, and any constraints 
    - progression and return reasons for D1, D2-7 and D8-28
    - social hooks (co-play), events cadence
    - content plan for the 7-day MVP and the 30-day plan from the genre handbook
-   - monetization that passes `monetization/README.md`
+   - monetization that passes `docs/publishing/monetization.md`
    - risks, and what to test first
 6. List the modules and handbook pages the builder will need.
 

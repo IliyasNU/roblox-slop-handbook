@@ -23,7 +23,7 @@
 	ERRORS     Attaching twice to one button attaches twice; call the returned detach function first.
 	LIMITS     Touch devices have no hover; press and release still work.
 	GENRES     all UI
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local TweenService = game:GetService("TweenService")

@@ -28,9 +28,9 @@ tree = {
     "Workspace": {"$className": "Workspace", "HandbookAuditOnly": {"$className": "Folder"}},
     "ReplicatedStorage": {"$className": "ReplicatedStorage", "Modules": {"$path": "../modules"}},
     "ServerScriptService": {"$className": "ServerScriptService", "Specs": specs,
-                            "Audit": {"$path": "../playground/Audit.server.luau"}},
+                            "Audit": {"$path": "../examples/star-lab/Audit.server.luau"}},
     "StarterPlayer": {"$className": "StarterPlayer", "StarterPlayerScripts": {
-        "$className": "StarterPlayerScripts", "Lab": {"$path": "../playground/Lab.client.luau"}}},
+        "$className": "StarterPlayerScripts", "Lab": {"$path": "../examples/star-lab/Lab.client.luau"}}},
 }
 project = build / "lab.project.json"
 project.write_text(json.dumps({"name": "HandbookLab", "tree": tree}, indent=2), encoding="utf-8")

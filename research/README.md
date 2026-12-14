@@ -8,10 +8,12 @@ updated: 2026-12-13
 
 | File | Purpose |
 |---|---|
-| [sources.toml](sources.toml) | The source registry. One entry per source we actually opened, including ones we could not read. |
-| [../SOURCES.md](../SOURCES.md) | Human-readable registry, generated. Shows where each source is cited. |
-| [queue.md](queue.md) | Sources discovered but not yet investigated, with a priority. |
-| [audits/2026-12-initial-source-audit.md](audits/2026-12-initial-source-audit.md) | Audit of the seven sources the project started from. |
+| [sources.toml](sources.toml) | Canonical source registry. One entry per source actually opened, including inaccessible ones. |
+| [SOURCES.md](SOURCES.md) | Generated human-readable view of `sources.toml` showing where each source is cited. |
+| [verification.toml](verification.toml) | Canonical machine-readable verification record for reusable modules and runnable examples. |
+| [queue.md](queue.md) | Sources discovered but not yet investigated, with priority. |
+| [audits/2026-12-initial-source-audit.md](audits/2026-12-initial-source-audit.md) | Historical audit of the project's initial seven sources. |
+| [audits/2026-12-13-independent-audit.md](audits/2026-12-13-independent-audit.md) | Historical technical audit (`ec801b1`) and PR 1 follow-up verification (`0cd7e94`). |
 
 ## Ingesting a new source
 
@@ -33,7 +35,7 @@ New videos, articles, repositories, PDFs and playtest results arrive all the tim
    [CHANGELOG.md](../CHANGELOG.md).
 7. **Mark outdated advice.** Label superseded advice `OUTDATED` with a link to the replacement. Do not
    silently delete it.
-8. **Map it to genres and topics** using [genres/README.md](../genres/README.md) and [AGENTS.md](../AGENTS.md).
+8. **Map it to genres and topics** using [Genre handbooks](../docs/genres/README.md) and [AGENTS.md](../AGENTS.md).
 9. **Update existing pages.** Integrate the knowledge where readers will look for it. Do not write one
    article per source.
 10. **Implement** a module or example only when the technique is reusable and you can verify it.
@@ -41,17 +43,17 @@ New videos, articles, repositories, PDFs and playtest results arrive all the tim
 12. **Update verification labels** on every claim you touched.
 13. **Run the checks:** `python3 scripts/build_sources.py && python3 scripts/check.py`, and
     `./scripts/check-luau.sh` if code changed.
-14. **Log it** in [CHANGELOG.md](../CHANGELOG.md), and in [ROADMAP.md](../ROADMAP.md) if priorities move.
+14. **Log it** in [CHANGELOG.md](../CHANGELOG.md), and in [Roadmap](../docs/reference/roadmap.md) if priorities move.
 
 ## Evidence ladder
 
 Prefer, in order: official documentation, reproducible demonstrations, source code, developers with
 shipped games, several independent sources, single community observations. See
-[STANDARDS.md](../STANDARDS.md#3-citations).
+[Knowledge quality standards](../docs/reference/standards.md#3-citations).
 
 ## Market data refresh
 
-Market numbers decay within weeks ([market-analysis/README.md](../market-analysis/README.md)). To refresh:
+Market numbers decay within weeks ([Market snapshot](../docs/publishing/market-snapshot.md)). To refresh:
 
 1. Pull at least two independent trackers (for example ROLearn and Bloxodes) and Roblox's own charts.
 2. Use a fixed UTC hour and a fixed weekday for comparisons, or use monthly averages. Never compare one
@@ -62,5 +64,5 @@ Market numbers decay within weeks ([market-analysis/README.md](../market-analysi
 ## Our own games as evidence
 
 Results from our own games are the most valuable evidence this repository can hold, because no one
-else has them. Record them with the [case-study template](../templates/case-study.md). Failed
+else has them. Record them with the [case-study template](../docs/contributing/templates/case-study.md). Failed
 experiments count. A failed thumbnail test or a dead launch is data.

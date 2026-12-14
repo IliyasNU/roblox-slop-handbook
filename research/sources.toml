@@ -1,6 +1,6 @@
 # Source registry for roblox-slop-handbook.
 #
-# One [[source]] table per source. SOURCES.md is generated from this file:
+# One [[source]] table per source. research/SOURCES.md is generated from this file:
 #   python3 scripts/build_sources.py
 # Field rules (enforced by scripts/check.py):
 #   id          unique, lowercase, [a-z0-9-]
@@ -13,7 +13,7 @@
 #   status      TESTED | DOCUMENTED | RESEARCHED | EXPERIMENTAL | OUTDATED
 #               (how far the knowledge we extracted can be trusted)
 #   timestamps  only timestamps we saw in a transcript or chapter list
-# "Cited in" lists in SOURCES.md are computed from [S:id] citations in the docs.
+# "Cited in" lists in research/SOURCES.md are computed from [S:id] citations in the docs.
 
 # --------------------------------------------------------------------------
 # Initial sources provided by the project owner
@@ -1391,3 +1391,138 @@ status = "RESEARCHED"
 sections = ["Discussion excerpts"]
 timestamps = []
 knowledge = "Developers discuss optional feedback entry points. Anecdotal only. No efficacy data."
+
+[[source]]
+id = "rbx-docs-cantouch"
+title = "BasePart.CanTouch"
+url = "https://create.roblox.com/docs/reference/engine/classes/BasePart#CanTouch"
+author = "Roblox"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-14"
+access = "partial"
+license = "Roblox Creator Hub. Reference only."
+status = "DOCUMENTED"
+sections = ["BasePart.CanTouch in the engine reference YAML"]
+timestamps = []
+knowledge = "Disabling CanTouch disconnects existing touch handlers. Keep it enabled on a reusable pickup and gate rewards in code."
+
+[[source]]
+id = "rbx-video-rain"
+title = "How to add rain to Roblox games"
+url = "https://www.youtube.com/watch?v=awH9TlwM6d4"
+author = "Roblox Creators"
+type = "video"
+published = "2026-10-13"
+accessed = "2026-12-14"
+access = "partial"
+license = "Roblox Creators. Link only."
+status = "RESEARCHED"
+sections = ["Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/how-to-add-rain-to-roblox-games"]
+timestamps = ["1:52"]
+knowledge = "Use the chapter as a visual companion to Weather and feedback. The practice exercise belongs to the handbook. Playback was not reviewed."
+
+[[source]]
+id = "rbx-video-devices"
+title = "Hardware Testing Guide"
+url = "https://www.youtube.com/watch?v=m6zSJpk6neU"
+author = "Roblox Creators"
+type = "video"
+published = "2026-06-16"
+accessed = "2026-12-14"
+access = "partial"
+license = "Roblox Creators. Link only."
+status = "RESEARCHED"
+sections = ["Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/hardware-testing-guide"]
+timestamps = ["3:29"]
+knowledge = "Use the chapter as a visual companion to Performance on phones. The practice exercise belongs to the handbook. Playback was not reviewed."
+
+[[source]]
+id = "rbx-video-mcp"
+title = "How to start coding with AI on Roblox (MCP)"
+url = "https://www.youtube.com/watch?v=v8r1d80DxOY"
+author = "Roblox Creators"
+type = "video"
+published = "2026-06-11"
+accessed = "2026-12-14"
+access = "partial"
+license = "Roblox Creators. Link only."
+status = "RESEARCHED"
+sections = ["Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/how-to-start-coding-with-ai-on-roblox-mcp"]
+timestamps = ["2:31"]
+knowledge = "Use the chapter as a visual companion to AI workflows. The practice exercise belongs to the handbook. Playback was not reviewed."
+
+[[source]]
+id = "rbx-video-replication"
+title = "How client-server architecture works on Roblox"
+url = "https://www.youtube.com/watch?v=ougjxNrDvQo"
+author = "Roblox Creators"
+type = "video"
+published = "2026-03-26"
+accessed = "2026-12-14"
+access = "partial"
+license = "Roblox Creators. Link only."
+status = "RESEARCHED"
+sections = ["Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/how-client-server-architecture-works-on-roblox"]
+timestamps = ["0:42"]
+knowledge = "Use the chapter as a visual companion to Client and server. The practice exercise belongs to the handbook. Playback was not reviewed."
+
+[[source]]
+id = "rbx-video-geometry"
+title = "How Procedural Models work on Roblox"
+url = "https://www.youtube.com/watch?v=gu1iPJmyMgA"
+author = "Roblox Creators"
+type = "video"
+published = "2026-09-03"
+accessed = "2026-12-14"
+access = "partial"
+license = "Roblox Creators. Link only."
+status = "RESEARCHED"
+sections = ["Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/how-procedural-models-work-on-roblox"]
+timestamps = ["3:27"]
+knowledge = "Use the chapter as a visual companion to World building. The practice exercise belongs to the handbook. Playback was not reviewed."
+
+[[source]]
+id = "rbx-video-discovery"
+title = "Recommended for you algorithm Q&A"
+url = "https://www.youtube.com/watch?v=B3R1ybI3yzs"
+author = "Roblox Creators"
+type = "video"
+published = "2026-06-18"
+accessed = "2026-12-14"
+access = "partial"
+license = "Roblox Creators. Link only."
+status = "RESEARCHED"
+sections = ["Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/recommended-for-you-algorithm-q-a"]
+timestamps = ["8:37"]
+knowledge = "Use the chapter as a visual companion to Publishing. The practice exercise belongs to the handbook. Playback was not reviewed."
+
+[[source]]
+id = "rbx-video-input"
+title = "How the Input Action System works on Roblox"
+url = "https://www.youtube.com/watch?v=Fg-Ksoa7b-s"
+author = "Roblox Creators"
+type = "video"
+published = "2026-06-11"
+accessed = "2026-12-14"
+access = "partial"
+license = "Roblox Creators. Link only."
+status = "RESEARCHED"
+sections = ["Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/how-the-input-action-system-works-on-roblox"]
+timestamps = ["2:38"]
+knowledge = "Use the chapter as a visual companion to UI and controls. The practice exercise belongs to the handbook. Playback was not reviewed."
+
+[[source]]
+id = "rbx-video-lod"
+title = "Manage level of detail settings on Roblox"
+url = "https://www.youtube.com/watch?v=Wwj8EkMWFhI"
+author = "Roblox Creators"
+type = "video"
+published = "2025-12-11"
+accessed = "2026-12-14"
+access = "partial"
+license = "Roblox Creators. Link only."
+status = "RESEARCHED"
+sections = ["Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/manage-level-of-detail-settings-on-roblox"]
+timestamps = ["1:44"]
+knowledge = "Use the chapter as a visual companion to Asset budgets. The practice exercise belongs to the handbook. Playback was not reviewed."

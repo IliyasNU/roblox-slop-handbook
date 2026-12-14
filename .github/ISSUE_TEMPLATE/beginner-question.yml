@@ -1,0 +1,26 @@
+name: Beginner question
+description: Stuck on a lesson, Studio step, or Luau concept? Ask here.
+title: "[Question] "
+labels: ["question", "beginner-friendly"]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Which lesson or guide were you following?
+      placeholder: e.g. docs/learning-paths/first-roblox-game.md
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try and what happened?
+      description: Include any message from the Studio Output window if you see one.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What part is still unclear?
+      description: Beginner questions help us spot missing explanations in the handbook.
+    validations:
+      required: true

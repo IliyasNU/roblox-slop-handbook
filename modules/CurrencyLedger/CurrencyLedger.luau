@@ -35,7 +35,7 @@
 	LIMITS     Callbacks must never yield. Validate before writing. No rollback or durable receipts. Persistence is
 	           the save system's job (ProfileStore). The ledger mutates the attached wallet table.
 	GENRES     every game with currency
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local CurrencyLedger = {}

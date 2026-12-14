@@ -1,0 +1,91 @@
+{
+  "name": "BeginnerCoinLoop",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "CoinLoopServer": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "CoinLoopClient": {
+          "$path": "src/client"
+        }
+      }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "Floor": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [36, 2, 40],
+          "Color": [0.14, 0.47, 0.43],
+          "Material": "SmoothPlastic",
+          "CFrame": [0, -1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]
+        }
+      },
+      "SpawnLocation": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Size": [6, 0.5, 6],
+          "Color": [0.32, 0.82, 0.72],
+          "Duration": 0,
+          "Neutral": true,
+          "CFrame": [4, 0.25, 8, 1, 0, 0, 0, 1, 0, 0, 0, 1]
+        }
+      },
+      "Coin": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [0.6, 3.3, 3.3],
+          "Color": [1, 0.73, 0.05],
+          "Material": "SmoothPlastic",
+          "CanCollide": false,
+          "CanTouch": true,
+          "CFrame": [0, 2.3, -4, 0, 0, -1, 0, 1, 0, 1, 0, 0],
+          "Shape": "Cylinder"
+        }
+      },
+      "Step1": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "CanTouch": false,
+          "Size": [4, 0.1, 2],
+          "Color": [0.38, 0.76, 0.65],
+          "Material": "SmoothPlastic",
+          "CFrame": [2.4, 0.05, 3, 1, 0, 0, 0, 1, 0, 0, 0, 1]
+        }
+      },
+      "Step2": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "CanTouch": false,
+          "Size": [4, 0.1, 2],
+          "Color": [0.38, 0.76, 0.65],
+          "Material": "SmoothPlastic",
+          "CFrame": [1.4, 0.05, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]
+        }
+      },
+      "Step3": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "CanTouch": false,
+          "Size": [4, 0.1, 2],
+          "Color": [0.38, 0.76, 0.65],
+          "Material": "SmoothPlastic",
+          "CFrame": [0.4, 0.05, -3, 1, 0, 0, 0, 1, 0, 0, 0, 1]
+        }
+      }
+    }
+  }
+}

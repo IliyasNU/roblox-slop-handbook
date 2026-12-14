@@ -13,7 +13,7 @@ The game's source (repository or MCP access), and its list of remotes and produc
 
 ## Load
 
-`engineering/networking-security.md`, `engineering/data-persistence.md`, and `monetization/README.md#rules-that-are-not-optional`.
+`docs/engineering/networking-security.md`, `docs/engineering/data-persistence.md`, and `docs/publishing/monetization.md#rules-that-are-not-optional`.
 
 ## Workflow
 
@@ -33,7 +33,7 @@ A security report: findings by severity, with file and line, fix, and test evide
 
 ## Validation
 
-The release security checklist in `engineering/networking-security.md` is fully ticked, with evidence.
+The release security checklist in `docs/engineering/networking-security.md` is fully ticked, with evidence.
 
 ## Common mistakes
 

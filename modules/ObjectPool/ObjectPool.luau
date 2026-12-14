@@ -33,7 +33,7 @@
 	ERRORS     Releasing an object that this pool did not create raises an error (programmer error).
 	LIMITS     For Instances, moving parts away (CFrame) is usually cheaper than reparenting.
 	GENRES     destruction, simulators (pickups), shooters (projectiles), any juice effects
-	VERIFIED   EXPERIMENTAL. See AUDIT.md for per-environment evidence and limitations.
+	VERIFIED   EXPERIMENTAL. See research/audits/2026-12-13-independent-audit.md for per-environment evidence and limitations.
 ]]
 
 local ObjectPool = {}

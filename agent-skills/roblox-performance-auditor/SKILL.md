@@ -13,8 +13,8 @@ A place to test, the target devices, and the busiest scene or moment in the game
 
 ## Load
 
-`engineering/performance-mobile.md`, `engineering/testing.md#performance`, and the genre handbook's
-budgets (for example `genres/destruction/README.md`).
+`docs/engineering/performance-mobile.md`, `docs/engineering/testing.md#performance`, and the genre handbook's
+budgets (for example `docs/genres/destruction/README.md`).
 
 ## Workflow
 
@@ -34,7 +34,7 @@ A performance report with measured numbers before and after, plus the fixes as c
 
 ## Validation
 
-The low-end device checklist in `engineering/performance-mobile.md` passes on a real device, or the report says it was not tested on hardware.
+The low-end device checklist in `docs/engineering/performance-mobile.md` passes on a real device, or the report says it was not tested on hardware.
 
 ## Common mistakes
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Luau checks: format, lint, type-check against Roblox definitions, and unit tests.
-# Requires the tools in rokit.toml. See AUDIT.md for local results.
+# Requires the tools in rokit.toml. See research/audits/2026-12-13-independent-audit.md for local results.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-LUAU_PATHS=(modules tests genres playground)
+LUAU_PATHS=(modules tests docs/genres examples)
 failed=0
 
 run() {
@@ -22,7 +22,7 @@ need() {
 }
 
 need stylua && run "stylua (format check)" stylua --check "${LUAU_PATHS[@]}"
-need selene && run "selene (lint)" selene modules tests genres playground
+need selene && run "selene (lint)" selene "${LUAU_PATHS[@]}"
 
 if need luau-lsp; then
 	DEFS="build/globalTypes.d.luau"
@@ -45,7 +45,7 @@ if need luau-lsp; then
             valid "$tmp" && mv "$tmp" "$DEFS"
     fi
     if valid "$DEFS"; then
-        ANALYZE_FILES=(modules/*/*.luau tests/*.luau genres/*/*.luau)
+        ANALYZE_FILES=(modules/*/*.luau tests/*.luau docs/genres/*/*.luau examples/beginner-coin-loop/src/*/*.luau)
 		run "luau-lsp analyze (strict, Roblox definitions)" \
 			luau-lsp analyze --platform roblox --definitions "@roblox=$DEFS" "${ANALYZE_FILES[@]}"
 	else

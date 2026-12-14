@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "research" / "sources.toml"
-SOURCES_MD = ROOT / "SOURCES.md"
+SOURCES_MD = ROOT / "research" / "SOURCES.md"
 
 KNOWLEDGE_LABELS = {"TESTED", "DOCUMENTED", "RESEARCHED", "EXPERIMENTAL", "OUTDATED"}
 PAGE_STATUSES = KNOWLEDGE_LABELS | {"NAVIGATION", "TEMPLATE"}
@@ -154,9 +154,9 @@ def render_sources_md(sources: list[dict], cited: dict[str, list[str]]) -> str:
         "",
         "# Sources",
         "",
-        "Generated from [`research/sources.toml`](research/sources.toml) by `python3 scripts/build_sources.py`.",
+        "Generated from [`sources.toml`](sources.toml) by `python3 scripts/build_sources.py`.",
         "Do not edit by hand. `access` records what was actually read; `status` records how far the",
-        "extracted knowledge can be trusted ([STANDARDS.md](STANDARDS.md)).",
+        "extracted knowledge can be trusted ([standards](../docs/reference/standards.md)).",
         "",
         "| ID | Title | Type | Access | Status | Accessed |",
         "|---|---|---|---|---|---|",
@@ -185,7 +185,7 @@ def render_sources_md(sources: list[dict], cited: dict[str, list[str]]) -> str:
             lines.append(f"- **Verified timestamps:** {'; '.join(source['timestamps'])}")
         pages = cited.get(source["id"], [])
         if pages:
-            links = ", ".join(f"[{p}]({p})" for p in pages)
+            links = ", ".join(f"[{p}](../{p})" for p in pages)
             lines.append(f"- **Cited in:** {links}")
         else:
             lines.append("- **Cited in:** not cited yet")

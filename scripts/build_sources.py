@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate SOURCES.md from research/sources.toml and the [S:id] citations in the docs."""
+"""Regenerate research/SOURCES.md from research/sources.toml and the [S:id] citations in the docs."""
 
 from __future__ import annotations
 
