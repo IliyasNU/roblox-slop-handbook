@@ -93,16 +93,23 @@ local hud = life:Add(Instance.new("ScreenGui"))
 hud.Name = "LabHUD"
 hud.ResetOnSpawn = false
 hud.Parent = player:WaitForChild("PlayerGui")
-local function badge(name, text, y, w, h, bg, fg, clickable)
-	local b = Instance.new(if clickable then "TextButton" else "TextLabel")
+local function badge(b: GuiObject, name: string, text: string, y: number, w: number, h: number, bg: Color3, fg: Color3)
 	b.Name = name
 	b.AnchorPoint = Vector2.new(0.5, 0.5)
 	b.Position = UDim2.fromScale(0.5, y)
 	b.Size = UDim2.new(w, 0, 0, h)
-	b.Font = Enum.Font.FredokaOne
-	b.TextColor3 = fg
-	b.TextScaled = true
-	b.Text = text
+	if b:IsA("TextButton") then
+		b.AutoButtonColor = false
+		b.Font = Enum.Font.FredokaOne
+		b.TextColor3 = fg
+		b.TextScaled = true
+		b.Text = text
+	elseif b:IsA("TextLabel") then
+		b.Font = Enum.Font.FredokaOne
+		b.TextColor3 = fg
+		b.TextScaled = true
+		b.Text = text
+	end
 	b.BackgroundColor3 = bg
 	local size = Instance.new("UISizeConstraint")
 	size.MaxSize = Vector2.new(310, h)
@@ -119,22 +126,23 @@ local function badge(name, text, y, w, h, bg, fg, clickable)
 	local outline = Instance.new("UIStroke")
 	outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	outline.Thickness = 3
-	outline.Color = if clickable then navy else gold
+	outline.Color = if b:IsA("TextButton") then navy else gold
 	outline.Parent = b
 	local gradient = Instance.new("UIGradient")
 	gradient.Color = ColorSequence.new(Color3.new(1, 1, 1), rgb(223, 209, 251))
 	gradient.Rotation = 90
 	gradient.Parent = b
-	if clickable then
-		b.AutoButtonColor = false
+	if b:IsA("TextButton") then
 		life:Add(require(m.ButtonFeedback.ButtonFeedback).attach(b, { reducedMotion = reduced }))
 	end
 	b.Parent = hud
-	return b
 end
-local total = badge("Total", "", 0.12, 0.58, 48, navy, gold, false)
-local collect = badge("Collect", "COLLECT", 0.74, 0.6, 54, mint, navy, true)
-local motion = badge("Motion", "", 0.91, 0.55, 44, rgb(233, 224, 255), navy, true)
+local total = Instance.new("TextLabel")
+badge(total, "Total", "", 0.12, 0.58, 48, navy, gold)
+local collect = Instance.new("TextButton")
+badge(collect, "Collect", "COLLECT", 0.74, 0.6, 54, mint, navy)
+local motion = Instance.new("TextButton")
+badge(motion, "Motion", "", 0.91, 0.55, 44, rgb(233, 224, 255), navy)
 local function layout()
 	-- Keep interactive buttons clear of Roblox's standard touch thumbstick (bottom-left) and jump (bottom-right) zones.
 	-- Note: Audit.server.luau disables CharacterAutoLoads, so those touch overlays do not render in this fixture.
@@ -164,6 +172,7 @@ local counter =
 if hud.AbsoluteSize.Y < 450 and hud.AbsoluteSize.X > hud.AbsoluteSize.Y * 1.42 then
 	local counterScale = total:FindFirstChildOfClass("UIScale")
 	local motionScale = motion:FindFirstChildOfClass("UIScale")
+	assert(counterScale and motionScale, "Expected both feedback scales")
 	counterScale.Scale = 1.12
 	motionScale.Scale = 1.06
 	run.RenderStepped:Wait()

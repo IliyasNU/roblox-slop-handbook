@@ -1,7 +1,7 @@
 ---
 title: Roblox Slop Handbook
 status: NAVIGATION
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Roblox Slop Handbook
@@ -12,150 +12,51 @@ updated: 2026-12-14
   <img alt="Roblox Slop Handbook — Three platforms leading to a gold coin. Studio, Luau and game design." src="docs/assets/banner-light.svg" width="960">
 </picture>
 
-**[Run a playable example](examples/beginner-coin-loop/README.md#run-the-finished-place)** · [See what we tested](docs/reference/verification.md) · [Check recent changes](CHANGELOG.md)
-
-If you are opening Roblox Studio for the first time, we will help you build something small and understand how it works—without needing Git, Rojo, or external tools. If you have already built a few games, you can skip the basics and jump straight to engineering guides, reusable Luau modules, runnable examples, and genre handbooks.
-
-You do not need to adopt every tool or pattern in this repository. Take what helps you build your game.
-
-[Start learning](docs/getting-started/README.md) ·
-[Learning paths](docs/learning-paths/README.md) ·
-[Working examples](examples/README.md) ·
-[Video workshops](docs/videos.md) ·
-[Browse topics](docs/README.md) ·
-[Reusable modules](modules/README.md) ·
-[Contribute](.github/CONTRIBUTING.md) ·
-[Complete genre catalogue](#genre-catalogue)
-
----
+Build a small Roblox game, then test it with another player. Follow the lessons yourself
+or use a coding agent to change one feature at a time. The starting project needs only Roblox Studio.
 
 ## Start here
 
-### I am opening Roblox Studio for the first time
+**[Make your first coin](docs/learning-paths/first-roblox-game.md)** ·
+[Download playable checkpoints](docs/learning-paths/first-multiplayer-game.md#open-a-checkpoint) ·
+[Browse all topics](docs/README.md) · [Watch the workshops](docs/videos.md)
 
-Start with **[Getting started](docs/getting-started/README.md)**, then build **[Your first Roblox game](docs/learning-paths/first-roblox-game.md)**.
+<img src="examples/beginner-coin-loop/screens/start.jpg" width="48%" alt="Follow the mint tiles to collect a gold coin.">
+<img src="examples/beginner-coin-loop/screens/second-pickup.jpg" width="48%" alt="The counter shows two coins after a second pickup.">
 
-<img src="examples/beginner-coin-loop/screens/start.jpg" width="540" alt="Beginner Coin Loop in Studio. Follow the mint tiles to collect a gold coin.">
+Start with one coin. [Continue in the same project](docs/learning-paths/first-multiplayer-game.md)
+to build five independent pickups, buy speed, race for 30 seconds, keep a personal best,
+unlock a second zone and observe a private playtest. The first place has
+[two-client and emulator evidence](examples/beginner-coin-loop/README.md#what-we-verified).
+The six follow-ups are experimental builds awaiting Studio playtests.
 
-*Your first goal is to make the coin disappear, return, and count twice. [Follow the lesson](docs/learning-paths/first-roblox-game.md) or [watch the client and server chapter](docs/videos.md#who-owns-the-coin-count).*
+## Already building a game?
 
-### I can script, but I want to ship a real multiplayer or progression game
+| Question | Try this |
+|---|---|
+| What should I prototype? | [Compare genres](docs/game-design/choosing-a-genre.md) and [design a simulator](docs/learning-paths/simulator-prototype-to-publish.md) |
+| Why is the next zone taking so long? | [Compare four purchase strategies](examples/economy-simulator/README.md) and [check integer prices](docs/game-design/economy.md#quote-and-charge-the-same-price) |
+| Can the client and server disagree? | Check [server validation](docs/engineering/networking-security.md), [saving](docs/engineering/data-persistence.md) and [17 Luau modules](modules/README.md) |
+| How does a reward feel on a small screen? | Open [Star Lab](examples/star-lab/README.md) and inspect [UI](docs/ui-ux/README.md) and [game feel](docs/game-feel/README.md) |
+| What evidence do we have? | Read the [Catch a Storm! build study](docs/case-studies/README.md), [verification notes](docs/reference/verification.md) and [source registry](research/SOURCES.md) |
 
-Pick a guided route in **[Learning paths](docs/learning-paths/README.md)**:
+![Star Lab on an emulated landscape phone with the Stars counter, Collect button, Motion toggle and reward burst](examples/star-lab/screens/wide-pulse-safe.jpg)
 
-- **[Your first small multiplayer game](docs/learning-paths/first-multiplayer-game.md)** — server authority, rounds, remotes, disconnects, and 2-client Studio tests.
-- **[Build a simulator from prototype to publish](docs/learning-paths/simulator-prototype-to-publish.md)** — core loop, economy balancing, versioned saves, mobile UI, and release checks.
+## Use a coding agent
 
-### I already build Roblox games
+Point Codex, Claude Code or another assistant at [AGENTS.md](AGENTS.md).
+Try this in a copy of the project.
 
-Skip the onboarding lessons and jump straight to reference material:
-
-- **[2026 platform changes](docs/engineering/platform-changes-2026.md)** — recent API replacements and deprecations.
-- **[Engineering guides](docs/engineering/README.md)** — architecture, data persistence, security, performance, and testing.
-- **[Reusable Luau modules](modules/README.md)** — 17 standalone, `--!strict` ModuleScripts with explicit verification status.
-- **[Genre catalogue](#genre-catalogue)** — browse all game directions at the bottom of this page.
-
-### I am using an AI coding agent
-
-Agents should start at [`AGENTS.md`](AGENTS.md) (or [`CLAUDE.md`](CLAUDE.md) for Claude Code), which routes tasks to the few files needed instead of reading the whole repository. Portable skills live in [`agent-skills/`](agent-skills/README.md).
-
----
-
-## What you can learn
-
-- **Studio and Luau basics:** placing parts, writing scripts, reading Output, and separating client vs. server.
-- **Game design and economy:** core loops, choosing a realistic scope, upgrade curves, currency sinks, and prestige math.
-- **UI, game feel, and art:** mobile-first HUD layouts, button/camera/VFX feedback with reduced-motion support, legal assets, Blender export, and world building.
-- **Core Roblox engineering:** project structure, session-locked saving and migrations, remote validation, mobile performance budgets, and testing.
-- **Publishing responsibly:** policy-compliant monetization (`PolicyService`), analytics funnels, and dated market snapshots.
-- **Genre playbooks:** five-axis classification plus handbooks and outlines across major Roblox game directions.
-
----
-
-## Learning paths
-
-1. **[Your first Roblox game](docs/learning-paths/first-roblox-game.md)** — Complete beginner. Build a collectible coin loop with `leaderstats` and a live HUD inside Studio.
-2. **[Your first small multiplayer game](docs/learning-paths/first-multiplayer-game.md)** — Beginner-to-intermediate. Build a server-authoritative round loop and verify it with two clients in Studio.
-3. **[Build a simulator from prototype to publish](docs/learning-paths/simulator-prototype-to-publish.md)** — Intermediate. Balance an economy curve, add versioned saves, polish mobile UI, and run pre-release checks.
-
----
-
-## Working examples and screenshots
-
-Runnable projects live in [`examples/`](examples/README.md) so you can open, tweak, and break working code without untangling the rest of the repository:
-
-- **[Beginner Coin Loop](examples/beginner-coin-loop/README.md)** — walk through a coin twice and compare the server balance with the HUD. [See the Studio test](examples/beginner-coin-loop/README.md#what-we-verified).
-- **[Star Lab](examples/star-lab/README.md)** — disposable Studio place that runs all 89 module unit specs plus an interactive reward HUD and feedback scene (`EXPERIMENTAL`, two-client balance check and phone emulator captures).
-- **[Economy Simulator](examples/economy-simulator/README.md)** — zero-dependency Python CLI that simulates upgrade progression and flags dead walls (`EXPERIMENTAL`, CLI smoke-tested).
-
-Below is a real Roblox Studio phone-emulator capture from **Star Lab** (`examples/star-lab/`) showing the reward HUD after a server-confirmed collection with safe spacing between the counter and motion toggle:
-
-![Star Lab running in Roblox Studio on an emulated landscape phone showing the Stars counter, Collect button, Motion toggle, and reward burst](examples/star-lab/screens/wide-pulse-safe.jpg)
-
-See the desktop, portrait, landscape, and reduced-motion screenshots in [`examples/star-lab/README.md`](examples/star-lab/README.md#captured-evidence).
-
----
-
-## Browse by topic
-
-### Learn and build
-
-- **[Getting started](docs/getting-started/README.md)** — Studio basics, first script, client and server
-- **[Game design](docs/game-design/README.md)** — choosing a genre, gameplay patterns, economy design
-- **[UI and UX](docs/ui-ux/README.md)** — mobile touch zones, HUDs, shops, accessibility
-- **[Game feel](docs/game-feel/README.md)** — juice, VFX, SFX, camera feedback, reduced motion
-- **[Art and worlds](docs/art/README.md)** — legal assets, Blender workflow, world building
-
-### Engineer and ship
-
-- **[Engineering](docs/engineering/README.md)** — 2026 platform changes, architecture, Luau, data saving, networking and security, performance, testing, AI workflows
-- **[Publishing and market](docs/publishing/README.md)** — monetization, analytics, dated market snapshot
-- **[Case studies](docs/case-studies/README.md)** — build write-ups (first planned study: *Catch a Storm!*)
-- **[Reference](docs/README.md#reference-and-contributing)** — [Glossary](docs/reference/glossary.md), [Verification policy](docs/reference/verification.md), [Standards](docs/reference/standards.md), [Licensing](docs/reference/licensing.md), [Roadmap](docs/reference/roadmap.md)
-
----
-
-## Reusable Luau modules
-
-[`modules/`](modules/README.md) holds **17 standalone, `--!strict` Luau ModuleScripts** with zero dependencies on each other so you can copy only what you need:
-
-- **Core primitives:** `Signal`, `Cleanup`, `StateMachine`, `ObjectPool`
-- **Networking and timing:** `RemoteGuard`, `RateLimiter`, `Cooldowns`
-- **Economy and progression:** `CurrencyLedger`, `DataSchema`, `ProgressionCurves`, `NumberFormat`, `WeightedRandom`
-- **Client UI and game feel:** `Spring`, `AnimatedCounter`, `ButtonFeedback`, `FloatingNumbers`, `CameraShake`
-
-Every module documents its API, client/server side, limitations, and verification status directly in its header comment. Modules are marked `EXPERIMENTAL`—review the evidence table in [`modules/README.md`](modules/README.md) before using one in a live game.
-
----
-
-## Verification and project status
-
-This handbook is actively developed and tries never to hide uncertainty. Passing a formatter, linter, or unit test does not mean a system has been tested in a multiplayer Roblox game on a physical phone.
-
-| Area | Status | What has been checked | Still unverified |
-|---|---|---|---|
-| Platform APIs and limits | `DOCUMENTED` | Checked against `Roblox/creator-docs` (`f1ece7c`, 2026-12-12) | Ongoing monthly Roblox changes |
-| Market snapshot | `RESEARCHED` | Dated Nov–Dec 2026 tracker and press reports | Needs refresh before new commercial bets |
-| 17 Luau modules | `EXPERIMENTAL` | StyLua, Selene, strict `luau-lsp`, 89 unit tests (Lune, Luau CLI, Studio server), single-client Star Lab probes | Multiplayer contention, live DataStore failure drills, physical phones, audio, gamepads |
-| Star Lab (`examples/star-lab/`) | `EXPERIMENTAL` | [Two wallets](examples/star-lab/README.md#two-client-check), phone rotation and low motion | Physical devices, character controls, reconnects |
-| Beginner Coin Loop | `TESTED` | Test: [shared pickup](examples/beginner-coin-loop/README.md#two-players-one-coin) with two Studio clients and a separate phone emulator run, 2026-12-14 | Physical phones, manual setup, live sync |
-
-Read the full policy in [Verification and evidence](docs/reference/verification.md), inspect the canonical record in [`research/verification.toml`](research/verification.toml), or read the historical technical audit in [`research/audits/2026-12-13-independent-audit.md`](research/audits/2026-12-13-independent-audit.md).
-
----
+> Read the Coin Rush lesson and its pickup script. Change one blue coin to award
+> three coins while keeping round scoring at one. Explain the server check.
+> Show the diff and a two-client test. Distinguish checks you ran from checks still pending.
 
 ## Contributing
 
-You do not need to be an expert—or know Git—to help. Fixing a typo, pointing out a confusing beginner step, reproducing a Studio bug, checking an outdated API, or adding a unit test are all valuable contributions.
-
-- **New to open source?** Start with [Your first contribution](docs/contributing/first-contribution.md).
-- **Ready to contribute?** Read [Contributing guidelines](.github/CONTRIBUTING.md), [Local setup](docs/contributing/local-setup.md), and the [Writing style guide](docs/contributing/style-guide.md).
-- **Community norms:** [Code of Conduct](.github/CODE_OF_CONDUCT.md).
-- **Looking for a task?** Check issues labeled `good first issue`, `documentation`, `help wanted`, or `beginner-friendly`.
-
-AI tools are welcome when you disclose them, verify technical claims and tests yourself, and understand everything you submit.
-
----
+A short reproduction, correction or failed playtest is useful. Start with
+[your first contribution](docs/contributing/first-contribution.md), the [contribution guide](.github/CONTRIBUTING.md)
+and [local checks](docs/contributing/local-setup.md). Disclose AI assistance.
+See the [code of conduct](.github/CODE_OF_CONDUCT.md) and [changes](CHANGELOG.md).
 
 ## License
 

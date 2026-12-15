@@ -6,9 +6,9 @@
 # Never upgrade a status without running the corresponding checks and recording the date/scope.
 
 [meta]
-updated = "2026-12-13"
+updated = "2026-12-15"
 audit_commit = "0cd7e94faae4df2f117f388b383138449ea5d238"
-unit_test_total = 89
+unit_test_total = 93
 
 [[item]]
 id = "AnimatedCounter"
@@ -173,7 +173,7 @@ unit_tests = "pass (Lune + Luau CLI + Studio server + Python port check, 2026-12
 studio_single_client = "2026-12-13 (Star Lab specs + scene)"
 multiplayer = "unverified"
 physical_mobile = "unverified"
-notes = "Bounded levels; keep game configs well below float overflow limits."
+notes = "Four additional coinQuote cases passed in Lune and Luau CLI on 2026-12-15, including default ledger spending. Prior Studio checks predate this API."
 
 [[item]]
 id = "RateLimiter"
@@ -273,8 +273,8 @@ side = "both"
 status = "EXPERIMENTAL"
 formatted = true
 linted = true
-typechecked = false
-unit_tests = "runs all 89 server specs inside Studio"
+typechecked = true
+unit_tests = "Strict Rojo sourcemap analysis passed 2026-12-15. Studio ran the previous 89 cases before the badge change."
 studio_single_client = "2026-12-13 (desktop + iPhone 17 Pro emulator captures)"
 multiplayer = "2026-12-14 Studio server and two clients. A, both, B collections produced separate settled balances of 25/0, 50/25 and 50/50."
 physical_mobile = "unverified"
@@ -290,11 +290,11 @@ status = "EXPERIMENTAL"
 formatted = false
 linted = false
 typechecked = false
-unit_tests = "smoke-tested via Python CLI (2026-12-13)"
+unit_tests = "Seven Python regressions including the two-hour purchase trace (2026-12-15)"
 studio_single_client = "not applicable (Python CLI)"
 multiplayer = "not applicable"
 physical_mobile = "not applicable"
-notes = "Greedy optimizer model; real player pacing must still be checked with playtest funnel data."
+notes = "Four deterministic saving rules. Real pacing still requires playtest data."
 
 [[item]]
 id = "beginner-coin-loop"
@@ -311,3 +311,19 @@ multiplayer = "2026-12-14 Studio server and two clients. Overlapping pickup atte
 physical_mobile = "unverified"
 studio_emulator = "2026-12-14 Galaxy A06 landscape to iPhone 17 Pro portrait. Scripted walks, counter 0 to 1 to 2, default touch controls visible."
 notes = "See examples/beginner-coin-loop/screens/. Manual paste, thumbstick input and plugin sync not exercised."
+
+[[item]]
+id = "coin-rush"
+kind = "example"
+path = "docs/learning-paths/first-multiplayer-game.md"
+side = "both"
+status = "EXPERIMENTAL"
+formatted = true
+linted = true
+typechecked = true
+unit_tests = "Rojo XML structure and embedded source checks on stages 2 through 7 (2026-12-15)."
+studio_single_client = "unverified"
+multiplayer = "unverified"
+physical_mobile = "unverified"
+studio_emulator = "unverified"
+notes = "Best score persistence is opt-in. Earlier Coin Loop observations cover only stage 1."

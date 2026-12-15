@@ -1,7 +1,7 @@
 ---
 title: Learning path — Your first Roblox game
 status: EXPERIMENTAL
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Your first Roblox game
@@ -94,12 +94,8 @@ Press **Play**. A dark badge reading **Coins: 0** should appear near the top cen
 2. Press **Play** and check that your `CoinHud` label does not overlap Roblox's top-left menu buttons or touch controls.
 3. Click **File → Publish to Roblox...**, give your place a name, and keep it **Private** while you experiment.
 
-## Small exercises to make it yours
-
-1. Duplicate `Coin` in Workspace and place five coins inside a `Folder` named `Coins`. Update `CoinService` to loop over `coinsFolder:GetChildren()` and connect `Touched` to every coin independently (give each coin its own `isAvailable` local variable inside the loop!).
-2. Add a `Sound` object inside `Coin` and call `sound:Play()` on collection.
-3. Add a simple speed upgrade button on screen that sends a `RemoteEvent` to the server to spend 5 coins for faster `Humanoid.WalkSpeed`—making sure the **server** checks `coinsValue.Value >= 5`.
-
 ## Next
 
-Ready to handle multiple players, shared rounds, and remotes safely? Move on to [Your first small multiplayer game](first-multiplayer-game.md).
+Keep the HUD and a copy of this place. [Continue with five coins](first-multiplayer-game.md#2-collect-five-coins)
+and try spending them on speed. If you want to compare with the finished place first,
+[download the checkpoints](first-multiplayer-game.md#open-a-checkpoint).

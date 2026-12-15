@@ -10,15 +10,17 @@
 		logarithmic(scale, level)                 -> scale * log(1 + level)   (diminishing rewards)
 		piecewise(segments, level)                -> value from the segment that contains level
 		    segments = { { fromLevel = 0, curve = function(levelInSegment) ... end }, ... } (sorted)
+		coinQuote(base, growth, owned, count, budget?) -> integer total, units (at most count)
 		geometricTotal(base, growth, owned, count) -> total cost of buying `count` more when `owned` owned
 		maxAffordable(base, growth, owned, money)  -> largest count with geometricTotal <= money
 		prestigeSqrt(lifetimeEarnings, k)         -> floor(sqrt(lifetime / k))
 		timeToAfford(cost, money, incomePerSecond) -> seconds (0 if affordable, math.huge if no income)
 	USAGE
-		local cost = ProgressionCurves.exponential(25, 1.15, level)
-		local n = ProgressionCurves.maxAffordable(25, 1.15, owned, coins)  -- the "Buy Max" button
+		local cost = ProgressionCurves.coinQuote(25, 1.15, level, 1)
+		local price, n = ProgressionCurves.coinQuote(25, 1.15, owned, cap - owned, coins)
 	BEHAVIOR   maxAffordable brackets then binary-searches geometricTotal. It caps the resulting
-               level at 2^53 - 1. Use the same rounding policy for quotes and debits.
+               level at 2^53 - 1. These two functions use raw fractional costs.
+               For integer wallets use coinQuote for display, Buy Max and server debit.
     ERRORS     Invalid arguments (negative levels, growth < 1, non-finite numbers) raise.
 	LIMITS     Plain Luau numbers: exact integers up to 2^53, overflow to inf near 1.8e308.
 	           See docs/genres/incremental for big-number strategy.
@@ -82,6 +84,48 @@ function ProgressionCurves.piecewise(segments: { Segment }, lvl: number): number
 		end
 	end
 	return chosen.curve(lvl - chosen.fromLevel)
+end
+
+-- Half up per unit. Carry the unrounded price forward, as in simulate_progression.py.
+-- O(owned + count). Use server-owned caps, and quote only when inputs change.
+function ProgressionCurves.coinQuote(
+	base: number,
+	growth: number,
+	owned: number,
+	count: number,
+	budget: number?
+): (number, number)
+	local safe = 2 ^ 53 - 1
+	level(base, "base")
+	assert(base > 0 and base <= safe, "expected a positive safe integer base")
+	finite(growth, "growth")
+	assert(growth >= 1, "growth must be >= 1")
+	level(owned, "owned")
+	level(count, "count")
+	assert(owned + count <= 10000, "coin level cap exceeded")
+	if budget ~= nil then
+		level(budget, "budget")
+		assert(budget <= safe, "budget exceeds safe integer range")
+	end
+	if count == 0 then
+		return 0, 0
+	end
+	local raw = base
+	for _ = 1, owned do
+		raw *= growth
+	end
+	local total = 0
+	for i = 1, count do
+		local whole = math.floor(raw)
+		local price = if raw - whole >= 0.5 then whole + 1 else whole
+		if budget ~= nil and price > budget - total then
+			return total, i - 1
+		end
+		assert(price <= safe - total, "total exceeds safe integer range")
+		total += price
+		raw *= growth
+	end
+	return total, count
 end
 
 function ProgressionCurves.geometricTotal(base: number, growth: number, owned: number, count: number): number

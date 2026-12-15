@@ -1,7 +1,7 @@
 ---
 title: Star Lab visual and runtime checks
 status: EXPERIMENTAL
-updated: 2026-12-14
+updated: 2026-12-15
 sources: [rbx-comfort]
 ---
 
@@ -15,9 +15,12 @@ its library for test convenience. Keep the ledger, authorization and profile cod
 
 [Server fixture](Audit.server.luau) · [Client scene](Lab.client.luau) · [Evidence and limitations](../../research/audits/2026-12-13-independent-audit.md)
 
+The current [Luau check](../../scripts/check-luau.sh) analyzes both scripts with a Rojo sourcemap.
+The four new pricing cases ran in Lune and Luau CLI. The earlier Studio observations below used the prior suite and HUD.
+
 ## Reproduce the checks
 
-1. Check the server output for `89 passed, 0 failed`. Two observer warnings, one cleanup warning and one pool
+1. Check the server output for `93 passed, 0 failed`. Two observer warnings, one cleanup warning and one pool
    destroy warning are deliberate. The [builder](../../scripts/build_playground.py) maps the CLI imports into
    temporary Studio copies. Inspect `workspace:GetAttribute("SpecsPassed")` and
    `LocalPlayer.PlayerGui.LabHUD:GetAttribute("ChecksPassed")` in their respective contexts. Both must be true.

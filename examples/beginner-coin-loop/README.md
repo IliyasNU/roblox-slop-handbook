@@ -1,7 +1,7 @@
 ---
 title: Beginner Coin Loop example
 status: TESTED
-updated: 2026-12-14
+updated: 2026-12-15
 sources: [rbx-docs-cantouch]
 ---
 
@@ -16,7 +16,7 @@ Walk through a gold coin, step away, then collect it again. The server awards on
 
 ## Run the finished place
 
-From the [Actions page](https://github.com/IliyasNU/roblox-slop-handbook/actions/workflows/checks.yml), open a successful run for this revision and download **studio-examples** under Artifacts. Sign in to GitHub first. Unzip it, open `BeginnerCoinLoop.rbxlx` in Studio and press **Play**. The other file, `HandbookLab.rbxlx`, runs [Star Lab](../star-lab/README.md).
+From the [Actions page](https://github.com/IliyasNU/roblox-slop-handbook/actions/workflows/checks.yml), open a successful run for this revision and download **studio-examples** under Artifacts. Sign in to GitHub first. Unzip it, open `BeginnerCoinLoop.rbxlx` in Studio and press **Play**. Continue with the [six Coin Rush checkpoints](../../docs/learning-paths/first-multiplayer-game.md) in `lessons/`. The checks below cover the first place only. `HandbookLab.rbxlx` runs [Star Lab](../star-lab/README.md).
 
 If the artifact has expired, build the same place with [Rojo](../../docs/contributing/local-setup.md) from the repository root. Create a folder called `build` first.
 

@@ -1,7 +1,7 @@
 ---
 title: Incremental, idle and progression games
 status: RESEARCHED
-updated: 2026-12-13
+updated: 2026-12-15
 sources: [pecorella-math-of-idle-games, bloxodes-report-2026-11, rbx-docs-datastore-limits]
 ---
 
@@ -40,8 +40,10 @@ max affordable k with money M:
 k = floor( log( M × (rate − 1) / (base × rate^n) + 1 ) / log(rate) )
 ```
 
-Both are implemented in [modules/ProgressionCurves](../../../modules/ProgressionCurves/ProgressionCurves.luau)
-(`geometricTotal`, `maxAffordable`). Use them for "Buy ×10" and "Buy Max" buttons. Never loop one purchase at a time on the server.
+These formulas assume a rate above one and fractional costs. [ProgressionCurves](../../../modules/ProgressionCurves/ProgressionCurves.luau)
+provides `geometricTotal` and a bounded search in `maxAffordable` for that model.
+For integer coins use [`coinQuote` for singles, packs and Buy Max](../../game-design/economy.md#quote-and-charge-the-same-price).
+Debit once after computing the sum of individually rounded prices.
 
 ### Prestige timing
 
@@ -125,6 +127,7 @@ Avoid: time-skip developer products sold at walls you created on purpose. See
 - Modules: ProgressionCurves (costs, bulk buy, prestige), NumberFormat (suffixes), AnimatedCounter,
   DataSchema (save migrations), CurrencyLedger.
 - Test checklist:
+  - [ ] A pack costs the same as its individual integer quotes and the ledger accepts the exact total.
   - [ ] `maxAffordable` and `geometricTotal` agree with a brute-force loop for many inputs (unit test)
   - [ ] Offline income capped, and cannot be gained by changing the client clock (server time only)
   - [ ] Display formatting correct at each suffix boundary (999.99K becomes 1.00M)

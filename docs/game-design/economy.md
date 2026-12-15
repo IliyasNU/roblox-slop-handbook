@@ -1,7 +1,7 @@
 ---
 title: Game economy and progression balancing
 status: RESEARCHED
-updated: 2026-12-13
+updated: 2026-12-15
 sources: [pecorella-math-of-idle-games, rbx-docs-analytics-events, rbx-docs-configs, rbx-docs-feature-guidance]
 ---
 
@@ -26,7 +26,7 @@ no visible faucet frustrates.
 ## Curves
 
 All curves below are in [ProgressionCurves](../../modules/ProgressionCurves/ProgressionCurves.luau).
-Values for `base = 25` (computed):
+Here are whole-coin quotes for `base = 25`, rounded independently per level.
 
 | Level n | Linear `25 + 10n` | Exponential `25 × 1.07^n` | Exponential `25 × 1.15^n` | Polynomial `25 × (n+1)^2` |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ Values for `base = 25` (computed):
 | 10 | 125 | 49 | 101 | 3,025 |
 | 25 | 275 | 136 | 823 | 16,900 |
 | 50 | 525 | 736 | 27,091 | 65,025 |
-| 100 | 1,025 | 21,693 | 2.94e+07 | 255,025 |
+| 100 | 1,025 | 21,693 | 29,357,836 | 255,025 |
 
 | Curve | Use for | Watch out for |
 |---|---|---|
@@ -47,7 +47,7 @@ Values for `base = 25` (computed):
 
 **Rule of thumb** [S:pecorella-math-of-idle-games]: exponential costs against linear or polynomial income
 produce walls on purpose. Milestone multipliers (×2 at 25, 50, 100 owned), new zones and prestige are the
-tools that break each wall. If nothing breaks a wall, players leave.
+tools that break each wall. Measure exits at the wall before changing prices.
 
 ## Multipliers
 
@@ -70,40 +70,51 @@ of a triangular-number prestige curve [S:pecorella-math-of-idle-games].
 Design rules:
 
 - Show a live preview before players reset: `"Rebirth now for +3 (×2.5 total)"`.
-- Place the first rebirth after players have experienced 2–3 zones or meaningful upgrades—typically late in session 1 for fast incremental games, or session 2 for larger simulators.
-- What you keep defines the feel: keeping pets or collectibles makes rebirth exciting; wiping everything makes it feel punishing.
+- Prototype a reset after two zones. Ask players to describe what they expect to lose before they confirm.
+- List retained collectibles and lost upgrades on the confirmation screen.
+
+## Quote and charge the same price
+
+`exponential`, `geometricTotal` and `maxAffordable` describe fractional curves. The default
+[CurrencyLedger](../../modules/CurrencyLedger/CurrencyLedger.luau) expects integer debits.
+Use `coinQuote` for whole coins. Start at level zero, multiply the **raw** value by growth
+each step, round each price to the nearest coin (ties up), then sum. The first three
+prices are 25, 29 and 33. Three singles and a pack both cost 87.
+
+```luau
+-- Server handler after checking the requested action, wallet and level cap.
+local owned = profile.level
+local remaining = 200 - owned
+if remaining <= 0 then return end
+local nextPrice = Curves.coinQuote(25, 1.15, owned, 1)
+local balance = ledger:Balance(player.UserId, "Coins")
+local price, count = Curves.coinQuote(25, 1.15, owned, remaining, balance)
+-- Show nextPrice and "Buy <count> for <price>" in the HUD.
+-- Recompute on purchase using server state. Reject stale previews.
+if count > 0 and ledger:Spend(player.UserId, { Coins = price }, "buy_max") then
+    profile.level += count
+end
+```
+
+Use the same call with a count of 1 or 10 and no budget for a fixed pack. Check the cap
+first and display the exact debit. With a budget the function can return fewer units.
+Keep the level and wallet in one server session and serialize purchases. The example
+assumes the wallet is attached and shows only the final Buy Max calculation and debit.
+It costs O(owned + count), so refresh on changes. The guardrail is 10,000 levels and
+safe integer totals, with any lower wallet cap still in force.
+See the [ledger integration tests](../../tests/ProgressionCurves.spec.luau).
 
 ## Simulate before you ship
 
-Before tuning dozens of upgrade prices by hand, test your economy with [`simulate_progression.py`](../../examples/economy-simulator/simulate_progression.py). It models a **greedy player** (an automated player that always buys whichever affordable upgrade gives the best income gain per coin) and flags "walls" where the wait between purchases exceeds your target pacing. Configs are plain JSON ([example](../../examples/economy-simulator/sim-config.example.json), matching the [simulator example config](../genres/simulators/example-config.luau)).
+Run the [strategy comparison](../../examples/economy-simulator/README.md) before changing a price.
+The [two-hour trace](../../examples/economy-simulator/example-progression.csv) has 131 purchases,
+including zone unlocks at 234.8 and 614.3 seconds. Both waits exceed the limit in effect
+when saving began. The second starts at 289.4 seconds, so it still uses the 120-second
+limit even though the purchase comes after the ten-minute boundary.
 
-```bash
-python3 examples/economy-simulator/simulate_progression.py examples/economy-simulator/sim-config.example.json --hours 2 --csv examples/economy-simulator/example-progression.csv
-```
-
-**Actual output on 2026-12-13** (tool run, not a game test):
-
-```text
-purchases: 131 in 2.0 h
-  zone:thunder_coast at 3.9 min
-  zone:twister_plains at 10.2 min
-walls (gap longer than the phase target): 2
-  2.8 min gap before zone:thunder_coast (starting at 1.1 min)
-  5.4 min gap before zone:twister_plains (starting at 4.8 min)
-longest gap: 7.4 min before upgrade:net_strength:80
-```
-
-What it tells us about the example config:
-
-1. Content runs out after about 10 minutes. The last zone unlocks at 10.2 min and the following 110 minutes
-   are upgrade grinding. A real game needs more zones, a rebirth, or collection goals in that window.
-2. The greedy player saves for zones and buys no cheap upgrades in between, which produces the two "walls". Real
-   players behave differently, so treat flagged walls as places to look, not verdicts.
-3. The full timeline is in [example-progression.csv](../../examples/economy-simulator/example-progression.csv). Open it in any spreadsheet
-   to plot income over time.
-
-Limitations: one player archetype, no randomness, no active and passive mix, no rebirth. Extend the script
-as your game's systems grow, and always confirm with funnel data from real players.
+Try stopping at 216 seconds. Nine purchases finish and the player is still saving for
+Thunder Coast. A purchase-only chart hides that wait. In a playtest, record both
+the last purchase and exit time, and distinguish leaving mid-goal from exhausting the shop.
 
 ## Finding bottlenecks in live games
 

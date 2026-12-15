@@ -27,15 +27,10 @@ need selene && run "selene (lint)" selene "${LUAU_PATHS[@]}"
 if need luau-lsp; then
 	DEFS="build/globalTypes.d.luau"
 	HASH="2857efa8245485f8c25c19c018ee1ef9b46afab4efd2ea70fc3257cd3faf7080"
-    verify_hash() {
-        if command -v sha256sum >/dev/null; then
-            sha256sum --check --status
-        else
-            shasum -a 256 --check --status
-        fi
-    }
+    PYTHON_BIN="${PYTHON_BIN:-python3}"
     valid() {
-        [ -f "$1" ] && echo "$HASH  $1" | verify_hash
+        [ -f "$1" ] && "$PYTHON_BIN" -c 'import hashlib, pathlib, sys
+sys.exit(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() != sys.argv[2])' "$1" "$HASH"
     }
     if ! valid "$DEFS"; then
         mkdir -p build
@@ -45,9 +40,17 @@ if need luau-lsp; then
             valid "$tmp" && mv "$tmp" "$DEFS"
     fi
     if valid "$DEFS"; then
-        ANALYZE_FILES=(modules/*/*.luau tests/*.luau docs/genres/*/*.luau examples/beginner-coin-loop/src/*/*.luau)
+        ANALYZE_FILES=(modules/*/*.luau tests/*.luau docs/genres/*/*.luau examples/beginner-coin-loop/src/*/*.luau examples/beginner-coin-loop/lessons/*.luau)
 		run "luau-lsp analyze (strict, Roblox definitions)" \
 			luau-lsp analyze --platform roblox --definitions "@roblox=$DEFS" "${ANALYZE_FILES[@]}"
+        check_lab() (
+            "$PYTHON_BIN" scripts/build_playground.py --prepare-only &&
+                cd build &&
+                rojo sourcemap lab.project.json -o lab-map.json &&
+                luau-lsp analyze --platform roblox --definitions "@roblox=globalTypes.d.luau" \
+                    --sourcemap lab-map.json ../examples/star-lab
+        )
+        need rojo && run "Star Lab (strict, Rojo sourcemap)" check_lab
 	else
 		echo "    could not get Roblox definitions; skipping type check"
 		failed=1

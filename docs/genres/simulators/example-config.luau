@@ -4,7 +4,8 @@
 --
 -- Everything a designer or agent tunes lives here. Gameplay code reads these tables
 -- and never hard-codes prices or rewards. Costs use ProgressionCurves conventions:
---   cost(level) = baseCost * growth ^ level   (level starts at 0)
+--   Whole coins: ProgressionCurves.coinQuote(baseCost, growth, level, 1) from level 0.
+--   Round each raw tier half up before summing a bundle. See docs/game-design/economy.md.
 
 export type ZoneDef = {
 	id: string,

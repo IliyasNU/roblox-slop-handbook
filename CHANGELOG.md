@@ -1,10 +1,17 @@
 ---
 title: Changelog
 status: NAVIGATION
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Changelog
+
+## 2026-12-15 · Follow a purchase from the HUD to the ledger
+
+- Added [integer price quotes](docs/game-design/economy.md#quote-and-charge-the-same-price), four saving rules and a regression for the unfinished wait at 216 seconds.
+- Included Star Lab in strict Rojo analysis and moved the definitions checksum to Python for shell portability.
+- Added six [Coin Rush checkpoints](docs/learning-paths/first-multiplayer-game.md) to the Studio download. Their gameplay still needs testing.
+- Checked the [first upgrade in Catch a Storm!](docs/case-studies/README.md) against the archived reward functions and removed the unsupported game earnings estimate.
 
 ## 2026-12-14 · Studio multiplayer and mobile checks
 

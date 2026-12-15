@@ -2,8 +2,12 @@
 from pathlib import Path
 import json
 import re
+import argparse
 import subprocess
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--prepare-only", action="store_true", help="stage the Rojo tree for analysis")
+args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 build = root / "build"
 staging = build / "lab-tests"
@@ -34,4 +38,5 @@ tree = {
 }
 project = build / "lab.project.json"
 project.write_text(json.dumps({"name": "HandbookLab", "tree": tree}, indent=2), encoding="utf-8")
-subprocess.run(["rojo", "build", project.name, "-o", "HandbookLab.rbxlx"], cwd=build, check=True)
+if not args.prepare_only:
+    subprocess.run(["rojo", "build", project.name, "-o", "HandbookLab.rbxlx"], cwd=build, check=True)

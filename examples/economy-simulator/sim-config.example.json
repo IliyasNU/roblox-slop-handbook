@@ -1,5 +1,5 @@
 {
-    "description": "Matches docs/genres/simulators/example-config.luau (zones and upgrades). Numbers are illustrative.",
+    "description": "Illustrative subset of the simulator example. Omits storage and travel. Numbers are illustrative.",
     "base_reward": 1,
     "base_actions_per_sec": 1.5,
     "rebirth_multiplier_per_rebirth": 0.5,
