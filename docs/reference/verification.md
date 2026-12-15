@@ -1,7 +1,7 @@
 ---
 title: Verification and evidence policy
 status: NAVIGATION
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Verification and evidence
@@ -42,8 +42,10 @@ A single badge hides too much. For every reusable module (`modules/`) and runnab
 |---|---|---|---|
 | Platform APIs & limits | `DOCUMENTED` | Checked against Roblox/creator-docs (`f1ece7c`, 2026-12-12) | Monthly Roblox releases require ongoing re-checks |
 | Market snapshot | `RESEARCHED` | Dated Nov–Dec 2026 third-party trackers & press coverage | Needs fresh cohort snapshot before choosing a commercial project |
-| Reusable Luau modules (17) | `EXPERIMENTAL` | StyLua, Selene, strict `luau-lsp`, 89 unit tests (Lune, Luau CLI, Studio server), single-client Star Lab probes | Multi-client contention, live DataStore/ProfileStore failure drills, physical phones, audio, gamepads |
-| Star Lab (`examples/star-lab/`) | `EXPERIMENTAL` | [Two-client wallet check](../../examples/star-lab/README.md#two-client-check), Galaxy A06 and iPhone 17 Pro touch input | Physical hardware, live character controls, reconnects |
+| Reusable Luau modules (17) | `EXPERIMENTAL` | StyLua, Selene, strict `luau-lsp`, 93 tests in Lune and Luau CLI on 2026-12-15. The previous 89 ran in Studio | Multi-client contention, live DataStore/ProfileStore failure drills, physical phones, audio, gamepads |
+| Star Lab (`examples/star-lab/`) | `EXPERIMENTAL` | Strict analysis with Rojo sourcemap on 2026-12-15. Earlier [two-client wallet check](../../examples/star-lab/README.md#two-client-check), Galaxy A06 and iPhone 17 Pro touch input | Physical hardware, live character controls, reconnects |
+| Coin Rush lessons 2–7 | `EXPERIMENTAL` | Strict analysis and [Rojo build checks](../../scripts/build_lessons.py) on 2026-12-15 | Studio sessions, storage, rendering, device tests |
+| Economy simulator | `EXPERIMENTAL` | [Python tests](../../examples/economy-simulator/test_progression.py) including cutoff waits and CSV parity | Real player paths |
 | Beginner Coin Loop (`examples/beginner-coin-loop/`) | `TESTED` | Test: [two clients sharing a coin](../../examples/beginner-coin-loop/README.md#two-players-one-coin) and separate Galaxy A06 and iPhone 17 Pro emulator checks, 2026-12-14 | Physical phones, thumbstick input, manual paste, plugin sync |
 
 ## Recording a Studio result

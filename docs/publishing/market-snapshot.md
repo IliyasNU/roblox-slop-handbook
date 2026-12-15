@@ -1,7 +1,7 @@
 ---
 title: Roblox market snapshot, December 2026
 status: RESEARCHED
-updated: 2026-12-13
+updated: 2026-12-15
 sources: [rolearn-market-2026-11, bloxodes-report-2026-11, news-mediapost-roblox-q3-2026, news-securitiesio-roblox-q3-2026, news-quartr-roblox-q3-2026, news-gamingnet-roblox-q3-2026, rbx-newsroom-impact-2026, rbx-newsroom-global-economy-2025, rbx-newsroom-impact-2025, rbx-docs-discovery, pocketgamer-sab-25m, pocketgamer-roblox-47m]
 ---
 
@@ -37,10 +37,9 @@ discovery slots, which raises the value of quality and originality over speed al
 | Over 29,000 creators were in DevEx. The **median** participant received **$1,440** in the 12 months to 2025-06-30 | [S:rbx-newsroom-global-economy-2025] |
 | The top 1,000 developers averaged $820,000 in 2024, the top 100 $6M, the top 10 $33.9M | [S:rbx-newsroom-impact-2025] |
 
-The average of the top 1,000 is roughly 570 times the DevEx median. Most published games never reach DevEx
-at all, so the true median game earns less than $1,440. Every hit listed below comes from the extreme top end
-of the distribution—expect most early launches to be learning experiences, and invest deeper into the games
-whose real player metrics hold up.
+DevEx reports payouts per participating creator. One creator can earn from several
+experiences, and several creators can share revenue from one experience. The figures
+above cannot tell us the median earnings of a game or the odds that a new launch will succeed.
 
 ## 3. What is being played (November 2026)
 

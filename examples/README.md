@@ -1,7 +1,7 @@
 ---
 title: Runnable examples
 status: NAVIGATION
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Examples
@@ -16,7 +16,8 @@ Examples are separate from [`modules/`](../modules/README.md) on purpose:
 | Example | Good for | What it demonstrates | Verification status |
 |---|---|---|---|
 | [Beginner Coin Loop](beginner-coin-loop/README.md) | Complete beginners | Collectible coin, server-owned `leaderstats`, debounce, and a basic HUD counter (Studio-first or Rojo) | `TESTED` — Test: [two-client pickup and phone layout](beginner-coin-loop/README.md#what-we-verified), 2026-12-14 |
-| [Star Lab](star-lab/README.md) | Developers & contributors | Disposable Studio place that runs all 89 module specs plus an interactive desktop/mobile reward HUD and VFX scene | `EXPERIMENTAL` ([two-client balance check](star-lab/README.md#two-client-check) and phone emulator, 2026-12-14) |
-| [Economy Simulator](economy-simulator/README.md) | Game designers | Python CLI that models greedy-player upgrade pacing and flags progression walls in milliseconds | `EXPERIMENTAL` (smoke-tested via Python CLI, 2026-12-13) |
+| [Coin Rush checkpoints](../docs/learning-paths/first-multiplayer-game.md) | After your first pickup | Six incremental places with upgrades, scoring, optional record storage and visit summaries | `EXPERIMENTAL` (build checks only) |
+| [Star Lab](star-lab/README.md) | Developers & contributors | Disposable Studio place that runs the module suite plus an interactive desktop/mobile reward HUD and VFX scene | `EXPERIMENTAL` ([two-client balance check](star-lab/README.md#two-client-check) and phone emulator, 2026-12-14) |
+| [Economy Simulator](economy-simulator/README.md) | Game designers | Python CLI that models four saving strategies and reports completed and unfinished waits | `EXPERIMENTAL` (Python regressions and two-hour trace, 2026-12-15) |
 
 See [Verification and evidence](../docs/reference/verification.md) and [`research/verification.toml`](../research/verification.toml) for full verification details.

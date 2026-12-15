@@ -1526,3 +1526,20 @@ status = "RESEARCHED"
 sections = ["Creator Hub chapter markers and caption excerpts at https://create.roblox.com/docs/videos/manage-level-of-detail-settings-on-roblox"]
 timestamps = ["1:44"]
 knowledge = "Use the chapter as a visual companion to Asset budgets. The practice exercise belongs to the handbook. Playback was not reviewed."
+
+[[source]]
+id = "rbx-store-practice"
+title = "Data stores"
+url = "https://create.roblox.com/docs/cloud-services/data-stores"
+author = "Roblox Corporation"
+type = "official-docs"
+published = "unknown"
+accessed = "2026-12-15"
+access = "partial"
+license = "CC BY 4.0"
+status = "DOCUMENTED"
+sections = ["Enable Studio access"]
+timestamps = []
+knowledge = """
+Studio access is off by default. Keep experimental saves in a separate published test experience because Studio can access the same data as live servers.
+"""

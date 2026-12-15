@@ -1,7 +1,7 @@
 ---
 title: Local development setup
 status: NAVIGATION
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Local setup
@@ -25,6 +25,7 @@ python3 scripts/check.py
 
 # Run independent Python checks of core module math
 python3 tests/algorithm_ports.py
+python3 examples/economy-simulator/test_progression.py
 
 # Smoke-test the greedy economy simulator
 python3 examples/economy-simulator/simulate_progression.py examples/economy-simulator/sim-config.example.json --hours 2
@@ -52,13 +53,14 @@ Run the full Luau validation suite (Linux, macOS, or Git Bash on Windows):
 
 ```bash
 ./scripts/check-luau.sh
+# If only python is on PATH in Git Bash, use PYTHON_BIN=python ./scripts/check-luau.sh
 ```
 
 What `./scripts/check-luau.sh` does:
 
 1. Checks formatting with `stylua --check`.
 2. Lints Luau files with `selene`.
-3. Downloads and SHA-256-verifies Roblox type definitions into `build/globalTypes.d.luau`, then runs strict `luau-lsp analyze`.
+3. Checks Roblox type definitions with Python SHA-256, downloading them if needed. Runs strict `luau-lsp analyze` on the toolkit and beginner scripts, then on Star Lab with a generated Rojo sourcemap.
 4. Runs the unit test suite with `lune run tests/run.luau`.
 
 ## Building the Star Lab Studio place
@@ -94,3 +96,16 @@ vale docs/ README.md
 ```
 
 Vale flags vague AI-style phrasing and unverified marketing claims as review prompts—use judgment rather than blindly rewriting technically accurate sentences.
+
+## Building the Coin Rush checkpoints
+
+Run these commands at the repository root with Python and Rojo installed.
+
+```bash
+python3 scripts/build_lessons.py
+rojo build examples/beginner-coin-loop/play.project.json -o build/BeginnerCoinLoop.rbxlx
+```
+
+The [builder](../../scripts/build_lessons.py) extends the original map and verifies the exported scripts,
+coin counts and shops in `build/lessons`. Open the files in [lesson order](../learning-paths/first-multiplayer-game.md).
+These XML checks cannot tell you whether a player saw a prompt or saved a score.

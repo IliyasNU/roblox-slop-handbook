@@ -1,7 +1,7 @@
 ---
 title: Genre comparison and decision framework
 status: EXPERIMENTAL
-updated: 2026-12-13
+updated: 2026-12-15
 sources: [rolearn-market-2026-11, bloxodes-report-2026-11, rbx-newsroom-global-economy-2025, rbx-docs-discovery]
 ---
 
@@ -106,4 +106,7 @@ minute (bounce), and return days matter most.
 
 ### Expectations
 
-Most launches stay small: the median participant in **DevEx** (Roblox's Developer Exchange program for cashing out earned Robux) received $1,440 over 12 months [S:rbx-newsroom-global-economy-2025]. Shipping a few focused, well-made experiences and doubling down on the one with strong **D1/D7 retention** (the share of new players returning 1 and 7 days later) is far healthier than betting everything on one giant project. Record every launch as a [case study](../case-studies/README.md).
+Set a budget and a decision date before building. Compare first rewards, returns and
+development hours across your own launches. The [market snapshot](../publishing/market-snapshot.md)
+explains why creator payouts cannot forecast a single game's earnings. Keep a
+[case study](../case-studies/README.md) even when you stop a project.

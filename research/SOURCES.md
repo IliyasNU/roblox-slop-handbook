@@ -1,7 +1,7 @@
 ---
 title: Source registry
 status: NAVIGATION
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Sources
@@ -92,6 +92,7 @@ extracted knowledge can be trusted ([standards](../docs/reference/standards.md))
 | [rbx-video-discovery](#rbx-video-discovery) | Recommended for you algorithm Q&A | video | partial | `RESEARCHED` | 2026-12-14 |
 | [rbx-video-input](#rbx-video-input) | How the Input Action System works on Roblox | video | partial | `RESEARCHED` | 2026-12-14 |
 | [rbx-video-lod](#rbx-video-lod) | Manage level of detail settings on Roblox | video | partial | `RESEARCHED` | 2026-12-14 |
+| [rbx-store-practice](#rbx-store-practice) | Data stores | official-docs | partial | `DOCUMENTED` | 2026-12-15 |
 
 ## gh-syphodev-roblox-ai-skills
 
@@ -531,7 +532,7 @@ extracted knowledge can be trusted ([standards](../docs/reference/standards.md))
 - **Access:** partial | **Status:** `DOCUMENTED`
 - **License:** Copyrighted; facts only
 - **Relevant sections:** search excerpts (en-nz edition)
-- **Cited in:** [docs/game-design/choosing-a-genre.md](../docs/game-design/choosing-a-genre.md), [docs/genres/brainrot/README.md](../docs/genres/brainrot/README.md), [docs/publishing/market-snapshot.md](../docs/publishing/market-snapshot.md)
+- **Cited in:** [docs/genres/brainrot/README.md](../docs/genres/brainrot/README.md), [docs/publishing/market-snapshot.md](../docs/publishing/market-snapshot.md)
 
 **Extracted knowledge.** Over 29,000 creators were in the DevEx program, and the median participant received $1,440 USD in the 12 months ended 2025-06-30. This median is the reality check behind headline creator earnings.
 
@@ -791,7 +792,7 @@ extracted knowledge can be trusted ([standards](../docs/reference/standards.md))
 - **Access:** partial | **Status:** `DOCUMENTED`
 - **License:** CC BY 4.0
 - **Relevant sections:** client-server-boundary.md (validation, NaN, rate limiting, token bucket); access-control.md (replication, decompilation); device-trust.md; third-party-vulnerabilities.md (sandboxing); server-side-detection.md; security-tactics.md
-- **Cited in:** [docs/engineering/ai-workflows.md](../docs/engineering/ai-workflows.md), [docs/engineering/architecture.md](../docs/engineering/architecture.md), [docs/engineering/networking-security.md](../docs/engineering/networking-security.md), [docs/engineering/platform-changes-2026.md](../docs/engineering/platform-changes-2026.md), [modules/README.md](../modules/README.md)
+- **Cited in:** [docs/engineering/ai-workflows.md](../docs/engineering/ai-workflows.md), [docs/engineering/architecture.md](../docs/engineering/architecture.md), [docs/engineering/networking-security.md](../docs/engineering/networking-security.md), [docs/engineering/platform-changes-2026.md](../docs/engineering/platform-changes-2026.md), [docs/learning-paths/first-multiplayer-game.md](../docs/learning-paths/first-multiplayer-game.md), [modules/README.md](../modules/README.md)
 
 **Extracted knowledge.** Validate every remote: context and permission, type and structure, and value. NaN passes typeof(x) == "number" but fails every comparison, so range checks alone do not stop it. Rate-limit with a token bucket. Secure client-triggered instances (ProximityPrompt, ClickDetector) on the server. Everything replicated to clients, including client scripts, can be read by exploiters. The Device Trust API (IntegrityService, Enum.PlayerDeviceTrustLevel: Pending, Unknown, None, Standard, Full) lets games route or restrict players by device trust. Unknown does not mean untrusted. Third-party models can be sandboxed: set Workspace.SandboxedInstance to Experimental, set the model's Sandboxed to true, and grant only needed Capabilities. Be wary of Network, DataStore, AssetRequire, CapabilityControl and LoadString. Roblox plans automatic sandboxing for Creator Store assets. Server-side detection favors heuristics and honeypots over instant bans.
 
@@ -1140,3 +1141,16 @@ extracted knowledge can be trusted ([standards](../docs/reference/standards.md))
 - **Cited in:** [docs/videos.md](../docs/videos.md)
 
 **Extracted knowledge.** Use the chapter as a visual companion to Asset budgets. The practice exercise belongs to the handbook. Playback was not reviewed.
+
+## rbx-store-practice
+
+- **Title:** Data stores
+- **URL:** <https://create.roblox.com/docs/cloud-services/data-stores>
+- **Author:** Roblox Corporation
+- **Type:** official-docs | **Published:** unknown | **Accessed:** 2026-12-15
+- **Access:** partial | **Status:** `DOCUMENTED`
+- **License:** CC BY 4.0
+- **Relevant sections:** Enable Studio access
+- **Cited in:** [docs/learning-paths/first-multiplayer-game.md](../docs/learning-paths/first-multiplayer-game.md)
+
+**Extracted knowledge.** Studio access is off by default. Keep experimental saves in a separate published test experience because Studio can access the same data as live servers.

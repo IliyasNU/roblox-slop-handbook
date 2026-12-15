@@ -1,7 +1,7 @@
 ---
 title: Reusable Luau module library
 status: EXPERIMENTAL
-updated: 2026-12-13
+updated: 2026-12-15
 sources: [rbx-creator-docs, rbx-docs-security, gdc-2016-eiserloh-cameras, gh-profilestore]
 ---
 
@@ -20,7 +20,7 @@ limitations, genres and verification status) is the header comment at the top of
 | Algorithm cross-check | Python ports of analytical Spring, WeightedRandom selection, NumberFormat.abbreviate and ProgressionCurves.maxAffordable assert every expectation and fail non-zero on drift ([tests/algorithm_ports.py](../tests/algorithm_ports.py)). This checks the maths, not the Luau code |
 | Formatting and lint | StyLua and Selene passed locally and in CI |
 | Static types | `luau-lsp` with pinned Roblox definitions passed for 17 modules, 14 test specs + runner, and genre config (`modules/`, `tests/`, `docs/genres/`) |
-| Unit tests | 13 logic specs plus Contracts, 89 cases passed in Lune, Luau CLI and Studio |
+| Unit tests | 93 cases passed in Lune and Luau CLI (2026-12-15). The earlier 89 ran in Studio (2026-12-13) |
 | Integration | [Star Lab](../examples/star-lab/README.md) ran in Studio after the refactor, including motion controls and emulated phone rotation |
 
 See [Verification and evidence](../docs/reference/verification.md), the canonical record in [`research/verification.toml`](../research/verification.toml), and the [historical audit matrix](../research/audits/2026-12-13-independent-audit.md#module-verification-matrix). Modules retain `EXPERIMENTAL` status—always verify migration errors, callback contracts, network ownership, and mobile budgets inside your own game.
